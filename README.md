@@ -131,7 +131,6 @@ All laboratory users and business scenarios are fictional.
 
 \- Attribute-based group membership.
 
-\- Microsoft Graph PowerShell administration.
 
 
 
@@ -309,7 +308,6 @@ All laboratory users and business scenarios are fictional.
 
 | \[10-Audit-Monitoring](10-Audit-Monitoring/) | Security logs and troubleshooting |
 
-| \[11-Scripts](11-Scripts/) | PowerShell and Microsoft Graph scripts |
 
 | \[12-OIDC-Application](12-OIDC-Application/) | Custom OIDC application source code |
 
