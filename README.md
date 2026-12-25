@@ -405,5 +405,3 @@ The NovaCorp environment is fictional and does not represent a production infras
 
 The laboratory has been implemented through multiple hands-on scenarios. Detailed technical documentation, source code and test evidence are being progressively added to this repository.
 
-S
-
