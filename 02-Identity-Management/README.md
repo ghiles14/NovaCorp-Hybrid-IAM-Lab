@@ -28,8 +28,6 @@ The objective is to organize enterprise identities, manage user attributes and a
 
 \- Support group-based access control.
 
-\- Explore Microsoft Graph PowerShell administration.
-
 
 
 \## 3. User Inventory
@@ -314,127 +312,7 @@ Lifecycle Workflows were subsequently implemented to automate selected static gr
 
 
 
-\## 9. Microsoft Graph PowerShell
-
-
-
-Microsoft Graph PowerShell was installed and used to explore identity administration.
-
-
-
-\### Installation
-
-
-
-```powershell
-
-Install-Module Microsoft.Graph -Scope CurrentUser
-
-```
-
-
-
-\### Read-Only Connection
-
-
-
-```powershell
-
-Connect-MgGraph -Scopes "User.Read.All","Group.Read.All"
-
-```
-
-
-
-\### Verify Authentication Context
-
-
-
-```powershell
-
-Get-MgContext
-
-```
-
-
-
-\### List Users
-
-
-
-```powershell
-
-Get-MgUser -All |
-
-&#x20;   Select-Object DisplayName, UserPrincipalName, Id
-
-```
-
-
-
-\### Retrieve Identity Attributes
-
-
-
-```powershell
-
-Get-MgUser -All -Property `
-
-&#x20;   "DisplayName,Department,JobTitle,EmployeeId" |
-
-&#x20;   Select-Object DisplayName, Department, JobTitle, EmployeeId
-
-```
-
-
-
-\### List Groups
-
-
-
-```powershell
-
-Get-MgGroup -All |
-
-&#x20;   Select-Object DisplayName, Id, GroupTypes
-
-```
-
-
-
-\### Administrative Connection
-
-
-
-A separate connection with user write permissions was explored for provisioning scenarios.
-
-
-
-```powershell
-
-Connect-MgGraph -Scopes "User.ReadWrite.All","Group.Read.All"
-
-```
-
-
-
-Administrative permissions should only be requested when required.
-
-
-
-\### Disconnect
-
-
-
-```powershell
-
-Disconnect-MgGraph
-
-```
-
-
-
-\## 10. Security Considerations
+\## 9. Security Considerations 
 
 
 
@@ -456,7 +334,7 @@ Disconnect-MgGraph
 
 
 
-\## 11. Validation Results
+\## 10. Validation Results
 
 
 
@@ -476,23 +354,15 @@ Disconnect-MgGraph
 
 | IDM-06 | Department change and dynamic membership update | Passed |
 
-| IDM-07 | Microsoft Graph authentication | Passed |
-
-| IDM-08 | Microsoft Graph user and group retrieval | Passed |
-
-| IDM-09 | Full CSV-based automated provisioning | Not completed |
 
 
-
-\## 12. Laboratory Limitations
+\## 11. Laboratory Limitations
 
 
 
 \- The environment contains fictional test identities.
 
 \- A complete enterprise HR information system was not integrated.
-
-\- Full CSV-based provisioning automation was not completed.
 
 \- SCIM provisioning was not implemented.
 
@@ -502,7 +372,7 @@ Disconnect-MgGraph
 
 
 
-\## 13. Related Modules
+\## 12. Related Modules
 
 
 
@@ -514,11 +384,9 @@ Disconnect-MgGraph
 
 \- \[Hybrid Identity](../08-Hybrid-Identity/)
 
-\- \[Administration Scripts](../11-Scripts/)
 
 
-
-\## 14. Skills Demonstrated
+\## 13. Skills Demonstrated
 
 
 
@@ -531,8 +399,6 @@ Disconnect-MgGraph
 \- Attribute-based membership rules
 
 \- Group-based access management
-
-\- Microsoft Graph PowerShell
 
 \- Identity lifecycle fundamentals
 
