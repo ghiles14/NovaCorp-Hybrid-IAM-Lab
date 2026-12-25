@@ -65,55 +65,30 @@ The project focuses on identity security, access governance, privileged access m
 The laboratory combines an on-premises Active Directory infrastructure with Microsoft cloud identity and security services.
 
 
-
 ```mermaid
-
 flowchart TD
+    AD["Active Directory - AD DS / DNS"]
+    SYNC["Microsoft Entra Connect Sync"]
+    ENTRA["Microsoft Entra ID"]
 
-\&#x20;   AD\\\["Active Directory - AD DS / DNS"]
+    AD -->|Identity Sync and PHS| SYNC
+    SYNC --> ENTRA
+    ENTRA -->|Password Writeback| SYNC
+    SYNC --> AD
 
-\&#x20;   SYNC\\\["Microsoft Entra Connect Sync"]
+    ENTRA --> AUTH["MFA / SSPR / Conditional Access"]
+    ENTRA --> IGA["Lifecycle Workflows / Access Reviews"]
+    ENTRA --> PIM["Privileged Identity Management"]
+    ENTRA --> RBAC["Groups / App Roles"]
+    ENTRA --> LOGS["Sign-in and Audit Logs"]
 
-\&#x20;   ENTRA\\\["Microsoft Entra ID"]
+    RBAC --> OIDC["OIDC Application"]
+    ENTRA --> SAML["SAML Integration"]
 
-
-
-\&#x20;   AD -->|Identity Sync and PHS| SYNC
-
-\&#x20;   SYNC --> ENTRA
-
-\&#x20;   ENTRA -->|Password Writeback| SYNC
-
-\&#x20;   SYNC --> AD
-
-
-
-\&#x20;   ENTRA --> AUTH\\\["MFA / SSPR / Conditional Access"]
-
-\&#x20;   ENTRA --> IGA\\\["Lifecycle Workflows / Access Reviews"]
-
-\&#x20;   ENTRA --> PIM\\\["Privileged Identity Management"]
-
-\&#x20;   ENTRA --> RBAC\\\["Groups / App Roles"]
-
-\&#x20;   ENTRA --> LOGS\\\["Sign-in and Audit Logs"]
-
-
-
-\&#x20;   RBAC --> OIDC\\\["OIDC Application"]
-
-\&#x20;   ENTRA --> SAML\\\["SAML Integration"]
-
-
-
-\&#x20;   INTUNE\\\["Microsoft Intune"] -->|Device Compliance| ENTRA
-
-\&#x20;   PC\\\["Windows 11 Endpoint"] --> INTUNE
-
-\&#x20;   AUTH --> M365\\\["Microsoft 365"]
-
+    INTUNE["Microsoft Intune"] -->|Device Compliance| ENTRA
+    PC["Windows 11 Endpoint"] --> INTUNE
+    AUTH --> M365["Microsoft 365"]
 ```
-
 
 
 \## 4. Enterprise Organization
