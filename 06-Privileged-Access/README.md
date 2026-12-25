@@ -1,8 +1,8 @@
-\# Privileged Access Management (PAM)
+# Privileged Access Management (PAM)
 
 
 
-\## 1. Overview
+## 1. Overview
 
 
 
@@ -18,39 +18,39 @@ Two scenarios were implemented:
 
 
 
-\- PIM for Microsoft Entra Roles.
+- PIM for Microsoft Entra Roles.
 
-\- PIM for Groups.
-
-
-
-\## 2. Objectives
+- PIM for Groups.
 
 
 
-\- Reduce permanent privileged assignments.
-
-\- Implement Just-in-Time (JIT) access.
-
-\- Configure eligible role assignments.
-
-\- Enforce activation duration limits.
-
-\- Require activation justification.
-
-\- Implement approval-based access.
-
-\- Apply least privilege.
-
-\- Demonstrate Separation of Duties.
-
-\- Validate privilege revocation.
-
-\- Analyze privileged access audit events.
+## 2. Objectives
 
 
 
-\## 3. Privileged Access Architecture
+- Reduce permanent privileged assignments.
+
+- Implement Just-in-Time (JIT) access.
+
+- Configure eligible role assignments.
+
+- Enforce activation duration limits.
+
+- Require activation justification.
+
+- Implement approval-based access.
+
+- Apply least privilege.
+
+- Demonstrate Separation of Duties.
+
+- Validate privilege revocation.
+
+- Analyze privileged access audit events.
+
+
+
+## 3. Privileged Access Architecture
 
 
 
@@ -58,47 +58,47 @@ Two scenarios were implemented:
 
 flowchart TD
 
-&#x20;   USER\["Eligible User"]
+    USER["Eligible User"]
 
-&#x20;   PIM\["Microsoft Entra PIM"]
+    PIM["Microsoft Entra PIM"]
 
-&#x20;   REQUEST\["Activation Request"]
+    REQUEST["Activation Request"]
 
-&#x20;   APPROVAL{"Approval Decision"}
+    APPROVAL{"Approval Decision"}
 
-&#x20;   ACTIVE\["Temporary Active Assignment"]
+    ACTIVE["Temporary Active Assignment"]
 
-&#x20;   ROLE\["Entra Administrative Role"]
+    ROLE["Entra Administrative Role"]
 
-&#x20;   GROUP\["Privileged Group Membership"]
+    GROUP["Privileged Group Membership"]
 
-&#x20;   DENIED\["Access Denied"]
+    DENIED["Access Denied"]
 
-&#x20;   REVOKE\["Privilege Revocation"]
+    REVOKE["Privilege Revocation"]
 
-&#x20;   AUDIT\["Audit Logs"]
+    AUDIT["Audit Logs"]
 
 
 
-&#x20;   USER --> PIM
+    USER --> PIM
 
-&#x20;   PIM --> REQUEST
+    PIM --> REQUEST
 
-&#x20;   REQUEST --> APPROVAL
+    REQUEST --> APPROVAL
 
-&#x20;   APPROVAL -->|Approved| ACTIVE
+    APPROVAL -->|Approved| ACTIVE
 
-&#x20;   APPROVAL -->|Denied| DENIED
+    APPROVAL -->|Denied| DENIED
 
-&#x20;   ACTIVE --> ROLE
+    ACTIVE --> ROLE
 
-&#x20;   ACTIVE --> GROUP
+    ACTIVE --> GROUP
 
-&#x20;   ACTIVE --> REVOKE
+    ACTIVE --> REVOKE
 
-&#x20;   PIM --> AUDIT
+    PIM --> AUDIT
 
-&#x20;   REVOKE --> AUDIT
+    REVOKE --> AUDIT
 
 ```
 
@@ -108,20 +108,15 @@ This architecture illustrates the privileged access lifecycle.
 
 
 
-\## 4. Eligible vs Active Assignments
+## 4. Eligible vs Active Assignments
 
 
 
 | Assignment Type | Description |
-
 |---|---|
-
 | Eligible | User can request activation of a role or group membership |
-
 | Active | User currently holds the assigned privileges |
-
 | Permanent | Assignment has no configured expiration |
-
 | Time-bound | Assignment is limited to a defined period |
 
 
@@ -138,11 +133,11 @@ Eligibility duration and activation duration are independent.
 
 
 
-\## 5. PIM for Microsoft Entra Roles
+## 5. PIM for Microsoft Entra Roles
 
 
 
-\### Business Scenario
+### Business Scenario
 
 
 
@@ -158,34 +153,22 @@ The Groups Administrator role was selected instead of Global Administrator to re
 
 
 
-\### Configuration
+### Configuration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Test user | Sarah Laurent |
-
 | Department | IT |
-
 | Directory role | Groups Administrator |
-
 | Assignment type | Eligible |
-
 | Assignment scope | Directory |
-
 | Eligibility duration | 7 days |
-
 | Maximum activation duration | 1 hour |
-
 | Justification required | Yes |
-
 | Ticket information required | No |
-
 | Approval required | Enabled during the approval test |
-
 | MFA requirement | Initially enabled, later disabled for laboratory testing |
 
 
@@ -198,7 +181,7 @@ Although Groups Administrator is less privileged than Global Administrator, it r
 
 
 
-\## 6. Role Assignment Implementation
+## 6. Role Assignment Implementation
 
 
 
@@ -228,7 +211,7 @@ Although Groups Administrator is less privileged than Global Administrator, it r
 
 
 
-\## 7. Just-in-Time Role Activation
+## 7. Just-in-Time Role Activation
 
 
 
@@ -240,11 +223,11 @@ The activation request included:
 
 
 
-\- Requested administrative role.
+- Requested administrative role.
 
-\- Activation duration.
+- Activation duration.
 
-\- Business justification.
+- Business justification.
 
 
 
@@ -252,7 +235,7 @@ After successful activation, the eligible assignment became active.
 
 
 
-\### Activation Lifecycle
+### Activation Lifecycle
 
 
 
@@ -260,17 +243,17 @@ After successful activation, the eligible assignment became active.
 
 stateDiagram-v2
 
-&#x20;   \[\*] --> Eligible
+    [*] --> Eligible
 
-&#x20;   Eligible --> ActivationRequested
+    Eligible --> ActivationRequested
 
-&#x20;   ActivationRequested --> Active: Activation successful
+    ActivationRequested --> Active: Activation successful
 
-&#x20;   Active --> Eligible: Manual deactivation
+    Active --> Eligible: Manual deactivation
 
-&#x20;   Active --> Eligible: Activation expires
+    Active --> Eligible: Activation expires
 
-&#x20;   Eligible --> \[\*]: Eligibility expires
+    Eligible --> [*]: Eligibility expires
 
 ```
 
@@ -284,7 +267,7 @@ Automatic expiration is part of the configured lifecycle but was not independent
 
 
 
-\## 8. Administrative Permission Validation
+## 8. Administrative Permission Validation
 
 
 
@@ -292,36 +275,27 @@ After activating the Groups Administrator role, administrative operations were t
 
 
 
-\### Positive Tests
+### Positive Tests
 
 
 
 | Operation | Observed Result |
-
 |---|---|
-
 | Create a security group | Allowed |
-
 | Create TEST-PIM-GROUP | Successful |
-
 | Modify an existing group description | Allowed |
-
 | Modify TEST-DYNAMIC-HR description | Successful |
 
 
 
-\### Negative Tests
+### Negative Tests
 
 
 
 | Operation | Observed Result |
-
 |---|---|
-
 | Create a new user | Denied |
-
 | Reset another user's password | Denied |
-
 | Create a Conditional Access policy | Denied |
 
 
@@ -334,7 +308,7 @@ The selected role provided the permissions required for the tested group managem
 
 
 
-\## 9. Privilege Deactivation
+## 9. Privilege Deactivation
 
 
 
@@ -347,13 +321,9 @@ A new administrative session was established to verify the effective permissions
 
 
 | Test | Result |
-
 |---|---|
-
 | Manual role deactivation | Successful |
-
 | Active assignment removed | Confirmed |
-
 | Modify group after deactivation | Denied as expected |
 
 
@@ -362,7 +332,7 @@ The test demonstrated that administrative privileges were no longer available in
 
 
 
-\## 10. Approval-Based Activation
+## 10. Approval-Based Activation
 
 
 
@@ -370,29 +340,22 @@ The role activation policy was subsequently updated to require administrator app
 
 
 
-\### Configuration
+### Configuration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Requester | Sarah Laurent |
-
 | Approver | Laboratory administrator |
-
 | Role | Groups Administrator |
-
 | Approval required | Yes |
-
 | Justification required | Yes |
-
 | Maximum activation duration | 1 hour |
 
 
 
-\### Approval Workflow
+### Approval Workflow
 
 
 
@@ -400,56 +363,50 @@ The role activation policy was subsequently updated to require administrator app
 
 sequenceDiagram
 
-&#x20;   actor U as Eligible User
+    actor U as Eligible User
 
-&#x20;   participant PIM as Microsoft Entra PIM
+    participant PIM as Microsoft Entra PIM
 
-&#x20;   actor A as Approver
+    actor A as Approver
 
-&#x20;   participant ROLE as Administrative Role
+    participant ROLE as Administrative Role
 
 
 
-&#x20;   U->>PIM: Request role activation
+    U->>PIM: Request role activation
 
-&#x20;   PIM->>PIM: Validate eligibility
+    PIM->>PIM: Validate eligibility
 
-&#x20;   PIM->>A: Request approval
+    PIM->>A: Request approval
 
-&#x20;   PIM-->>U: Pending approval
+    PIM-->>U: Pending approval
 
-&#x20;   A->>PIM: Approve activation
+    A->>PIM: Approve activation
 
-&#x20;   PIM->>ROLE: Activate assignment
+    PIM->>ROLE: Activate assignment
 
-&#x20;   PIM-->>U: Role activation successful
+    PIM-->>U: Role activation successful
 
-&#x20;   U->>ROLE: Perform authorized operations
+    U->>ROLE: Perform authorized operations
 
-&#x20;   U->>PIM: Deactivate role
+    U->>PIM: Deactivate role
 
-&#x20;   PIM->>ROLE: Remove active assignment
+    PIM->>ROLE: Remove active assignment
 
 ```
 
 
 
-\### Validation
+### Validation
 
 
 
 | Scenario | Observed Result |
-
 |---|---|
-
 | Activation request submitted | Successful |
-
 | Request pending approval | Confirmed |
-
 | Administrative operation while pending | Denied |
-
 | Administrator approves request | Successful |
-
 | Role becomes active | Confirmed |
 
 
@@ -458,7 +415,7 @@ The approval workflow prevented the requester from obtaining the administrative 
 
 
 
-\## 11. Separation of Duties
+## 11. Separation of Duties
 
 
 
@@ -471,15 +428,10 @@ The laboratory demonstrated separation between:
 
 
 | Responsibility | Identity |
-
 |---|---|
-
 | Request administrative access | Sarah Laurent |
-
 | Approve administrative access | Laboratory administrator |
-
 | Perform authorized operations | Sarah Laurent |
-
 | Review privileged access events | Laboratory administrator |
 
 
@@ -496,7 +448,7 @@ A complete enterprise-wide Separation of Duties policy, including conflicting ro
 
 
 
-\## 12. PIM Audit and Monitoring
+## 12. PIM Audit and Monitoring
 
 
 
@@ -504,42 +456,36 @@ PIM resource audit logs were analyzed to reconstruct the administrative role act
 
 
 
-\### Observed Audit Events
+### Observed Audit Events
 
 
 
-\- Role activation requested.
+- Role activation requested.
 
-\- Role activation completed.
+- Role activation completed.
 
-\- Role deactivation requested.
+- Role deactivation requested.
 
-\- Role deactivation completed.
+- Role deactivation completed.
 
-\- Role activation policy updated.
+- Role activation policy updated.
 
-\- Approval requested.
+- Approval requested.
 
-\- Activation approved.
+- Activation approved.
 
 
 
-\### Observed Approval Timeline
+### Observed Approval Timeline
 
 
 
 | Time | Event |
-
 |---|---|
-
 | 16:48:33 | Role activation requested |
-
 | 16:48:34 | Approval requested |
-
 | 16:59:45 | Activation approved |
-
 | 16:59:52 | Role activation completed |
-
 | 17:59:45 | Scheduled activation expiration |
 
 
@@ -556,7 +502,7 @@ The scheduled expiration was recorded, but actual automatic expiration was not i
 
 
 
-\### Audit Information
+### Audit Information
 
 
 
@@ -564,23 +510,23 @@ The detailed activation event included:
 
 
 
-\- Event timestamp.
+- Event timestamp.
 
-\- Requesting identity.
+- Requesting identity.
 
-\- Administrative role.
+- Administrative role.
 
-\- Target identity.
+- Target identity.
 
-\- Resource scope.
+- Resource scope.
 
-\- Activation justification.
+- Activation justification.
 
-\- Operation status.
+- Operation status.
 
-\- Correlation ID.
+- Correlation ID.
 
-\- Scheduled expiration.
+- Scheduled expiration.
 
 
 
@@ -588,11 +534,11 @@ Sensitive tenant-specific identifiers are excluded from this repository.
 
 
 
-\## 13. PIM for Groups
+## 13. PIM for Groups
 
 
 
-\### Business Scenario
+### Business Scenario
 
 
 
@@ -612,24 +558,17 @@ PIM for Groups was used to provide temporary Reader access without granting perm
 
 
 
-\### Security Group Configuration
+### Security Group Configuration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Group name | PIM-OIDC-READER |
-
 | Group type | Security |
-
 | Membership type | Assigned |
-
 | Microsoft Entra role-assignable | No |
-
 | Associated application role | Reader |
-
 | Eligible member | Thomas Bernard |
 
 
@@ -638,33 +577,24 @@ The group was used for application authorization rather than directory role assi
 
 
 
-\## 14. PIM Group Membership Configuration
+## 14. PIM Group Membership Configuration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Assignment type | Eligible Member |
-
 | Eligibility duration | 7 days |
-
 | Maximum activation duration | 1 hour |
-
 | Justification required | Yes |
-
 | Approval required | Yes |
-
 | Approver | Laboratory administrator |
-
 | MFA requirement | Disabled for laboratory testing |
-
 | Ticket information required | No |
 
 
 
-\### Implementation
+### Implementation
 
 
 
@@ -690,7 +620,7 @@ The group was used for application authorization rather than directory role assi
 
 
 
-\## 15. Just-in-Time Application Access
+## 15. Just-in-Time Application Access
 
 
 
@@ -698,33 +628,33 @@ The group was used for application authorization rather than directory role assi
 
 flowchart LR
 
-&#x20;   USER\["Thomas Bernard"]
+    USER["Thomas Bernard"]
 
-&#x20;   PIM\["PIM for Groups"]
+    PIM["PIM for Groups"]
 
-&#x20;   APPROVAL\["Administrator Approval"]
+    APPROVAL["Administrator Approval"]
 
-&#x20;   GROUP\["PIM-OIDC-READER"]
+    GROUP["PIM-OIDC-READER"]
 
-&#x20;   ROLE\["Reader App Role"]
+    ROLE["Reader App Role"]
 
-&#x20;   TOKEN\["ID Token with Reader Claim"]
+    TOKEN["ID Token with Reader Claim"]
 
-&#x20;   APP\["NovaCorp OIDC Application"]
+    APP["NovaCorp OIDC Application"]
 
 
 
-&#x20;   USER -->|Activation request| PIM
+    USER -->|Activation request| PIM
 
-&#x20;   PIM --> APPROVAL
+    PIM --> APPROVAL
 
-&#x20;   APPROVAL -->|Approved| GROUP
+    APPROVAL -->|Approved| GROUP
 
-&#x20;   GROUP --> ROLE
+    GROUP --> ROLE
 
-&#x20;   ROLE --> TOKEN
+    ROLE --> TOKEN
 
-&#x20;   TOKEN --> APP
+    TOKEN --> APP
 
 ```
 
@@ -742,28 +672,19 @@ A new authentication session returned the expected Reader role claim.
 
 
 
-\## 16. Application Access Validation
+## 16. Application Access Validation
 
 
 
 | Scenario | Expected Result | Observed Result |
-
 |---|---|---|
-
 | Before PIM activation | Access denied | Passed |
-
 | Activation requested | Pending approval | Passed |
-
 | Administrator approves | Membership activated | Passed |
-
 | Active group membership | User present in group | Passed |
-
 | New application authentication | Access granted | Passed |
-
 | ID Token inspection | Reader role present | Passed |
-
 | Manual deactivation | Membership removed | Passed |
-
 | New authentication after deactivation | Access denied | Passed |
 
 
@@ -784,7 +705,7 @@ The application required an appropriate user or group assignment.
 
 
 
-\## 17. PIM Group Troubleshooting
+## 17. PIM Group Troubleshooting
 
 
 
@@ -820,7 +741,7 @@ The corresponding resource assignment must also be configured correctly.
 
 
 
-\## 18. Access Revocation and Existing Sessions
+## 18. Access Revocation and Existing Sessions
 
 
 
@@ -829,15 +750,10 @@ After manual PIM group deactivation, the following behavior was observed:
 
 
 | Component | Observed Behavior |
-
 |---|---|
-
 | Active group membership | Removed |
-
 | New application authentication | Denied |
-
 | Previously issued ID Token | Retained Reader claim |
-
 | Existing application interface | Read operation remained available |
 
 
@@ -850,7 +766,7 @@ Removing a group membership does not automatically modify an already issued toke
 
 
 
-\### Revocation Architecture
+### Revocation Architecture
 
 
 
@@ -858,33 +774,33 @@ Removing a group membership does not automatically modify an already issued toke
 
 flowchart TD
 
-&#x20;   REVOKE\["PIM Membership Deactivation"]
+    REVOKE["PIM Membership Deactivation"]
 
-&#x20;   GROUP\["Group Membership Removed"]
+    GROUP["Group Membership Removed"]
 
-&#x20;   NEW\["New Authentication"]
+    NEW["New Authentication"]
 
-&#x20;   OLD\["Existing Application Session"]
+    OLD["Existing Application Session"]
 
-&#x20;   DENIED\["Access Denied"]
+    DENIED["Access Denied"]
 
-&#x20;   CACHE\["Previously Issued Role Claim"]
+    CACHE["Previously Issued Role Claim"]
 
-&#x20;   UI\["Existing Read Interface"]
+    UI["Existing Read Interface"]
 
 
 
-&#x20;   REVOKE --> GROUP
+    REVOKE --> GROUP
 
-&#x20;   GROUP --> NEW
+    GROUP --> NEW
 
-&#x20;   GROUP --> OLD
+    GROUP --> OLD
 
-&#x20;   NEW --> DENIED
+    NEW --> DENIED
 
-&#x20;   OLD --> CACHE
+    OLD --> CACHE
 
-&#x20;   CACHE --> UI
+    CACHE --> UI
 
 ```
 
@@ -902,30 +818,20 @@ Complete refresh token revocation and immediate session termination were not ind
 
 
 
-\## 19. PIM for Roles vs PIM for Groups
+## 19. PIM for Roles vs PIM for Groups
 
 
 
 | Characteristic | PIM for Entra Roles | PIM for Groups |
-
 |---|---|---|
-
 | Managed object | Directory role | Group membership or ownership |
-
 | Laboratory identity | Sarah Laurent | Thomas Bernard |
-
 | Temporary permission | Groups Administrator | Reader application access |
-
 | Eligibility duration | 7 days | 7 days |
-
 | Activation duration | 1 hour | 1 hour |
-
 | Justification | Required | Required |
-
 | Approval | Validated | Validated |
-
 | Manual deactivation | Validated | Validated |
-
 | Automatic expiration | Not tested | Not tested |
 
 
@@ -934,85 +840,64 @@ Both scenarios demonstrate temporary access management using eligible assignment
 
 
 
-\## 20. Validation Summary
+## 20. Validation Summary
 
 
 
 | Test ID | Test Scenario | Result |
-
 |---|---|---|
-
 | PAM-01 | Eligible directory role assignment | Passed |
-
 | PAM-02 | Just-in-Time role activation | Passed |
-
 | PAM-03 | Group creation with active role | Passed |
-
 | PAM-04 | Group modification with active role | Passed |
-
 | PAM-05 | Unauthorized user creation | Denied as expected |
-
 | PAM-06 | Unauthorized password reset | Denied as expected |
-
 | PAM-07 | Unauthorized Conditional Access administration | Denied as expected |
-
 | PAM-08 | Manual role deactivation | Passed |
-
 | PAM-09 | Group modification after deactivation | Denied as expected |
-
 | PAM-10 | Approval-based role activation | Passed |
-
 | PAM-11 | PIM role audit analysis | Passed |
-
 | PAM-12 | Eligible group membership | Passed |
-
 | PAM-13 | Approval-based group activation | Passed |
-
 | PAM-14 | Temporary Reader application access | Passed |
-
 | PAM-15 | Reader role claim verification | Passed |
-
 | PAM-16 | Manual group membership deactivation | Passed |
-
 | PAM-17 | New authentication after revocation | Denied as expected |
-
 | PAM-18 | Existing session behavior after revocation | Observed |
-
 | PAM-19 | Automatic activation expiration | Not tested |
-
 | PAM-20 | PIM for Azure Resources | Not implemented |
 
 
 
-\## 21. Production Security Recommendations
+## 21. Production Security Recommendations
 
 
 
-\- Minimize permanent privileged assignments.
+- Minimize permanent privileged assignments.
 
-\- Prefer eligible assignments for administrative roles.
+- Prefer eligible assignments for administrative roles.
 
-\- Require strong authentication for privileged activation.
+- Require strong authentication for privileged activation.
 
-\- Use phishing-resistant authentication where appropriate.
+- Use phishing-resistant authentication where appropriate.
 
-\- Require justification for sensitive access.
+- Require justification for sensitive access.
 
-\- Require approval for critical administrative roles.
+- Require approval for critical administrative roles.
 
-\- Limit activation duration.
+- Limit activation duration.
 
-\- Separate requesters and approvers.
+- Separate requesters and approvers.
 
-\- Review privileged assignments periodically.
+- Review privileged assignments periodically.
 
-\- Monitor PIM audit events and security alerts.
+- Monitor PIM audit events and security alerts.
 
-\- Maintain protected emergency access accounts.
+- Maintain protected emergency access accounts.
 
-\- Implement appropriate session revocation mechanisms.
+- Implement appropriate session revocation mechanisms.
 
-\- Enforce authorization at protected backend resources.
+- Enforce authorization at protected backend resources.
 
 
 
@@ -1020,81 +905,81 @@ These recommendations describe production security practices rather than additio
 
 
 
-\## 22. Laboratory Limitations
+## 22. Laboratory Limitations
 
 
 
-\- MFA activation requirements were disabled during later laboratory tests.
+- MFA activation requirements were disabled during later laboratory tests.
 
-\- Automatic expiration was configured but not independently validated.
+- Automatic expiration was configured but not independently validated.
 
-\- PIM for Azure Resources was not implemented.
+- PIM for Azure Resources was not implemented.
 
-\- PIM security alerts were inspected but no alert was generated or remediated.
+- PIM security alerts were inspected but no alert was generated or remediated.
 
-\- PIM-specific Access Reviews were not implemented.
+- PIM-specific Access Reviews were not implemented.
 
-\- Detailed PIM group audit validation was not completed.
+- Detailed PIM group audit validation was not completed.
 
-\- Complete enterprise-wide Separation of Duties was not implemented.
+- Complete enterprise-wide Separation of Duties was not implemented.
 
-\- Immediate termination of existing application sessions was not demonstrated.
+- Immediate termination of existing application sessions was not demonstrated.
 
-\- Dedicated emergency access accounts were not independently validated.
-
-
-
-\## 23. Related Modules
+- Dedicated emergency access accounts were not independently validated.
 
 
 
-\- \[Identity Management](../02-Identity-Management/)
-
-\- \[Authentication and Access Security](../03-Authentication/)
-
-\- \[SSO and Identity Federation](../04-SSO-Federation/)
-
-\- \[Role-Based Access Control](../05-RBAC/)
-
-\- \[Identity Governance](../07-Identity-Governance/)
-
-\- \[Audit and Monitoring](../10-Audit-Monitoring/)
+## 23. Related Modules
 
 
 
-\## 24. Skills Demonstrated
+- [Identity Management](../02-Identity-Management/)
+
+- [Authentication and Access Security](../03-Authentication/)
+
+- [SSO and Identity Federation](../04-SSO-Federation/)
+
+- [Role-Based Access Control](../05-RBAC/)
+
+- [Identity Governance](../07-Identity-Governance/)
+
+- [Audit and Monitoring](../10-Audit-Monitoring/)
 
 
 
-\- Privileged Access Management
+## 24. Skills Demonstrated
 
-\- Microsoft Entra Privileged Identity Management
 
-\- PIM for Microsoft Entra Roles
 
-\- PIM for Groups
+- Privileged Access Management
 
-\- Just-in-Time Access
+- Microsoft Entra Privileged Identity Management
 
-\- Eligible and Active Assignments
+- PIM for Microsoft Entra Roles
 
-\- Privileged Role Administration
+- PIM for Groups
 
-\- Approval Workflows
+- Just-in-Time Access
 
-\- Separation of Duties
+- Eligible and Active Assignments
 
-\- Least Privilege
+- Privileged Role Administration
 
-\- Temporary Application Authorization
+- Approval Workflows
 
-\- Privilege Revocation
+- Separation of Duties
 
-\- Token and Session Management
+- Least Privilege
 
-\- Privileged Access Auditing
+- Temporary Application Authorization
 
-\- IAM Security Troubleshooting
+- Privilege Revocation
+
+- Token and Session Management
+
+- Privileged Access Auditing
+
+- IAM Security Troubleshooting
 
 
 

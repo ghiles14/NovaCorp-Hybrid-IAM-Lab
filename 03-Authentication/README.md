@@ -1,8 +1,8 @@
-\# Authentication and Access Security
+# Authentication and Access Security
 
 
 
-\## 1. Overview
+## 1. Overview
 
 
 
@@ -14,31 +14,31 @@ The objective is to strengthen authentication, enable secure password recovery a
 
 
 
-\## 2. Objectives
+## 2. Objectives
 
 
 
-\- Implement Multi-Factor Authentication (MFA).
+- Implement Multi-Factor Authentication (MFA).
 
-\- Configure Microsoft Authenticator.
+- Configure Microsoft Authenticator.
 
-\- Enable Self-Service Password Reset (SSPR).
+- Enable Self-Service Password Reset (SSPR).
 
-\- Implement Conditional Access policies.
+- Implement Conditional Access policies.
 
-\- Evaluate geographic access restrictions.
+- Evaluate geographic access restrictions.
 
-\- Explore authentication strengths.
+- Explore authentication strengths.
 
-\- Analyze authentication and access control logs.
-
-
-
-\## 3. Multi-Factor Authentication (MFA)
+- Analyze authentication and access control logs.
 
 
 
-\### Configuration
+## 3. Multi-Factor Authentication (MFA)
+
+
+
+### Configuration
 
 
 
@@ -47,22 +47,16 @@ Microsoft Authenticator was configured as an authentication method in Microsoft 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Authentication method | Microsoft Authenticator |
-
 | Test user | Alice Martin |
-
 | Authentication mechanism | Push notification |
-
 | Number Matching | Enabled |
-
 | Identity Provider | Microsoft Entra ID |
 
 
 
-\### Implementation
+### Implementation
 
 
 
@@ -86,7 +80,7 @@ Microsoft Authenticator was configured as an authentication method in Microsoft 
 
 
 
-\### Authentication Flow
+### Authentication Flow
 
 
 
@@ -94,37 +88,37 @@ Microsoft Authenticator was configured as an authentication method in Microsoft 
 
 flowchart TD
 
-&#x20;   USER\["User"]
+    USER["User"]
 
-&#x20;   LOGIN\["Username and Password"]
+    LOGIN["Username and Password"]
 
-&#x20;   ENTRA\["Microsoft Entra ID"]
+    ENTRA["Microsoft Entra ID"]
 
-&#x20;   CA\["Conditional Access Evaluation"]
+    CA["Conditional Access Evaluation"]
 
-&#x20;   MFA\["Microsoft Authenticator"]
+    MFA["Microsoft Authenticator"]
 
-&#x20;   CHECK{"MFA Successful?"}
+    CHECK{"MFA Successful?"}
 
-&#x20;   ACCESS\["Access Granted"]
+    ACCESS["Access Granted"]
 
-&#x20;   DENIED\["Access Denied"]
+    DENIED["Access Denied"]
 
 
 
-&#x20;   USER --> LOGIN
+    USER --> LOGIN
 
-&#x20;   LOGIN --> ENTRA
+    LOGIN --> ENTRA
 
-&#x20;   ENTRA --> CA
+    ENTRA --> CA
 
-&#x20;   CA --> MFA
+    CA --> MFA
 
-&#x20;   MFA --> CHECK
+    MFA --> CHECK
 
-&#x20;   CHECK -->|Yes| ACCESS
+    CHECK -->|Yes| ACCESS
 
-&#x20;   CHECK -->|No| DENIED
+    CHECK -->|No| DENIED
 
 ```
 
@@ -134,7 +128,7 @@ This diagram illustrates a sign-in requiring MFA, assuming all other access cond
 
 
 
-\### Validation
+### Validation
 
 
 
@@ -146,11 +140,11 @@ MFA enforcement was subsequently validated through Conditional Access and sign-i
 
 
 
-\## 4. Self-Service Password Reset (SSPR)
+## 4. Self-Service Password Reset (SSPR)
 
 
 
-\### Configuration
+### Configuration
 
 
 
@@ -159,24 +153,17 @@ A dedicated security group was created to control the scope of password reset fu
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Security group | TEST-SSPR |
-
 | Initial test user | Alice Martin |
-
 | SSPR scope | Selected |
-
 | Required authentication methods | 2 |
-
 | Registered methods | Microsoft Authenticator and SMS |
-
 | Negative test user | Thomas Bernard |
 
 
 
-\### Implementation
+### Implementation
 
 
 
@@ -202,7 +189,7 @@ A dedicated security group was created to control the scope of password reset fu
 
 
 
-\### Password Reset Flow
+### Password Reset Flow
 
 
 
@@ -210,57 +197,53 @@ A dedicated security group was created to control the scope of password reset fu
 
 flowchart TD
 
-&#x20;   USER\["Password Reset Request"]
+    USER["Password Reset Request"]
 
-&#x20;   SCOPE{"User in SSPR Scope?"}
+    SCOPE{"User in SSPR Scope?"}
 
-&#x20;   VERIFY\["Identity Verification"]
+    VERIFY["Identity Verification"]
 
-&#x20;   CHECK{"Verification Successful?"}
+    CHECK{"Verification Successful?"}
 
-&#x20;   RESET\["Set New Password"]
+    RESET["Set New Password"]
 
-&#x20;   AUDIT\["Audit Event"]
+    AUDIT["Audit Event"]
 
-&#x20;   DENIED\["Request Denied"]
+    DENIED["Request Denied"]
 
 
 
-&#x20;   USER --> SCOPE
+    USER --> SCOPE
 
-&#x20;   SCOPE -->|Yes| VERIFY
+    SCOPE -->|Yes| VERIFY
 
-&#x20;   SCOPE -->|No| DENIED
+    SCOPE -->|No| DENIED
 
-&#x20;   VERIFY --> CHECK
+    VERIFY --> CHECK
 
-&#x20;   CHECK -->|Yes| RESET
+    CHECK -->|Yes| RESET
 
-&#x20;   CHECK -->|No| DENIED
+    CHECK -->|No| DENIED
 
-&#x20;   RESET --> AUDIT
+    RESET --> AUDIT
 
 ```
 
 
 
-\### Validation Results
+### Validation Results
 
 
 
 | Scenario | Expected Result | Observed Result |
-
 |---|---|---|
-
 | Alice requests password reset | Password reset permitted | Passed |
-
 | Thomas requests password reset | Password reset denied | Passed |
-
 | Successful password reset | Audit event generated | Passed |
 
 
 
-\### Audit Events
+### Audit Events
 
 
 
@@ -268,9 +251,9 @@ The following successful events were observed:
 
 
 
-\- Self-service password reset flow activity progress.
+- Self-service password reset flow activity progress.
 
-\- Reset password (self-service).
+- Reset password (self-service).
 
 
 
@@ -282,11 +265,11 @@ SSPR was later extended to synchronized Active Directory identities using Passwo
 
 
 
-See \[Hybrid Identity](../08-Hybrid-Identity/).
+See [Hybrid Identity](../08-Hybrid-Identity/).
 
 
 
-\## 5. Conditional Access
+## 5. Conditional Access
 
 
 
@@ -294,7 +277,7 @@ Conditional Access evaluates identity, application, network and device signals t
 
 
 
-\### Policy Evaluation
+### Policy Evaluation
 
 
 
@@ -302,41 +285,41 @@ Conditional Access evaluates identity, application, network and device signals t
 
 flowchart TD
 
-&#x20;   REQUEST\["Access Request"]
+    REQUEST["Access Request"]
 
-&#x20;   SIGNALS\["User, Application, Network and Device Signals"]
+    SIGNALS["User, Application, Network and Device Signals"]
 
-&#x20;   POLICY\["Conditional Access Policies"]
+    POLICY["Conditional Access Policies"]
 
-&#x20;   EVAL{"Policy Evaluation"}
+    EVAL{"Policy Evaluation"}
 
-&#x20;   GRANT\["Grant Access"]
+    GRANT["Grant Access"]
 
-&#x20;   CONTROL\["Require Security Controls"]
+    CONTROL["Require Security Controls"]
 
-&#x20;   BLOCK\["Block Access"]
+    BLOCK["Block Access"]
 
-&#x20;   CHECK{"Controls Satisfied?"}
+    CHECK{"Controls Satisfied?"}
 
 
 
-&#x20;   REQUEST --> SIGNALS
+    REQUEST --> SIGNALS
 
-&#x20;   SIGNALS --> POLICY
+    SIGNALS --> POLICY
 
-&#x20;   POLICY --> EVAL
+    POLICY --> EVAL
 
-&#x20;   EVAL --> GRANT
+    EVAL --> GRANT
 
-&#x20;   EVAL --> CONTROL
+    EVAL --> CONTROL
 
-&#x20;   EVAL --> BLOCK
+    EVAL --> BLOCK
 
-&#x20;   CONTROL --> CHECK
+    CONTROL --> CHECK
 
-&#x20;   CHECK -->|Yes| GRANT
+    CHECK -->|Yes| GRANT
 
-&#x20;   CHECK -->|No| BLOCK
+    CHECK -->|No| BLOCK
 
 ```
 
@@ -346,33 +329,26 @@ Multiple applicable policies are evaluated together. A blocking policy takes pre
 
 
 
-\## 6. CA001 - Require MFA
+## 6. CA001 - Require MFA
 
 
 
-\### Policy Configuration
+### Policy Configuration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Policy name | CA001 - Require MFA |
-
 | Target user | Alice Martin |
-
 | Target resources | All resources |
-
 | Grant control | Require multifactor authentication |
-
 | Initial state | Report-only |
-
 | Test enforcement state | On |
 
 
 
-\### Implementation
+### Implementation
 
 
 
@@ -396,7 +372,7 @@ Multiple applicable policies are evaluated together. A blocking policy takes pre
 
 
 
-\### Validation
+### Validation
 
 
 
@@ -408,7 +384,7 @@ Observed result:
 
 
 
-\- Report-only: User action required.
+- Report-only: User action required.
 
 
 
@@ -428,11 +404,11 @@ The final tenant-wide Security Defaults configuration was not independently veri
 
 
 
-\## 7. CA003 - Block Outside France
+## 7. CA003 - Block Outside France
 
 
 
-\### Named Location
+### Named Location
 
 
 
@@ -441,44 +417,31 @@ A country-based Named Location was created.
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Name | LOC - France |
-
 | Location type | Country-based |
-
 | Country | France |
-
 | Location determination | IP address |
 
 
 
-\### Policy Configuration
+### Policy Configuration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Policy name | CA003 - Block Outside France |
-
 | Target user | Alice Martin |
-
 | Target resources | All resources |
-
 | Included locations | Any location |
-
 | Excluded location | LOC - France |
-
 | Access control | Block access |
-
 | Policy state | Report-only |
 
 
 
-\### Policy Logic
+### Policy Logic
 
 
 
@@ -486,40 +449,37 @@ A country-based Named Location was created.
 
 flowchart TD
 
-&#x20;   LOGIN\["Sign-in Request"]
+    LOGIN["Sign-in Request"]
 
-&#x20;   LOCATION{"IP Location in France?"}
+    LOCATION{"IP Location in France?"}
 
-&#x20;   EXCLUDE\["Policy Not Applicable"]
+    EXCLUDE["Policy Not Applicable"]
 
-&#x20;   BLOCK\["Block Policy Applicable"]
+    BLOCK["Block Policy Applicable"]
 
-&#x20;   REPORT\["Report-only Evaluation"]
+    REPORT["Report-only Evaluation"]
 
 
 
-&#x20;   LOGIN --> LOCATION
+    LOGIN --> LOCATION
 
-&#x20;   LOCATION -->|Yes| EXCLUDE
+    LOCATION -->|Yes| EXCLUDE
 
-&#x20;   LOCATION -->|No| BLOCK
+    LOCATION -->|No| BLOCK
 
-&#x20;   BLOCK --> REPORT
+    BLOCK --> REPORT
 
 ```
 
 
 
-\### What If Validation
+### What If Validation
 
 
 
 | Simulated Location | Expected Policy Result |
-
 |---|---|
-
 | France | Policy not applicable |
-
 | Germany | Block policy applicable |
 
 
@@ -536,7 +496,7 @@ IP-based geographic restrictions are not a guarantee of the user's physical loca
 
 
 
-\## 8. Authentication Strengths
+## 8. Authentication Strengths
 
 
 
@@ -545,13 +505,9 @@ Authentication Strengths were explored to understand how Conditional Access can 
 
 
 | Authentication Strength | Purpose |
-
 |---|---|
-
 | Multifactor authentication | Require accepted MFA combinations |
-
 | Passwordless MFA | Require supported passwordless methods |
-
 | Phishing-resistant MFA | Require phishing-resistant authentication methods |
 
 
@@ -564,7 +520,7 @@ A complete passwordless or phishing-resistant authentication test was not finali
 
 
 
-\## 9. CA006 - Require Compliant Device
+## 9. CA006 - Require Compliant Device
 
 
 
@@ -573,52 +529,39 @@ This policy integrates Microsoft Entra Conditional Access with Microsoft Intune.
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Policy name | CA006 - Require Compliant Device |
-
 | Target user | Alice Martin |
-
 | Target resources | Office 365 |
-
 | Device platform | Windows |
-
 | Grant control | Require device to be marked as compliant |
-
 | Initial state | Report-only |
-
 | Test enforcement state | On |
 
 
 
-\### Validation
+### Validation
 
 
 
 | Device Scenario | Observed Result |
-
 |---|---|
-
 | Intune-managed compliant Windows VM | Access granted |
-
 | Unmanaged physical computer | Access denied |
-
 | Entra Registered compliant device | Access granted |
-
 | Entra Joined compliant device | Access granted |
 
 
 
-Detailed device configuration is documented in \[Device Management](../09-Device-Management/).
+Detailed device configuration is documented in [Device Management](../09-Device-Management/).
 
 
 
-\## 10. Report-only Mode and What If
+## 10. Report-only Mode and What If
 
 
 
-\### Report-only Mode
+### Report-only Mode
 
 
 
@@ -630,7 +573,7 @@ It was used to analyze policy applicability before enabling enforcement.
 
 
 
-\### What If
+### What If
 
 
 
@@ -639,18 +582,14 @@ The What If tool was used to simulate Conditional Access scenarios based on sele
 
 
 | Feature | Report-only | What If |
-
 |---|---|---|
-
 | Evaluation | Actual sign-in | Simulated conditions |
-
 | Policy enforcement | No | No |
-
 | Primary purpose | Impact assessment | Policy applicability analysis |
 
 
 
-\## 11. Authentication Monitoring
+## 11. Authentication Monitoring
 
 
 
@@ -662,29 +601,29 @@ The following information was analyzed:
 
 
 
-\- User identity.
+- User identity.
 
-\- Application and target resource.
+- Application and target resource.
 
-\- Authentication requirement.
+- Authentication requirement.
 
-\- Authentication methods.
+- Authentication methods.
 
-\- Sign-in status.
+- Sign-in status.
 
-\- Conditional Access policy results.
+- Conditional Access policy results.
 
-\- IP address and location.
+- IP address and location.
 
-\- Device identity.
+- Device identity.
 
-\- Device compliance status.
+- Device compliance status.
 
-\- Device management status.
+- Device management status.
 
-\- Correlation ID.
+- Correlation ID.
 
-\- Authentication error codes.
+- Authentication error codes.
 
 
 
@@ -692,63 +631,49 @@ Failed authentication attempts were also generated to explore unsuccessful sign-
 
 
 
-\## 12. Validation Summary
+## 12. Validation Summary
 
 
 
 | Test ID | Test Scenario | Result |
-
 |---|---|---|
-
 | AUTH-01 | Microsoft Authenticator registration | Passed |
-
 | AUTH-02 | Number Matching challenge | Passed |
-
 | AUTH-03 | Conditional Access MFA enforcement | Passed |
-
 | AUTH-04 | SSPR for authorized user | Passed |
-
 | AUTH-05 | SSPR for unauthorized user | Denied as expected |
-
 | AUTH-06 | SSPR audit event verification | Passed |
-
 | AUTH-07 | Report-only policy evaluation | Passed |
-
 | AUTH-08 | What If simulation for France | Passed |
-
 | AUTH-09 | What If simulation for Germany | Passed |
-
 | AUTH-10 | Actual geographic access blocking | Not tested |
-
 | AUTH-11 | Passwordless authentication | Partially explored |
-
 | AUTH-12 | Compliant device access | Passed |
-
 | AUTH-13 | Unmanaged device access | Blocked as expected |
 
 
 
-\## 13. Security Considerations
+## 13. Security Considerations
 
 
 
-\- Deploy Conditional Access policies progressively.
+- Deploy Conditional Access policies progressively.
 
-\- Use dedicated pilot groups before organization-wide enforcement.
+- Use dedicated pilot groups before organization-wide enforcement.
 
-\- Evaluate policies in Report-only mode.
+- Evaluate policies in Report-only mode.
 
-\- Maintain protected emergency access accounts.
+- Maintain protected emergency access accounts.
 
-\- Apply phishing-resistant authentication where appropriate.
+- Apply phishing-resistant authentication where appropriate.
 
-\- Avoid relying exclusively on geographic restrictions.
+- Avoid relying exclusively on geographic restrictions.
 
-\- Monitor authentication failures and policy results.
+- Monitor authentication failures and policy results.
 
-\- Protect authentication method registration.
+- Protect authentication method registration.
 
-\- Review authentication policies periodically.
+- Review authentication policies periodically.
 
 
 
@@ -756,55 +681,55 @@ These are production security recommendations, not a claim that every control wa
 
 
 
-\## 14. Laboratory Limitations
+## 14. Laboratory Limitations
 
 
 
-\- Conditional Access policies were primarily tested with pilot identities.
+- Conditional Access policies were primarily tested with pilot identities.
 
-\- Geographic restrictions were validated through simulation.
+- Geographic restrictions were validated through simulation.
 
-\- Passwordless and phishing-resistant authentication were not fully validated.
+- Passwordless and phishing-resistant authentication were not fully validated.
 
-\- Legacy authentication blocking was not implemented.
+- Legacy authentication blocking was not implemented.
 
-\- Risk-based Conditional Access and Identity Protection were not implemented.
+- Risk-based Conditional Access and Identity Protection were not implemented.
 
-\- Emergency access accounts were not independently validated.
+- Emergency access accounts were not independently validated.
 
-\- The final tenant-wide authentication policy configuration was not independently verified.
-
-
-
-\## 15. Skills Demonstrated
+- The final tenant-wide authentication policy configuration was not independently verified.
 
 
 
-\- Microsoft Entra authentication administration
+## 15. Skills Demonstrated
 
-\- Multi-Factor Authentication
 
-\- Microsoft Authenticator
 
-\- Self-Service Password Reset
+- Microsoft Entra authentication administration
 
-\- Conditional Access
+- Multi-Factor Authentication
 
-\- Named Locations
+- Microsoft Authenticator
 
-\- Authentication Strengths fundamentals
+- Self-Service Password Reset
 
-\- Report-only policy evaluation
+- Conditional Access
 
-\- What If analysis
+- Named Locations
 
-\- Device-based access control
+- Authentication Strengths fundamentals
 
-\- Authentication troubleshooting
+- Report-only policy evaluation
 
-\- Security log analysis
+- What If analysis
 
-\- Zero Trust principles
+- Device-based access control
+
+- Authentication troubleshooting
+
+- Security log analysis
+
+- Zero Trust principles
 
 
 

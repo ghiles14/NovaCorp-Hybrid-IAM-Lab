@@ -1,8 +1,8 @@
-\# Audit, Monitoring and IAM Security Operations
+# Audit, Monitoring and IAM Security Operations
 
 
 
-\## 1. Overview
+## 1. Overview
 
 
 
@@ -18,55 +18,55 @@ The laboratory combines monitoring capabilities from:
 
 
 
-\- Microsoft Entra Sign-in Logs.
+- Microsoft Entra Sign-in Logs.
 
-\- Microsoft Entra Audit Logs.
+- Microsoft Entra Audit Logs.
 
-\- Conditional Access.
+- Conditional Access.
 
-\- Privileged Identity Management.
+- Privileged Identity Management.
 
-\- Self-Service Password Reset.
+- Self-Service Password Reset.
 
-\- Lifecycle Workflows.
+- Lifecycle Workflows.
 
-\- Access Reviews.
+- Access Reviews.
 
-\- Microsoft Intune.
+- Microsoft Intune.
 
-\- Microsoft Entra Connect Sync.
-
-
-
-\## 2. Objectives
+- Microsoft Entra Connect Sync.
 
 
 
-\- Analyze successful and failed authentication events.
-
-\- Investigate application access failures.
-
-\- Understand Microsoft Entra authentication error codes.
-
-\- Analyze Conditional Access decisions.
-
-\- Verify privileged role activation and deactivation.
-
-\- Investigate password reset operations.
-
-\- Monitor automated identity lifecycle operations.
-
-\- Review access certification decisions.
-
-\- Correlate identity and device information.
-
-\- Understand identity-related security detection scenarios.
-
-\- Develop IAM troubleshooting and SOC investigation skills.
+## 2. Objectives
 
 
 
-\## 3. Monitoring Architecture
+- Analyze successful and failed authentication events.
+
+- Investigate application access failures.
+
+- Understand Microsoft Entra authentication error codes.
+
+- Analyze Conditional Access decisions.
+
+- Verify privileged role activation and deactivation.
+
+- Investigate password reset operations.
+
+- Monitor automated identity lifecycle operations.
+
+- Review access certification decisions.
+
+- Correlate identity and device information.
+
+- Understand identity-related security detection scenarios.
+
+- Develop IAM troubleshooting and SOC investigation skills.
+
+
+
+## 3. Monitoring Architecture
 
 
 
@@ -74,67 +74,67 @@ The laboratory combines monitoring capabilities from:
 
 flowchart TD
 
-&#x20;   USERS\["User Authentication"]
+    USERS["User Authentication"]
 
-&#x20;   ADMIN\["Administrative Operations"]
+    ADMIN["Administrative Operations"]
 
-&#x20;   PIM\["Privileged Access"]
+    PIM["Privileged Access"]
 
-&#x20;   SSPR\["Password Reset"]
+    SSPR["Password Reset"]
 
-&#x20;   IGA\["Identity Governance"]
+    IGA["Identity Governance"]
 
-&#x20;   DEVICE\["Managed Devices"]
+    DEVICE["Managed Devices"]
 
-&#x20;   SYNC\["Hybrid Synchronization"]
-
-
-
-&#x20;   SIGNIN\["Entra Sign-in Logs"]
-
-&#x20;   AUDIT\["Entra Audit Logs"]
-
-&#x20;   HISTORY\["Workflow History"]
-
-&#x20;   INTUNE\["Intune Monitoring"]
-
-&#x20;   CONNECT\["Synchronization Service Manager"]
+    SYNC["Hybrid Synchronization"]
 
 
 
-&#x20;   USERS --> SIGNIN
+    SIGNIN["Entra Sign-in Logs"]
 
-&#x20;   ADMIN --> AUDIT
+    AUDIT["Entra Audit Logs"]
 
-&#x20;   PIM --> AUDIT
+    HISTORY["Workflow History"]
 
-&#x20;   SSPR --> AUDIT
+    INTUNE["Intune Monitoring"]
 
-&#x20;   IGA --> HISTORY
-
-&#x20;   IGA --> AUDIT
-
-&#x20;   DEVICE --> INTUNE
-
-&#x20;   DEVICE --> SIGNIN
-
-&#x20;   SYNC --> CONNECT
+    CONNECT["Synchronization Service Manager"]
 
 
 
-&#x20;   SIGNIN --> ANALYSIS\["Security Investigation"]
+    USERS --> SIGNIN
 
-&#x20;   AUDIT --> ANALYSIS
+    ADMIN --> AUDIT
 
-&#x20;   HISTORY --> ANALYSIS
+    PIM --> AUDIT
 
-&#x20;   INTUNE --> ANALYSIS
+    SSPR --> AUDIT
 
-&#x20;   CONNECT --> ANALYSIS
+    IGA --> HISTORY
+
+    IGA --> AUDIT
+
+    DEVICE --> INTUNE
+
+    DEVICE --> SIGNIN
+
+    SYNC --> CONNECT
 
 
 
-&#x20;   ANALYSIS --> RESPONSE\["Investigation and Remediation"]
+    SIGNIN --> ANALYSIS["Security Investigation"]
+
+    AUDIT --> ANALYSIS
+
+    HISTORY --> ANALYSIS
+
+    INTUNE --> ANALYSIS
+
+    CONNECT --> ANALYSIS
+
+
+
+    ANALYSIS --> RESPONSE["Investigation and Remediation"]
 
 ```
 
@@ -148,28 +148,19 @@ No centralized SIEM platform was deployed.
 
 
 
-\## 4. Sign-in Logs vs Audit Logs
+## 4. Sign-in Logs vs Audit Logs
 
 
 
 | Characteristic | Sign-in Logs | Audit Logs |
-
 |---|---|---|
-
 | Primary purpose | Authentication monitoring | Directory operation monitoring |
-
 | Typical question | Who attempted to authenticate? | Who modified an identity or resource? |
-
 | Authentication status | Available | Not the primary purpose |
-
 | Conditional Access results | Available | Policy configuration changes |
-
 | Device information | Available when reported | Device management operations |
-
 | Group membership changes | Not the primary purpose | Available |
-
 | Password reset operations | Related authentication events | Available |
-
 | Administrative changes | Limited authentication context | Available |
 
 
@@ -178,7 +169,7 @@ Both log sources provide complementary visibility into identity security.
 
 
 
-\## 5. Microsoft Entra Sign-in Logs
+## 5. Microsoft Entra Sign-in Logs
 
 
 
@@ -191,41 +182,23 @@ The following information was investigated:
 
 
 | Field | Investigation Purpose |
-
 |---|---|
-
 | Date and time | Establish the event timeline |
-
 | User | Identify the authentication subject |
-
 | User ID | Correlate the identity across events |
-
 | Application | Identify the requesting application |
-
 | Resource | Identify the target resource |
-
 | IP address | Investigate the network source |
-
 | Location | Evaluate geographic context |
-
 | Authentication requirement | Identify single-factor or multifactor requirements |
-
 | Authentication details | Review authentication methods and results |
-
 | Sign-in status | Determine success or failure |
-
 | Error code | Investigate authentication failures |
-
 | Conditional Access | Identify policy evaluation results |
-
 | Device ID | Correlate device identity |
-
 | Device compliance | Evaluate reported device security status |
-
 | Device management | Identify managed device status |
-
 | Correlation ID | Correlate related authentication activity |
-
 | Request ID | Identify a specific authentication request |
 
 
@@ -234,7 +207,7 @@ Sensitive identifiers and raw authentication tokens are excluded from this repos
 
 
 
-\## 6. Successful Authentication Investigation
+## 6. Successful Authentication Investigation
 
 
 
@@ -242,38 +215,24 @@ A successful authentication event associated with the NovaCorp OIDC application 
 
 
 
-\### Observed Event
+### Observed Event
 
 
 
 | Field | Observed Value |
-
 |---|---|
-
 | Date | December 21, 2026 |
-
 | Time | 13:58:34 UTC |
-
 | User | Alice Martin |
-
 | Application | NovaCorp - Application OIDC |
-
 | Resource | Microsoft Graph |
-
 | Sign-in status | Success |
-
 | Authentication requirement | Single-factor authentication |
-
 | User type | Member |
-
 | Cross-tenant access | None |
-
 | Client application | Browser |
-
 | Continuous Access Evaluation | No |
-
 | Token protection status | Unbound |
-
 | Processing latency | 141 ms |
 
 
@@ -290,7 +249,7 @@ An unbound token status does not independently establish token theft or maliciou
 
 
 
-\## 7. Application vs Resource
+## 7. Application vs Resource
 
 
 
@@ -299,20 +258,15 @@ Microsoft Entra sign-in logs distinguish between the requesting application and 
 
 
 | Component | Laboratory Example |
-
 |---|---|
-
 | Client application | NovaCorp - Application OIDC |
-
 | Identity provider | Microsoft Entra ID |
-
 | Protected resource | Microsoft Graph |
-
 | Delegated permission | User.Read |
 
 
 
-\### Access Architecture
+### Access Architecture
 
 
 
@@ -320,25 +274,25 @@ Microsoft Entra sign-in logs distinguish between the requesting application and 
 
 sequenceDiagram
 
-&#x20;   actor U as User
+    actor U as User
 
-&#x20;   participant APP as OIDC Application
+    participant APP as OIDC Application
 
-&#x20;   participant ENTRA as Microsoft Entra ID
+    participant ENTRA as Microsoft Entra ID
 
-&#x20;   participant API as Microsoft Graph
+    participant API as Microsoft Graph
 
 
 
-&#x20;   U->>APP: Authenticate
+    U->>APP: Authenticate
 
-&#x20;   APP->>ENTRA: Request authentication and authorization
+    APP->>ENTRA: Request authentication and authorization
 
-&#x20;   ENTRA-->>APP: Issue tokens
+    ENTRA-->>APP: Issue tokens
 
-&#x20;   APP->>API: Authorized API request
+    APP->>API: Authorized API request
 
-&#x20;   API-->>APP: User information
+    API-->>APP: User information
 
 ```
 
@@ -348,7 +302,7 @@ Distinguishing the client application from the target resource is important when
 
 
 
-\## 8. Failed Authentication Investigation
+## 8. Failed Authentication Investigation
 
 
 
@@ -360,7 +314,7 @@ The purpose was to explore how unsuccessful authentication attempts appear in Mi
 
 
 
-\### Investigation Procedure
+### Investigation Procedure
 
 
 
@@ -398,7 +352,7 @@ No actual malicious authentication campaign was conducted.
 
 
 
-\## 9. Microsoft Entra Authentication Error Codes
+## 9. Microsoft Entra Authentication Error Codes
 
 
 
@@ -407,19 +361,12 @@ The following error codes were studied during authentication troubleshooting.
 
 
 | Error Code | General Meaning | Investigation Focus |
-
 |---|---|---|
-
 | AADSTS50126 | Invalid username or password | Credential failure |
-
 | AADSTS50053 | Account lockout or sign-in blocked for security reasons | Failure reason and security context |
-
 | AADSTS50074 | Strong authentication required | MFA requirement |
-
 | AADSTS500121 | Failure during strong authentication | MFA challenge and authentication details |
-
 | AADSTS53003 | Access blocked by Conditional Access | Applied access policies |
-
 | AADSTS50105 | User not assigned to the application | Application and group assignments |
 
 
@@ -440,7 +387,7 @@ Error codes must be interpreted together with the detailed failure reason and au
 
 
 
-\## 10. Conditional Access Monitoring
+## 10. Conditional Access Monitoring
 
 
 
@@ -448,48 +395,41 @@ Conditional Access results were analyzed to understand the security policies aff
 
 
 
-\### Investigation Elements
+### Investigation Elements
 
 
 
-\- Policy name.
+- Policy name.
 
-\- Policy state.
+- Policy state.
 
-\- User scope.
+- User scope.
 
-\- Target resource.
+- Target resource.
 
-\- Network conditions.
+- Network conditions.
 
-\- Device platform.
+- Device platform.
 
-\- Grant controls.
+- Grant controls.
 
-\- Policy evaluation result.
+- Policy evaluation result.
 
-\- Authentication requirements.
+- Authentication requirements.
 
 
 
-\### Conditional Access Results
+### Conditional Access Results
 
 
 
 | Result | Interpretation |
-
 |---|---|
-
 | Success | Applicable policy requirements were satisfied |
-
 | Failure | Applicable policy requirements were not satisfied |
-
 | Not applied | Policy conditions were not met |
-
 | Report-only: Success | Evaluated requirements were satisfied without enforcement |
-
 | Report-only: Failure | Evaluated requirements were not satisfied |
-
 | Report-only: User action required | Additional user interaction would be required |
 
 
@@ -502,7 +442,7 @@ Other applicable policies may also affect the final access decision.
 
 
 
-\## 11. MFA Policy Investigation
+## 11. MFA Policy Investigation
 
 
 
@@ -510,22 +450,16 @@ The CA001 - Require MFA policy was evaluated using Report-only mode and enforcem
 
 
 
-\### Observed Scenario
+### Observed Scenario
 
 
 
 | Parameter | Result |
-
 |---|---|
-
 | Target identity | Alice Martin |
-
 | Policy | CA001 - Require MFA |
-
 | Report-only result | User action required |
-
 | Enforced authentication | MFA challenge observed |
-
 | Authentication method | Microsoft Authenticator |
 
 
@@ -538,7 +472,7 @@ The Report-only result demonstrated how an additional authentication requirement
 
 
 
-\## 12. Device-Based Access Investigation
+## 12. Device-Based Access Investigation
 
 
 
@@ -546,29 +480,22 @@ The CA006 - Require Compliant Device policy was used to investigate device-relat
 
 
 
-\### Positive Scenario
+### Positive Scenario
 
 
 
 | Parameter | Observed Result |
-
 |---|---|
-
 | Device managed | Yes |
-
 | Device compliant | Yes |
-
 | Device join type | Microsoft Entra Joined |
-
 | Grant control | RequireCompliantDevice |
-
 | Conditional Access result | Success |
-
 | Application access | Granted |
 
 
 
-\### Negative Scenario
+### Negative Scenario
 
 
 
@@ -580,7 +507,7 @@ The access attempt was blocked by Conditional Access.
 
 
 
-\### Investigation Workflow
+### Investigation Workflow
 
 
 
@@ -588,39 +515,39 @@ The access attempt was blocked by Conditional Access.
 
 flowchart TD
 
-&#x20;   EVENT\["Sign-in Event"]
+    EVENT["Sign-in Event"]
 
-&#x20;   STATUS{"Authentication Successful?"}
+    STATUS{"Authentication Successful?"}
 
-&#x20;   AUTH\["Investigate Authentication Failure"]
+    AUTH["Investigate Authentication Failure"]
 
-&#x20;   CA\["Inspect Conditional Access"]
+    CA["Inspect Conditional Access"]
 
-&#x20;   DEVICE\["Inspect Device Identity"]
+    DEVICE["Inspect Device Identity"]
 
-&#x20;   MDM\["Verify Intune Management"]
+    MDM["Verify Intune Management"]
 
-&#x20;   COMPLIANCE\["Verify Compliance Status"]
+    COMPLIANCE["Verify Compliance Status"]
 
-&#x20;   RESULT\["Determine Access Decision"]
+    RESULT["Determine Access Decision"]
 
 
 
-&#x20;   EVENT --> STATUS
+    EVENT --> STATUS
 
-&#x20;   STATUS -->|No| AUTH
+    STATUS -->|No| AUTH
 
-&#x20;   STATUS -->|Yes| CA
+    STATUS -->|Yes| CA
 
-&#x20;   AUTH --> CA
+    AUTH --> CA
 
-&#x20;   CA --> DEVICE
+    CA --> DEVICE
 
-&#x20;   DEVICE --> MDM
+    DEVICE --> MDM
 
-&#x20;   MDM --> COMPLIANCE
+    MDM --> COMPLIANCE
 
-&#x20;   COMPLIANCE --> RESULT
+    COMPLIANCE --> RESULT
 
 ```
 
@@ -630,11 +557,11 @@ This investigation demonstrated the importance of correlating identity, device m
 
 
 
-See \[Device Management](../09-Device-Management/).
+See [Device Management](../09-Device-Management/).
 
 
 
-\## 13. Microsoft Entra Audit Logs
+## 13. Microsoft Entra Audit Logs
 
 
 
@@ -646,46 +573,37 @@ Typical audit categories include:
 
 
 
-\- User management.
+- User management.
 
-\- Group management.
+- Group management.
 
-\- Application management.
+- Application management.
 
-\- Role management.
+- Role management.
 
-\- Policy management.
+- Policy management.
 
-\- Password management.
+- Password management.
 
-\- Device management.
+- Device management.
 
-\- Identity governance.
+- Identity governance.
 
 
 
-\### Audit Event Information
+### Audit Event Information
 
 
 
 | Field | Purpose |
-
 |---|---|
-
 | Activity date | Establish the operation timeline |
-
 | Activity name | Identify the operation |
-
 | Category | Classify the event |
-
 | Initiated by | Identify the initiating identity or service |
-
 | Target resources | Identify affected objects |
-
 | Result | Determine operation success or failure |
-
 | Modified properties | Identify changes when available |
-
 | Correlation ID | Correlate related operations |
 
 
@@ -698,7 +616,7 @@ PIM resource audit logs were also analyzed separately.
 
 
 
-\## 14. Self-Service Password Reset Audit
+## 14. Self-Service Password Reset Audit
 
 
 
@@ -710,22 +628,16 @@ The corresponding audit events were inspected.
 
 
 
-\### Observed Events
+### Observed Events
 
 
 
 | Field | Observed Value |
-
 |---|---|
-
 | Date | December 21, 2026 |
-
 | Displayed time | 14:47:56 |
-
 | Service | Self-service Password Management |
-
 | Category | UserManagement |
-
 | Result | Success |
 
 
@@ -734,9 +646,9 @@ The following activities were identified:
 
 
 
-\- Self-service password reset flow activity progress.
+- Self-service password reset flow activity progress.
 
-\- Reset password (self-service).
+- Reset password (self-service).
 
 
 
@@ -748,7 +660,7 @@ The exact time zone of the displayed audit timestamp was not independently retai
 
 
 
-\### Security Investigation Considerations
+### Security Investigation Considerations
 
 
 
@@ -756,17 +668,17 @@ An unexpected password reset may require investigation of:
 
 
 
-\- The affected identity.
+- The affected identity.
 
-\- Recent authentication events.
+- Recent authentication events.
 
-\- Authentication method changes.
+- Authentication method changes.
 
-\- Password reset timing.
+- Password reset timing.
 
-\- Subsequent application access.
+- Subsequent application access.
 
-\- Potential account compromise indicators.
+- Potential account compromise indicators.
 
 
 
@@ -774,7 +686,7 @@ These investigation considerations are recommendations rather than additional te
 
 
 
-\## 15. Privileged Access Audit
+## 15. Privileged Access Audit
 
 
 
@@ -782,44 +694,31 @@ Microsoft Entra PIM resource audit logs were used to reconstruct privileged role
 
 
 
-\### Observed Scenario
+### Observed Scenario
 
 
 
 | Parameter | Observed Value |
-
 |---|---|
-
 | Requester | Sarah Laurent |
-
 | Directory role | Groups Administrator |
-
 | Assignment type | Eligible |
-
 | Activation mechanism | Approval-based |
-
 | Maximum activation duration | 1 hour |
-
 | Operation result | Succeeded |
 
 
 
-\### Event Timeline
+### Event Timeline
 
 
 
 | Time | Observed Event |
-
 |---|---|
-
 | 16:48:33 | Role activation requested |
-
 | 16:48:34 | Approval requested |
-
 | 16:59:45 | Activation approved |
-
 | 16:59:52 | Role activation completed |
-
 | 17:59:45 | Scheduled expiration |
 
 
@@ -832,7 +731,7 @@ The actual automatic expiration event was not independently verified.
 
 
 
-\### Security Analysis
+### Security Analysis
 
 
 
@@ -840,25 +739,25 @@ The recorded events demonstrate:
 
 
 
-\- Traceability of privileged access requests.
+- Traceability of privileged access requests.
 
-\- Separation between requester and approver.
+- Separation between requester and approver.
 
-\- Approval-based privilege activation.
+- Approval-based privilege activation.
 
-\- Recorded activation justification.
+- Recorded activation justification.
 
-\- Configured activation duration.
+- Configured activation duration.
 
-\- Successful role assignment activation.
-
-
-
-See \[Privileged Access Management](../06-Privileged-Access/).
+- Successful role assignment activation.
 
 
 
-\## 16. Lifecycle Workflow Monitoring
+See [Privileged Access Management](../06-Privileged-Access/).
+
+
+
+## 16. Lifecycle Workflow Monitoring
 
 
 
@@ -866,30 +765,20 @@ Lifecycle Workflow execution history was analyzed to verify automated identity m
 
 
 
-\### Observed Mover Execution
+### Observed Mover Execution
 
 
 
 | Field | Observed Result |
-
 |---|---|
-
 | Workflow | NovaCorp - Mover HR to Finance |
-
 | Date | December 21, 2026 |
-
 | Displayed start time | 19:11 |
-
 | Processed identity | Emma Dubois |
-
 | Processed users | 1 |
-
 | Successful users | 1 |
-
 | Failed users | 0 |
-
 | Executed tasks | 2 |
-
 | Failed tasks | 0 |
 
 
@@ -898,29 +787,29 @@ The workflow history confirmed successful execution of the two configured tasks.
 
 
 
-\### Monitoring Objectives
+### Monitoring Objectives
 
 
 
-\- Detect failed lifecycle operations.
+- Detect failed lifecycle operations.
 
-\- Identify affected identities.
+- Identify affected identities.
 
-\- Inspect task-level execution results.
+- Inspect task-level execution results.
 
-\- Investigate missing access changes.
+- Investigate missing access changes.
 
-\- Verify that obsolete permissions are removed.
+- Verify that obsolete permissions are removed.
 
-\- Maintain lifecycle management evidence.
-
-
-
-See \[Identity Governance](../07-Identity-Governance/).
+- Maintain lifecycle management evidence.
 
 
 
-\## 17. Access Review Monitoring
+See [Identity Governance](../07-Identity-Governance/).
+
+
+
+## 17. Access Review Monitoring
 
 
 
@@ -928,16 +817,13 @@ The AR-NovaCorp-HR-Access campaign was monitored through its review results and 
 
 
 
-\### Observed Decisions
+### Observed Decisions
 
 
 
 | Identity | Review Decision |
-
 |---|---|
-
 | Alice Martin | Approved |
-
 | Emma Dubois | Denied |
 
 
@@ -954,20 +840,15 @@ A successful membership removal event was not identified.
 
 
 
-\### Investigation Outcome
+### Investigation Outcome
 
 
 
 | Control | Result |
-
 |---|---|
-
 | Review decision recorded | Confirmed |
-
 | Automatic result application configured | Confirmed |
-
 | Denied membership removal | Not confirmed |
-
 | Successful removal audit event | Not identified |
 
 
@@ -980,7 +861,7 @@ The exact cause of the incomplete application status was not established.
 
 
 
-\## 18. Hybrid Identity Monitoring
+## 18. Hybrid Identity Monitoring
 
 
 
@@ -988,29 +869,22 @@ Synchronization Service Manager was used to investigate Microsoft Entra Connect 
 
 
 
-\### Monitored Operations
+### Monitored Operations
 
 
 
 | Operation | Purpose |
-
 |---|---|
-
 | Full Import | Import directory objects |
-
 | Delta Import | Import incremental changes |
-
 | Full Synchronization | Evaluate synchronization rules across imported objects |
-
 | Delta Synchronization | Process incremental synchronization changes |
-
 | Export | Apply pending directory changes |
-
 | Metaverse Search | Inspect integrated identity attributes |
 
 
 
-\### Observed Investigation
+### Observed Investigation
 
 
 
@@ -1034,11 +908,11 @@ This demonstrated the importance of distinguishing source directory changes, syn
 
 
 
-See \[Hybrid Identity](../08-Hybrid-Identity/).
+See [Hybrid Identity](../08-Hybrid-Identity/).
 
 
 
-\## 19. Identity Security Investigation Methodology
+## 19. Identity Security Investigation Methodology
 
 
 
@@ -1050,55 +924,55 @@ The following methodology summarizes a recommended approach to identity-related 
 
 flowchart TD
 
-&#x20;   ALERT\["Security Event or Access Failure"]
+    ALERT["Security Event or Access Failure"]
 
-&#x20;   COLLECT\["Collect Available Evidence"]
+    COLLECT["Collect Available Evidence"]
 
-&#x20;   IDENTITY\["Identify User and Resource"]
+    IDENTITY["Identify User and Resource"]
 
-&#x20;   TIMELINE\["Reconstruct Event Timeline"]
+    TIMELINE["Reconstruct Event Timeline"]
 
-&#x20;   AUTH\["Analyze Authentication"]
+    AUTH["Analyze Authentication"]
 
-&#x20;   POLICY\["Analyze Access Policies"]
+    POLICY["Analyze Access Policies"]
 
-&#x20;   AUDIT\["Review Administrative Changes"]
+    AUDIT["Review Administrative Changes"]
 
-&#x20;   CONTEXT\["Evaluate Device and Network Context"]
+    CONTEXT["Evaluate Device and Network Context"]
 
-&#x20;   DECISION{"Suspicious Activity?"}
+    DECISION{"Suspicious Activity?"}
 
-&#x20;   RESPONSE\["Escalate and Apply Authorized Response"]
+    RESPONSE["Escalate and Apply Authorized Response"]
 
-&#x20;   NORMAL\["Document Expected Behavior"]
+    NORMAL["Document Expected Behavior"]
 
-&#x20;   CLOSE\["Record Investigation Outcome"]
+    CLOSE["Record Investigation Outcome"]
 
 
 
-&#x20;   ALERT --> COLLECT
+    ALERT --> COLLECT
 
-&#x20;   COLLECT --> IDENTITY
+    COLLECT --> IDENTITY
 
-&#x20;   IDENTITY --> TIMELINE
+    IDENTITY --> TIMELINE
 
-&#x20;   TIMELINE --> AUTH
+    TIMELINE --> AUTH
 
-&#x20;   AUTH --> POLICY
+    AUTH --> POLICY
 
-&#x20;   POLICY --> AUDIT
+    POLICY --> AUDIT
 
-&#x20;   AUDIT --> CONTEXT
+    AUDIT --> CONTEXT
 
-&#x20;   CONTEXT --> DECISION
+    CONTEXT --> DECISION
 
-&#x20;   DECISION -->|Yes| RESPONSE
+    DECISION -->|Yes| RESPONSE
 
-&#x20;   DECISION -->|No| NORMAL
+    DECISION -->|No| NORMAL
 
-&#x20;   RESPONSE --> CLOSE
+    RESPONSE --> CLOSE
 
-&#x20;   NORMAL --> CLOSE
+    NORMAL --> CLOSE
 
 ```
 
@@ -1112,7 +986,7 @@ It does not represent a fully deployed SOC incident response workflow.
 
 
 
-\## 20. Identity Threat Detection Use Cases
+## 20. Identity Threat Detection Use Cases
 
 
 
@@ -1121,31 +995,18 @@ The following detection scenarios were identified as relevant to identity securi
 
 
 | Detection Use Case | Potential Data Source |
-
 |---|---|
-
 | Repeated failed authentication | Sign-in Logs |
-
 | Password spraying indicators | Sign-in Logs |
-
 | Unusual geographic authentication | Sign-in Logs |
-
 | Unexpected MFA failures | Authentication Details |
-
 | Conditional Access violations | Sign-in Logs |
-
 | Unauthorized application access | Sign-in Logs |
-
 | Unexpected privileged role activation | PIM Audit Logs |
-
 | Unauthorized group membership changes | Audit Logs |
-
 | Unexpected password reset | Password Management Audit Logs |
-
 | Failed employee offboarding | Lifecycle Workflow History |
-
 | Access review remediation failure | Access Review Results and Audit Logs |
-
 | Identity synchronization failure | Synchronization Service Manager |
 
 
@@ -1162,7 +1023,7 @@ Individual events require contextual investigation before being classified as ma
 
 
 
-\## 21. Identity Protection
+## 21. Identity Protection
 
 
 
@@ -1171,15 +1032,10 @@ Microsoft Entra ID Protection concepts were explored to understand risk-based id
 
 
 | Concept | Description |
-
 |---|---|
-
 | Sign-in risk | Probability that an authentication request is unauthorized |
-
 | User risk | Probability that an identity has been compromised |
-
 | Risk detection | Signal associated with potentially suspicious identity activity |
-
 | Risk-based Conditional Access | Access requirements based on evaluated identity risk |
 
 
@@ -1196,7 +1052,7 @@ Risk detections, risky user remediation and risk-based Conditional Access polici
 
 
 
-\## 22. Proposed SIEM Integration
+## 22. Proposed SIEM Integration
 
 
 
@@ -1204,7 +1060,7 @@ A centralized Security Information and Event Management platform could extend th
 
 
 
-\### Recommended Architecture
+### Recommended Architecture
 
 
 
@@ -1212,37 +1068,37 @@ A centralized Security Information and Event Management platform could extend th
 
 flowchart LR
 
-&#x20;   SIGNIN\["Entra Sign-in Logs"]
+    SIGNIN["Entra Sign-in Logs"]
 
-&#x20;   AUDIT\["Entra Audit Logs"]
+    AUDIT["Entra Audit Logs"]
 
-&#x20;   RISK\["Identity Risk Events"]
+    RISK["Identity Risk Events"]
 
-&#x20;   ENDPOINT\["Endpoint Security Events"]
+    ENDPOINT["Endpoint Security Events"]
 
-&#x20;   SIEM\["Microsoft Sentinel"]
+    SIEM["Microsoft Sentinel"]
 
-&#x20;   RULES\["Analytics Rules"]
+    RULES["Analytics Rules"]
 
-&#x20;   INCIDENT\["Security Incidents"]
+    INCIDENT["Security Incidents"]
 
-&#x20;   SOC\["SOC Investigation"]
+    SOC["SOC Investigation"]
 
 
 
-&#x20;   SIGNIN --> SIEM
+    SIGNIN --> SIEM
 
-&#x20;   AUDIT --> SIEM
+    AUDIT --> SIEM
 
-&#x20;   RISK --> SIEM
+    RISK --> SIEM
 
-&#x20;   ENDPOINT --> SIEM
+    ENDPOINT --> SIEM
 
-&#x20;   SIEM --> RULES
+    SIEM --> RULES
 
-&#x20;   RULES --> INCIDENT
+    RULES --> INCIDENT
 
-&#x20;   INCIDENT --> SOC
+    INCIDENT --> SOC
 
 ```
 
@@ -1252,19 +1108,19 @@ Potential capabilities include:
 
 
 
-\- Centralized log collection.
+- Centralized log collection.
 
-\- Kusto Query Language investigations.
+- Kusto Query Language investigations.
 
-\- Automated detection rules.
+- Automated detection rules.
 
-\- Identity event correlation.
+- Identity event correlation.
 
-\- Incident creation.
+- Incident creation.
 
-\- Security dashboards.
+- Security dashboards.
 
-\- Automated response workflows.
+- Automated response workflows.
 
 
 
@@ -1276,7 +1132,7 @@ This architecture represents a potential future extension.
 
 
 
-\## 23. Example IAM Investigation Report
+## 23. Example IAM Investigation Report
 
 
 
@@ -1284,24 +1140,17 @@ The following report summarizes the observed application access failure involvin
 
 
 
-\### Investigation Reference
+### Investigation Reference
 
 
 
 | Field | Value |
-
 |---|---|
-
 | Investigation ID | IAM-INV-001 |
-
 | Category | Application access troubleshooting |
-
 | Affected identity | Thomas Bernard |
-
 | Application | NovaCorp - Application OIDC |
-
 | Observed error | AADSTS50105 |
-
 | Classification | Application assignment failure |
 
 
@@ -1310,7 +1159,7 @@ The investigation reference is a documentation identifier, not a Microsoft-gener
 
 
 
-\### Investigation Findings
+### Investigation Findings
 
 
 
@@ -1338,7 +1187,7 @@ The PIM-OIDC-READER group was missing from the application assignments.
 
 
 
-\### Remediation
+### Remediation
 
 
 
@@ -1350,21 +1199,21 @@ A new authentication attempt was performed.
 
 
 
-\### Final Validation
+### Final Validation
 
 
 
-\- Application authentication succeeded.
+- Application authentication succeeded.
 
-\- The Reader role claim was observed.
+- The Reader role claim was observed.
 
-\- Temporary group membership was subsequently deactivated.
+- Temporary group membership was subsequently deactivated.
 
-\- New application authentication was denied after deactivation.
+- New application authentication was denied after deactivation.
 
 
 
-\### Conclusion
+### Conclusion
 
 
 
@@ -1380,89 +1229,69 @@ No malicious activity was established.
 
 
 
-\## 24. Validation Summary
+## 24. Validation Summary
 
 
 
 | Test ID | Test Scenario | Result |
-
 |---|---|---|
-
 | AUD-01 | Successful sign-in log analysis | Passed |
-
 | AUD-02 | Failed authentication exploration | Completed |
-
 | AUD-03 | Application and resource identification | Passed |
-
 | AUD-04 | Authentication error code analysis | Completed |
-
 | AUD-05 | Conditional Access Report-only analysis | Passed |
-
 | AUD-06 | MFA enforcement investigation | Passed |
-
 | AUD-07 | Device compliance log analysis | Passed |
-
 | AUD-08 | Unmanaged device access investigation | Passed |
-
 | AUD-09 | SSPR audit event verification | Passed |
-
 | AUD-10 | PIM activation audit analysis | Passed |
-
 | AUD-11 | Privileged access timeline reconstruction | Passed |
-
 | AUD-12 | Lifecycle Workflow history analysis | Passed |
-
 | AUD-13 | Access Review decision analysis | Passed |
-
 | AUD-14 | Access Review remediation verification | Incomplete |
-
 | AUD-15 | Hybrid synchronization investigation | Passed |
-
 | AUD-16 | Application assignment troubleshooting | Passed |
-
 | AUD-17 | Automated identity threat detection | Not implemented |
-
 | AUD-18 | Identity Protection practical validation | Not implemented |
-
 | AUD-19 | SIEM integration | Not implemented |
 
 
 
-\## 25. Production Security Recommendations
+## 25. Production Security Recommendations
 
 
 
-\- Centralize identity security logs.
+- Centralize identity security logs.
 
-\- Define appropriate log retention requirements.
+- Define appropriate log retention requirements.
 
-\- Restrict access to sensitive audit information.
+- Restrict access to sensitive audit information.
 
-\- Monitor repeated authentication failures.
+- Monitor repeated authentication failures.
 
-\- Investigate unexpected MFA activity.
+- Investigate unexpected MFA activity.
 
-\- Monitor privileged role assignments.
+- Monitor privileged role assignments.
 
-\- Review administrative policy changes.
+- Review administrative policy changes.
 
-\- Detect unauthorized application assignments.
+- Detect unauthorized application assignments.
 
-\- Verify employee offboarding operations.
+- Verify employee offboarding operations.
 
-\- Monitor password reset activity.
+- Monitor password reset activity.
 
-\- Correlate identity and endpoint security events.
+- Correlate identity and endpoint security events.
 
-\- Investigate unexpected access review outcomes.
+- Investigate unexpected access review outcomes.
 
-\- Establish incident response procedures.
+- Establish incident response procedures.
 
-\- Define escalation and remediation responsibilities.
+- Define escalation and remediation responsibilities.
 
-\- Integrate identity monitoring with SOC operations.
+- Integrate identity monitoring with SOC operations.
 
-\- Regularly review detection coverage.
+- Regularly review detection coverage.
 
 
 
@@ -1470,99 +1299,99 @@ These recommendations describe production security practices rather than additio
 
 
 
-\## 26. Laboratory Limitations
+## 26. Laboratory Limitations
 
 
 
-\- Monitoring was performed through native Microsoft administration interfaces.
+- Monitoring was performed through native Microsoft administration interfaces.
 
-\- No centralized SIEM platform was deployed.
+- No centralized SIEM platform was deployed.
 
-\- Microsoft Sentinel was not implemented.
+- Microsoft Sentinel was not implemented.
 
-\- KQL detection rules were not implemented.
+- KQL detection rules were not implemented.
 
-\- Automated security alerts were not configured.
+- Automated security alerts were not configured.
 
-\- Identity Protection risk-based policies were not implemented.
+- Identity Protection risk-based policies were not implemented.
 
-\- No malicious authentication campaign was conducted.
+- No malicious authentication campaign was conducted.
 
-\- Complete failed authentication event records were not retained.
+- Complete failed authentication event records were not retained.
 
-\- Detailed PIM group audit validation was not completed.
+- Detailed PIM group audit validation was not completed.
 
-\- Automatic Access Review remediation was not confirmed.
+- Automatic Access Review remediation was not confirmed.
 
-\- Long-term log retention and archival were not implemented.
+- Long-term log retention and archival were not implemented.
 
-\- Automated incident response was not implemented.
+- Automated incident response was not implemented.
 
-\- No complete production SOC environment was deployed.
-
-
-
-\## 27. Related Modules
+- No complete production SOC environment was deployed.
 
 
 
-\- \[Authentication and Access Security](../03-Authentication/)
-
-\- \[SSO and Identity Federation](../04-SSO-Federation/)
-
-\- \[Role-Based Access Control](../05-RBAC/)
-
-\- \[Privileged Access Management](../06-Privileged-Access/)
-
-\- \[Identity Governance](../07-Identity-Governance/)
-
-\- \[Hybrid Identity](../08-Hybrid-Identity/)
-
-\- \[Device Management](../09-Device-Management/)
-
-\- \[Test Results](../13-Test-Results/)
+## 27. Related Modules
 
 
 
-\## 28. Skills Demonstrated
+- [Authentication and Access Security](../03-Authentication/)
+
+- [SSO and Identity Federation](../04-SSO-Federation/)
+
+- [Role-Based Access Control](../05-RBAC/)
+
+- [Privileged Access Management](../06-Privileged-Access/)
+
+- [Identity Governance](../07-Identity-Governance/)
+
+- [Hybrid Identity](../08-Hybrid-Identity/)
+
+- [Device Management](../09-Device-Management/)
+
+- [Test Results](../12-Test-Results/)
 
 
 
-\- IAM Security Monitoring
+## 28. Skills Demonstrated
 
-\- Microsoft Entra Sign-in Log Analysis
 
-\- Microsoft Entra Audit Log Analysis
 
-\- Authentication Troubleshooting
+- IAM Security Monitoring
 
-\- Authentication Error Code Analysis
+- Microsoft Entra Sign-in Log Analysis
 
-\- Conditional Access Investigation
+- Microsoft Entra Audit Log Analysis
 
-\- MFA Monitoring
+- Authentication Troubleshooting
 
-\- Device-Based Access Investigation
+- Authentication Error Code Analysis
 
-\- Privileged Access Auditing
+- Conditional Access Investigation
 
-\- Password Reset Auditing
+- MFA Monitoring
 
-\- Identity Lifecycle Monitoring
+- Device-Based Access Investigation
 
-\- Access Certification Monitoring
+- Privileged Access Auditing
 
-\- Hybrid Synchronization Troubleshooting
+- Password Reset Auditing
 
-\- Event Timeline Reconstruction
+- Identity Lifecycle Monitoring
 
-\- Identity Security Investigation
+- Access Certification Monitoring
 
-\- Security Evidence Analysis
+- Hybrid Synchronization Troubleshooting
 
-\- SOC Investigation Fundamentals
+- Event Timeline Reconstruction
 
-\- Identity Threat Detection Fundamentals
+- Identity Security Investigation
+
+- Security Evidence Analysis
+
+- SOC Investigation Fundamentals
+
+- Identity Threat Detection Fundamentals
 
 
 

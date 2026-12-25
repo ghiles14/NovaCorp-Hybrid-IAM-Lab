@@ -1,8 +1,8 @@
-\# Role-Based Access Control (RBAC)
+# Role-Based Access Control (RBAC)
 
 
 
-\## 1. Overview
+## 1. Overview
 
 
 
@@ -18,47 +18,47 @@ The implementation combines:
 
 
 
-\- Security groups.
+- Security groups.
 
-\- Application roles.
+- Application roles.
 
-\- Group-based application assignments.
+- Group-based application assignments.
 
-\- Token-based role claims.
+- Token-based role claims.
 
-\- Role-based application interface behavior.
+- Role-based application interface behavior.
 
-\- Least privilege.
+- Least privilege.
 
-\- Temporary access through Privileged Identity Management.
-
-
-
-\## 2. Objectives
+- Temporary access through Privileged Identity Management.
 
 
 
-\- Centralize application access management.
-
-\- Define application-specific roles.
-
-\- Assign roles through security groups.
-
-\- Separate authentication from authorization.
-
-\- Implement the principle of least privilege.
-
-\- Analyze role claims in ID Tokens.
-
-\- Validate authorized and unauthorized access.
-
-\- Integrate cloud and synchronized Active Directory identities.
-
-\- Demonstrate temporary role assignments and access revocation.
+## 2. Objectives
 
 
 
-\## 3. RBAC Architecture
+- Centralize application access management.
+
+- Define application-specific roles.
+
+- Assign roles through security groups.
+
+- Separate authentication from authorization.
+
+- Implement the principle of least privilege.
+
+- Analyze role claims in ID Tokens.
+
+- Validate authorized and unauthorized access.
+
+- Integrate cloud and synchronized Active Directory identities.
+
+- Demonstrate temporary role assignments and access revocation.
+
+
+
+## 3. RBAC Architecture
 
 
 
@@ -66,29 +66,29 @@ The implementation combines:
 
 flowchart LR
 
-&#x20;   USER\["User"]
+    USER["User"]
 
-&#x20;   GROUP\["Security Group"]
+    GROUP["Security Group"]
 
-&#x20;   SP\["Enterprise Application"]
+    SP["Enterprise Application"]
 
-&#x20;   ROLE\["Application Role"]
+    ROLE["Application Role"]
 
-&#x20;   TOKEN\["ID Token - roles claim"]
+    TOKEN["ID Token - roles claim"]
 
-&#x20;   APP\["Application Interface"]
+    APP["Application Interface"]
 
 
 
-&#x20;   USER -->|Membership| GROUP
+    USER -->|Membership| GROUP
 
-&#x20;   GROUP -->|Assignment| SP
+    GROUP -->|Assignment| SP
 
-&#x20;   SP -->|Associated role| ROLE
+    SP -->|Associated role| ROLE
 
-&#x20;   ROLE --> TOKEN
+    ROLE --> TOKEN
 
-&#x20;   TOKEN --> APP
+    TOKEN --> APP
 
 ```
 
@@ -102,20 +102,15 @@ Microsoft Entra ID includes the assigned application roles in the token issued f
 
 
 
-\## 4. Authentication vs Authorization
+## 4. Authentication vs Authorization
 
 
 
 | Concept | Purpose | Implementation |
-
 |---|---|---|
-
 | Authentication | Verify user identity | OpenID Connect |
-
 | Authorization | Determine permitted operations | Application Roles |
-
 | Access assignment | Determine who can access the application | Enterprise Application |
-
 | Group membership | Associate users with business functions | Security Groups |
 
 
@@ -124,7 +119,7 @@ Successful authentication does not automatically grant access to every applicati
 
 
 
-\## 5. Application Role Definition
+## 5. Application Role Definition
 
 
 
@@ -133,13 +128,9 @@ Application roles were created in the App Registration named NovaCorp - Applicat
 
 
 | Display Name | Role Value | Allowed Member Types |
-
 |---|---|---|
-
 | Reader | Reader | Users and Groups |
-
 | Manager | Manager | Users and Groups |
-
 | Admin | Admin | Users and Groups |
 
 
@@ -152,20 +143,15 @@ They do not grant administrative privileges over the Microsoft Entra tenant.
 
 
 
-\## 6. Application Permission Matrix
+## 6. Application Permission Matrix
 
 
 
 | Operation | Reader | Manager | Admin |
-
 |---|---|---|---|
-
 | Access application | Yes | Yes | Yes |
-
 | Read information | Yes | Yes | Yes |
-
 | Edit information | No | Yes | Yes |
-
 | Administrative operations | No | No | Yes |
 
 
@@ -182,7 +168,7 @@ The application defines the relationship between roles and permitted operations.
 
 
 
-\## 7. Group-Based Role Assignments
+## 7. Group-Based Role Assignments
 
 
 
@@ -195,20 +181,15 @@ Application roles were assigned to security groups rather than directly to indiv
 
 
 | Department | Security Group | Application Role |
-
 |---|---|---|
-
 | Human Resources | HR | Manager |
-
 | Finance | FIN | No assignment |
-
 | Information Technology | IT | Admin |
-
 | Management | MGT | Reader |
 
 
 
-\### Assignment Architecture
+### Assignment Architecture
 
 
 
@@ -216,31 +197,31 @@ Application roles were assigned to security groups rather than directly to indiv
 
 flowchart LR
 
-&#x20;   ALICE\["Alice Martin"] --> HR\["HR"]
+    ALICE["Alice Martin"] --> HR["HR"]
 
-&#x20;   SARAH\["Sarah Laurent"] --> IT\["IT"]
+    SARAH["Sarah Laurent"] --> IT["IT"]
 
-&#x20;   DAVID\["David Robert"] --> MGT\["MGT"]
+    DAVID["David Robert"] --> MGT["MGT"]
 
-&#x20;   THOMAS\["Thomas Bernard"] --> FIN\["FIN"]
-
-
-
-&#x20;   HR --> MANAGER\["Manager"]
-
-&#x20;   IT --> ADMIN\["Admin"]
-
-&#x20;   MGT --> READER\["Reader"]
-
-&#x20;   FIN --> DENIED\["Access Denied"]
+    THOMAS["Thomas Bernard"] --> FIN["FIN"]
 
 
 
-&#x20;   MANAGER --> APP\["NovaCorp OIDC Application"]
+    HR --> MANAGER["Manager"]
 
-&#x20;   ADMIN --> APP
+    IT --> ADMIN["Admin"]
 
-&#x20;   READER --> APP
+    MGT --> READER["Reader"]
+
+    FIN --> DENIED["Access Denied"]
+
+
+
+    MANAGER --> APP["NovaCorp OIDC Application"]
+
+    ADMIN --> APP
+
+    READER --> APP
 
 ```
 
@@ -254,7 +235,7 @@ Finance users have no permanent assignment to this application.
 
 
 
-\## 8. App Registration vs Enterprise Application
+## 8. App Registration vs Enterprise Application
 
 
 
@@ -263,22 +244,16 @@ Microsoft Entra ID separates the application definition from its tenant-specific
 
 
 | Component | Responsibility |
-
 |---|---|
-
 | App Registration | Defines application identity and configuration |
-
 | Application Object | Defines application roles and supported settings |
-
 | Enterprise Application | Manages tenant-specific application access |
-
 | Service Principal | Represents the application within the tenant |
-
 | App Role Assignment | Associates a user or group with an application role |
 
 
 
-\### Implementation
+### Implementation
 
 
 
@@ -302,7 +277,7 @@ This separation allows application permissions to be defined independently of th
 
 
 
-\## 9. Implementation Procedure
+## 9. Implementation Procedure
 
 
 
@@ -338,7 +313,7 @@ This separation allows application permissions to be defined independently of th
 
 
 
-\## 10. Token-Based Authorization
+## 10. Token-Based Authorization
 
 
 
@@ -354,9 +329,9 @@ Example of a sanitized claim:
 
 {
 
-&#x20; "name": "Alice Martin",
+  "name": "Alice Martin",
 
-&#x20; "roles": \["Manager"]
+  "roles": ["Manager"]
 
 }
 
@@ -368,7 +343,7 @@ The application retrieves the roles claim through MSAL.
 
 
 
-\### Role Evaluation Logic
+### Role Evaluation Logic
 
 
 
@@ -378,7 +353,7 @@ The following simplified JavaScript illustrates the implemented permission model
 
 ```javascript
 
-const roles = account?.idTokenClaims?.roles || \[];
+const roles = account?.idTokenClaims?.roles || [];
 
 
 
@@ -408,57 +383,57 @@ This code illustrates the authorization logic rather than reproducing the comple
 
 
 
-\## 11. Application Interface Behavior
+## 11. Application Interface Behavior
 
 
 
-\### Reader
+### Reader
 
 
 
-\- Can access the application.
+- Can access the application.
 
-\- Can use the read operation.
+- Can use the read operation.
 
-\- Cannot access editing controls.
+- Cannot access editing controls.
 
-\- Cannot access administrative controls.
-
-
-
-\### Manager
+- Cannot access administrative controls.
 
 
 
-\- Can access the application.
-
-\- Can use read and edit operations.
-
-\- Cannot access administrative controls.
+### Manager
 
 
 
-\### Admin
+- Can access the application.
+
+- Can use read and edit operations.
+
+- Cannot access administrative controls.
 
 
 
-\- Can access the application.
-
-\- Can use read operations.
-
-\- Can use edit operations.
-
-\- Can access administrative controls.
+### Admin
 
 
 
-\### Unassigned User
+- Can access the application.
+
+- Can use read operations.
+
+- Can use edit operations.
+
+- Can access administrative controls.
 
 
 
-\- Cannot establish an authorized application session.
+### Unassigned User
 
-\- Receives an application assignment error from Microsoft Entra ID.
+
+
+- Cannot establish an authorized application session.
+
+- Receives an application assignment error from Microsoft Entra ID.
 
 
 
@@ -478,20 +453,15 @@ This demonstrates access enforcement at the identity provider level when applica
 
 
 
-\## 12. RBAC Validation
+## 12. RBAC Validation
 
 
 
 | Test User | Group | Expected Role | Result |
-
 |---|---|---|---|
-
 | Alice Martin | HR | Manager | Passed |
-
 | Sarah Laurent | IT | Admin | Passed |
-
 | David Robert | MGT | Reader | Passed |
-
 | Thomas Bernard | FIN | No permanent access | Denied as expected |
 
 
@@ -504,7 +474,7 @@ The tests demonstrated role-based interface behavior and application assignment 
 
 
 
-\## 13. Hybrid RBAC Integration
+## 13. Hybrid RBAC Integration
 
 
 
@@ -513,20 +483,15 @@ Security groups synchronized from on-premises Active Directory were subsequently
 
 
 | Active Directory Group | Application Role |
-
 |---|---|
-
 | AD-HR | Manager |
-
 | AD-IT | Admin |
-
 | AD-Management | Reader |
-
 | AD-Finance | No assignment |
 
 
 
-\### Hybrid Authorization Architecture
+### Hybrid Authorization Architecture
 
 
 
@@ -534,29 +499,29 @@ Security groups synchronized from on-premises Active Directory were subsequently
 
 flowchart LR
 
-&#x20;   USER\["On-premises AD User"]
+    USER["On-premises AD User"]
 
-&#x20;   AD\["Active Directory Group"]
+    AD["Active Directory Group"]
 
-&#x20;   SYNC\["Microsoft Entra Connect"]
+    SYNC["Microsoft Entra Connect"]
 
-&#x20;   GROUP\["Synchronized Security Group"]
+    GROUP["Synchronized Security Group"]
 
-&#x20;   ROLE\["Application Role"]
+    ROLE["Application Role"]
 
-&#x20;   APP\["OIDC Application"]
+    APP["OIDC Application"]
 
 
 
-&#x20;   USER --> AD
+    USER --> AD
 
-&#x20;   AD --> SYNC
+    AD --> SYNC
 
-&#x20;   SYNC --> GROUP
+    SYNC --> GROUP
 
-&#x20;   GROUP --> ROLE
+    GROUP --> ROLE
 
-&#x20;   ROLE --> APP
+    ROLE --> APP
 
 ```
 
@@ -566,18 +531,14 @@ This architecture demonstrates how on-premises group memberships can be used to 
 
 
 
-\### Hybrid Validation
+### Hybrid Validation
 
 
 
 | User | Department | Expected Access | Result |
-
 |---|---|---|---|
-
 | Lucas Moreau | HR | Manager | Passed |
-
 | Sophie Garcia | Management | Reader | Passed |
-
 | Julie Petit | Finance | No assignment | Denied as expected |
 
 
@@ -586,11 +547,11 @@ The IT test account was disabled during a separate hybrid identity lifecycle tes
 
 
 
-See \[Hybrid Identity](../08-Hybrid-Identity/).
+See [Hybrid Identity](../08-Hybrid-Identity/).
 
 
 
-\## 14. Just-in-Time Application Access
+## 14. Just-in-Time Application Access
 
 
 
@@ -614,31 +575,23 @@ Thomas Bernard received eligible membership rather than permanent membership.
 
 
 
-\### Temporary Access Configuration
+### Temporary Access Configuration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Security group | PIM-OIDC-READER |
-
 | Application role | Reader |
-
 | Eligible user | Thomas Bernard |
-
 | Eligibility duration | 7 days |
-
 | Maximum activation duration | 1 hour |
-
 | Justification required | Yes |
-
 | Approval required | Yes |
 
 
 
-\### Access Activation Flow
+### Access Activation Flow
 
 
 
@@ -646,64 +599,57 @@ Thomas Bernard received eligible membership rather than permanent membership.
 
 sequenceDiagram
 
-&#x20;   actor U as Thomas Bernard
+    actor U as Thomas Bernard
 
-&#x20;   participant PIM as PIM for Groups
+    participant PIM as PIM for Groups
 
-&#x20;   participant ADMIN as Approver
+    participant ADMIN as Approver
 
-&#x20;   participant GROUP as Security Group
+    participant GROUP as Security Group
 
-&#x20;   participant APP as OIDC Application
+    participant APP as OIDC Application
 
 
 
-&#x20;   U->>APP: Request access
+    U->>APP: Request access
 
-&#x20;   APP-->>U: Access denied
+    APP-->>U: Access denied
 
-&#x20;   U->>PIM: Request membership activation
+    U->>PIM: Request membership activation
 
-&#x20;   PIM->>ADMIN: Approval request
+    PIM->>ADMIN: Approval request
 
-&#x20;   ADMIN->>PIM: Approve request
+    ADMIN->>PIM: Approve request
 
-&#x20;   PIM->>GROUP: Activate membership
+    PIM->>GROUP: Activate membership
 
-&#x20;   U->>APP: Start new authentication
+    U->>APP: Start new authentication
 
-&#x20;   APP-->>U: Reader access
+    APP-->>U: Reader access
 
-&#x20;   U->>PIM: Deactivate membership
+    U->>PIM: Deactivate membership
 
-&#x20;   PIM->>GROUP: Remove active membership
+    PIM->>GROUP: Remove active membership
 
-&#x20;   U->>APP: Start new authentication
+    U->>APP: Start new authentication
 
-&#x20;   APP-->>U: Access denied
+    APP-->>U: Access denied
 
 ```
 
 
 
-\### Validation
+### Validation
 
 
 
 | Scenario | Observed Result |
-
 |---|---|
-
 | Before activation | Access denied |
-
 | Activation approved | Temporary group membership granted |
-
 | Authentication after activation | Access granted |
-
 | ID Token role claim | Reader |
-
 | Manual deactivation | Group membership removed |
-
 | New authentication after deactivation | Access denied |
 
 
@@ -712,11 +658,11 @@ Automatic expiration was not independently tested.
 
 
 
-See \[Privileged Access Management](../06-Privileged-Access/).
+See [Privileged Access Management](../06-Privileged-Access/).
 
 
 
-\## 15. Access Revocation and Token Lifetime
+## 15. Access Revocation and Token Lifetime
 
 
 
@@ -728,13 +674,13 @@ After manual PIM deactivation:
 
 
 
-\- The temporary group membership was removed.
+- The temporary group membership was removed.
 
-\- New application authentication attempts were denied.
+- New application authentication attempts were denied.
 
-\- The existing application session retained its previously issued role claim.
+- The existing application session retained its previously issued role claim.
 
-\- The existing read interface remained accessible.
+- The existing read interface remained accessible.
 
 
 
@@ -750,15 +696,15 @@ This demonstrates the importance of distinguishing:
 
 
 
-\- Identity assignment revocation.
+- Identity assignment revocation.
 
-\- Token expiration.
+- Token expiration.
 
-\- Token renewal.
+- Token renewal.
 
-\- Application session termination.
+- Application session termination.
 
-\- Server-side authorization.
+- Server-side authorization.
 
 
 
@@ -766,7 +712,7 @@ The laboratory did not independently establish the complete refresh token revoca
 
 
 
-\## 16. Least Privilege
+## 16. Least Privilege
 
 
 
@@ -774,21 +720,21 @@ The implementation applies least privilege through:
 
 
 
-\- Business-oriented security groups.
+- Business-oriented security groups.
 
-\- Application-specific roles.
+- Application-specific roles.
 
-\- Restricted application assignments.
+- Restricted application assignments.
 
-\- Separation between Reader, Manager and Admin.
+- Separation between Reader, Manager and Admin.
 
-\- No permanent application access for Finance users.
+- No permanent application access for Finance users.
 
-\- Temporary access through PIM.
+- Temporary access through PIM.
 
-\- Approval-based membership activation.
+- Approval-based membership activation.
 
-\- Manual removal of temporary access.
+- Manual removal of temporary access.
 
 
 
@@ -796,7 +742,7 @@ The Admin application role is restricted to the application permission model and
 
 
 
-\## 17. Security Boundary
+## 17. Security Boundary
 
 
 
@@ -820,33 +766,33 @@ In a production architecture, a protected backend API must independently validat
 
 flowchart LR
 
-&#x20;   USER\["Authenticated User"]
+    USER["Authenticated User"]
 
-&#x20;   SPA\["Frontend Application"]
+    SPA["Frontend Application"]
 
-&#x20;   API\["Protected Backend API"]
+    API["Protected Backend API"]
 
-&#x20;   VALIDATE\["Token Validation"]
+    VALIDATE["Token Validation"]
 
-&#x20;   CHECK{"Permission Check"}
+    CHECK{"Permission Check"}
 
-&#x20;   RESOURCE\["Protected Resource"]
+    RESOURCE["Protected Resource"]
 
-&#x20;   DENIED\["403 Forbidden"]
+    DENIED["403 Forbidden"]
 
 
 
-&#x20;   USER --> SPA
+    USER --> SPA
 
-&#x20;   SPA -->|Access Token| API
+    SPA -->|Access Token| API
 
-&#x20;   API --> VALIDATE
+    API --> VALIDATE
 
-&#x20;   VALIDATE --> CHECK
+    VALIDATE --> CHECK
 
-&#x20;   CHECK -->|Authorized| RESOURCE
+    CHECK -->|Authorized| RESOURCE
 
-&#x20;   CHECK -->|Unauthorized| DENIED
+    CHECK -->|Unauthorized| DENIED
 
 ```
 
@@ -860,145 +806,130 @@ A custom protected backend was not implemented in the laboratory.
 
 
 
-\## 18. Validation Summary
+## 18. Validation Summary
 
 
 
 | Test ID | Test Scenario | Result |
-
 |---|---|---|
-
 | RBAC-01 | Application role creation | Passed |
-
 | RBAC-02 | Group-based role assignment | Passed |
-
 | RBAC-03 | Manager interface behavior | Passed |
-
 | RBAC-04 | Reader interface behavior | Passed |
-
 | RBAC-05 | Admin interface behavior | Passed |
-
 | RBAC-06 | Unassigned user authentication | Denied as expected |
-
 | RBAC-07 | Application role claim inspection | Passed |
-
 | RBAC-08 | Hybrid group-based authorization | Passed |
-
 | RBAC-09 | PIM temporary Reader access | Passed |
-
 | RBAC-10 | Manual temporary access revocation | Passed |
-
 | RBAC-11 | New authentication after revocation | Denied as expected |
-
 | RBAC-12 | Existing session behavior after revocation | Observed |
-
 | RBAC-13 | Automatic PIM expiration | Not tested |
-
 | RBAC-14 | Backend authorization enforcement | Not implemented |
 
 
 
-\## 19. Security Recommendations
+## 19. Security Recommendations
 
 
 
-\- Assign permissions through security groups.
+- Assign permissions through security groups.
 
-\- Avoid unnecessary direct user assignments.
+- Avoid unnecessary direct user assignments.
 
-\- Define application roles according to business requirements.
+- Define application roles according to business requirements.
 
-\- Apply the principle of least privilege.
+- Apply the principle of least privilege.
 
-\- Use temporary access for exceptional requirements.
+- Use temporary access for exceptional requirements.
 
-\- Require approval for sensitive access.
+- Require approval for sensitive access.
 
-\- Review group memberships periodically.
+- Review group memberships periodically.
 
-\- Revoke access when business requirements change.
+- Revoke access when business requirements change.
 
-\- Validate access tokens at protected APIs.
+- Validate access tokens at protected APIs.
 
-\- Enforce authorization on the server side.
+- Enforce authorization on the server side.
 
-\- Monitor application access and assignment changes.
+- Monitor application access and assignment changes.
 
-\- Define appropriate token and session management policies.
-
-
-
-\## 20. Laboratory Limitations
+- Define appropriate token and session management policies.
 
 
 
-\- Application permissions were demonstrated through frontend interface controls.
-
-\- Read, edit and administrative operations were simulated.
-
-\- No custom protected backend API was implemented.
-
-\- Automatic PIM expiration was not independently validated.
-
-\- Immediate termination of existing application sessions was not demonstrated.
-
-\- Complex multi-role conflict scenarios were not tested.
-
-\- A complete Separation of Duties policy was not implemented.
+## 20. Laboratory Limitations
 
 
 
-\## 21. Related Modules
+- Application permissions were demonstrated through frontend interface controls.
+
+- Read, edit and administrative operations were simulated.
+
+- No custom protected backend API was implemented.
+
+- Automatic PIM expiration was not independently validated.
+
+- Immediate termination of existing application sessions was not demonstrated.
+
+- Complex multi-role conflict scenarios were not tested.
+
+- A complete Separation of Duties policy was not implemented.
 
 
 
-\- \[Identity Management](../02-Identity-Management/)
-
-\- \[Authentication and Access Security](../03-Authentication/)
-
-\- \[SSO and Identity Federation](../04-SSO-Federation/)
-
-\- \[Privileged Access Management](../06-Privileged-Access/)
-
-\- \[Identity Governance](../07-Identity-Governance/)
-
-\- \[Hybrid Identity](../08-Hybrid-Identity/)
-
-\- \[OIDC Application Source Code](../12-OIDC-Application/)
+## 21. Related Modules
 
 
 
-\## 22. Skills Demonstrated
+- [Identity Management](../02-Identity-Management/)
+
+- [Authentication and Access Security](../03-Authentication/)
+
+- [SSO and Identity Federation](../04-SSO-Federation/)
+
+- [Privileged Access Management](../06-Privileged-Access/)
+
+- [Identity Governance](../07-Identity-Governance/)
+
+- [Hybrid Identity](../08-Hybrid-Identity/)
+
+- [OIDC Application Source Code](../11-OIDC-Application/)
 
 
 
-\- Role-Based Access Control
+## 22. Skills Demonstrated
 
-\- Identity and Access Management
 
-\- Microsoft Entra Application Roles
 
-\- Enterprise Application administration
+- Role-Based Access Control
 
-\- Group-based authorization
+- Identity and Access Management
 
-\- Application permission modeling
+- Microsoft Entra Application Roles
 
-\- Least privilege
+- Enterprise Application administration
 
-\- Token-based role analysis
+- Group-based authorization
 
-\- Hybrid identity authorization
+- Application permission modeling
 
-\- Just-in-Time access
+- Least privilege
 
-\- Privileged Identity Management for Groups
+- Token-based role analysis
 
-\- Access revocation
+- Hybrid identity authorization
 
-\- Authorization troubleshooting
+- Just-in-Time access
 
-\- Authentication and authorization separation
+- Privileged Identity Management for Groups
+
+- Access revocation
+
+- Authorization troubleshooting
+
+- Authentication and authorization separation
 
 
 

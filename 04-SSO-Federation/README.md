@@ -1,8 +1,8 @@
-\# Single Sign-On and Identity Federation
+# Single Sign-On and Identity Federation
 
 
 
-\## 1. Overview
+## 1. Overview
 
 
 
@@ -14,39 +14,39 @@ Two application integration approaches were implemented:
 
 
 
-\- SAML 2.0 federation using Microsoft Entra SAML Toolkit.
+- SAML 2.0 federation using Microsoft Entra SAML Toolkit.
 
-\- OpenID Connect and OAuth 2.0 using a custom web application.
-
-
-
-\## 2. Objectives
+- OpenID Connect and OAuth 2.0 using a custom web application.
 
 
 
-\- Integrate applications with Microsoft Entra ID.
-
-\- Implement centralized authentication.
-
-\- Configure SAML 2.0 federation.
-
-\- Analyze SAML assertions.
-
-\- Implement OpenID Connect authentication.
-
-\- Implement OAuth 2.0 delegated authorization.
-
-\- Analyze the Authorization Code Flow with PKCE.
-
-\- Inspect ID Token claims.
-
-\- Restrict application access through group assignments.
-
-\- Integrate application authentication with Conditional Access.
+## 2. Objectives
 
 
 
-\## 3. Federation Architecture
+- Integrate applications with Microsoft Entra ID.
+
+- Implement centralized authentication.
+
+- Configure SAML 2.0 federation.
+
+- Analyze SAML assertions.
+
+- Implement OpenID Connect authentication.
+
+- Implement OAuth 2.0 delegated authorization.
+
+- Analyze the Authorization Code Flow with PKCE.
+
+- Inspect ID Token claims.
+
+- Restrict application access through group assignments.
+
+- Integrate application authentication with Conditional Access.
+
+
+
+## 3. Federation Architecture
 
 
 
@@ -54,25 +54,25 @@ Two application integration approaches were implemented:
 
 flowchart LR
 
-&#x20;   USER\["NovaCorp Users"]
+    USER["NovaCorp Users"]
 
-&#x20;   IDP\["Microsoft Entra ID"]
+    IDP["Microsoft Entra ID"]
 
-&#x20;   SAML\["SAML Toolkit"]
+    SAML["SAML Toolkit"]
 
-&#x20;   OIDC\["NovaCorp OIDC Application"]
+    OIDC["NovaCorp OIDC Application"]
 
-&#x20;   GRAPH\["Microsoft Graph API"]
+    GRAPH["Microsoft Graph API"]
 
 
 
-&#x20;   USER --> IDP
+    USER --> IDP
 
-&#x20;   IDP -->|SAML Assertion| SAML
+    IDP -->|SAML Assertion| SAML
 
-&#x20;   IDP -->|OIDC and OAuth 2.0| OIDC
+    IDP -->|OIDC and OAuth 2.0| OIDC
 
-&#x20;   OIDC -->|Access Token| GRAPH
+    OIDC -->|Access Token| GRAPH
 
 ```
 
@@ -82,11 +82,11 @@ Microsoft Entra ID provides centralized authentication and application access ma
 
 
 
-\## 4. SAML 2.0 Federation
+## 4. SAML 2.0 Federation
 
 
 
-\### Application Configuration
+### Application Configuration
 
 
 
@@ -95,28 +95,19 @@ Microsoft Entra SAML Toolkit was integrated as an Enterprise Application.
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Identity Provider | Microsoft Entra ID |
-
 | Service Provider | Microsoft Entra SAML Toolkit |
-
 | Protocol | SAML 2.0 |
-
 | Application assignment required | Yes |
-
 | Assigned group | HR |
-
 | NameID format | Email address |
-
 | NameID source | user.userprincipalname |
-
 | Signing algorithm | RSA-SHA256 |
 
 
 
-\### Implementation
+### Implementation
 
 
 
@@ -146,7 +137,7 @@ Microsoft Entra SAML Toolkit was integrated as an Enterprise Application.
 
 
 
-\## 5. SAML Authentication Flow
+## 5. SAML Authentication Flow
 
 
 
@@ -154,31 +145,31 @@ Microsoft Entra SAML Toolkit was integrated as an Enterprise Application.
 
 sequenceDiagram
 
-&#x20;   actor U as User
+    actor U as User
 
-&#x20;   participant SP as Service Provider
+    participant SP as Service Provider
 
-&#x20;   participant IDP as Microsoft Entra ID
+    participant IDP as Microsoft Entra ID
 
 
 
-&#x20;   U->>SP: Request application access
+    U->>SP: Request application access
 
-&#x20;   SP-->>U: Redirect with SAML AuthnRequest
+    SP-->>U: Redirect with SAML AuthnRequest
 
-&#x20;   U->>IDP: Submit authentication request
+    U->>IDP: Submit authentication request
 
-&#x20;   IDP->>U: Authenticate user
+    IDP->>U: Authenticate user
 
-&#x20;   IDP->>IDP: Evaluate access policies
+    IDP->>IDP: Evaluate access policies
 
-&#x20;   IDP-->>U: Signed SAML Response
+    IDP-->>U: Signed SAML Response
 
-&#x20;   U->>SP: Submit SAML Response to ACS
+    U->>SP: Submit SAML Response to ACS
 
-&#x20;   SP->>SP: Validate assertion
+    SP->>SP: Validate assertion
 
-&#x20;   SP-->>U: Establish application session if valid
+    SP-->>U: Establish application session if valid
 
 ```
 
@@ -192,7 +183,7 @@ The final Service Provider session establishment was not successfully validated 
 
 
 
-\## 6. SAML Assertion Analysis
+## 6. SAML Assertion Analysis
 
 
 
@@ -205,23 +196,14 @@ The following elements were identified:
 
 
 | Element | Purpose |
-
 |---|---|
-
 | Issuer | Identifies the Identity Provider |
-
 | Destination | Identifies the receiving endpoint |
-
 | Audience | Identifies the intended Service Provider |
-
 | NameID | Identifies the authenticated user |
-
 | Signature | Protects assertion authenticity and integrity |
-
 | Status | Indicates the SAML response status |
-
 | Given name | Provides the user's first name |
-
 | Surname | Provides the user's last name |
 
 
@@ -242,39 +224,27 @@ Raw assertions and authentication tokens are excluded from this repository.
 
 
 
-\## 7. SAML Validation Results
+## 7. SAML Validation Results
 
 
 
 | Test Scenario | Result |
-
 |---|---|
-
 | Enterprise Application configuration | Passed |
-
 | SAML endpoint configuration | Completed |
-
 | Signing certificate configuration | Completed |
-
 | HR group assignment | Completed |
-
 | User authentication at Identity Provider | Passed |
-
 | Successful Entra sign-in event | Passed |
-
 | SAML Response generation | Passed |
-
 | SAML assertion inspection | Completed |
-
 | Service Provider assertion acceptance | Not validated |
-
 | Final application session | Not validated |
-
 | Unauthorized user access test | Not performed |
 
 
 
-\### Troubleshooting
+### Troubleshooting
 
 
 
@@ -286,19 +256,19 @@ The following configuration elements were reviewed:
 
 
 
-\- Entity ID.
+- Entity ID.
 
-\- Assertion Consumer Service URL.
+- Assertion Consumer Service URL.
 
-\- NameID configuration.
+- NameID configuration.
 
-\- Signing certificate.
+- Signing certificate.
 
-\- Signature configuration.
+- Signature configuration.
 
-\- Application access through My Apps.
+- Application access through My Apps.
 
-\- Microsoft Entra sign-in logs.
+- Microsoft Entra sign-in logs.
 
 
 
@@ -314,7 +284,7 @@ The SAML integration is therefore documented as partially validated.
 
 
 
-\## 8. OpenID Connect Application
+## 8. OpenID Connect Application
 
 
 
@@ -322,60 +292,39 @@ A custom Single Page Application (SPA) was developed to demonstrate modern authe
 
 
 
-\### Technology Stack
+### Technology Stack
 
 
 
 | Component | Technology |
-
 |---|---|
-
 | Identity Provider | Microsoft Entra ID |
-
 | Application type | Single Page Application |
-
 | Frontend | HTML, CSS and JavaScript |
-
 | Authentication library | MSAL.js |
-
 | Development environment | Node.js |
-
 | Development server | Vite |
-
 | Authentication protocol | OpenID Connect |
-
 | Authorization framework | OAuth 2.0 |
-
 | Authorization flow | Authorization Code with PKCE |
-
 | External API | Microsoft Graph |
 
 
 
-\### Application Registration
+### Application Registration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Application name | NovaCorp - Application OIDC |
-
 | Supported accounts | Single tenant |
-
 | Platform | Single Page Application |
-
 | Redirect URI | http://localhost:3000 |
-
 | API permission | Microsoft Graph User.Read |
-
 | Permission type | Delegated |
-
 | Client secret | Not used |
-
 | Implicit grant | Disabled |
-
 | Token cache | Session storage |
 
 
@@ -384,7 +333,7 @@ Tenant-specific identifiers are excluded from public documentation.
 
 
 
-\## 9. OpenID Connect and OAuth 2.0
+## 9. OpenID Connect and OAuth 2.0
 
 
 
@@ -393,19 +342,12 @@ OpenID Connect provides an identity layer on top of OAuth 2.0.
 
 
 | Technology | Primary Purpose |
-
 |---|---|
-
 | OpenID Connect | User authentication |
-
 | OAuth 2.0 | Delegated authorization |
-
 | ID Token | Communicate authenticated user identity |
-
 | Access Token | Authorize access to a protected resource |
-
 | Refresh Token | Obtain new tokens when permitted |
-
 | PKCE | Protect authorization code redemption |
 
 
@@ -414,7 +356,7 @@ The application uses OpenID Connect to authenticate users and OAuth 2.0 to acces
 
 
 
-\## 10. Authorization Code Flow with PKCE
+## 10. Authorization Code Flow with PKCE
 
 
 
@@ -422,45 +364,45 @@ The application uses OpenID Connect to authenticate users and OAuth 2.0 to acces
 
 sequenceDiagram
 
-&#x20;   actor U as User
+    actor U as User
 
-&#x20;   participant APP as NovaCorp SPA
+    participant APP as NovaCorp SPA
 
-&#x20;   participant IDP as Microsoft Entra ID
+    participant IDP as Microsoft Entra ID
 
-&#x20;   participant API as Microsoft Graph
+    participant API as Microsoft Graph
 
 
 
-&#x20;   U->>APP: Select Sign In
+    U->>APP: Select Sign In
 
-&#x20;   APP->>APP: Generate code verifier and challenge
+    APP->>APP: Generate code verifier and challenge
 
-&#x20;   APP->>IDP: Authorization request with code challenge
+    APP->>IDP: Authorization request with code challenge
 
-&#x20;   IDP->>U: Authenticate user
+    IDP->>U: Authenticate user
 
-&#x20;   IDP->>IDP: Evaluate access policies
+    IDP->>IDP: Evaluate access policies
 
-&#x20;   IDP-->>APP: Authorization code
+    IDP-->>APP: Authorization code
 
-&#x20;   APP->>IDP: Code and code verifier
+    APP->>IDP: Code and code verifier
 
-&#x20;   IDP->>IDP: Validate PKCE
+    IDP->>IDP: Validate PKCE
 
-&#x20;   IDP-->>APP: ID Token and Access Token
+    IDP-->>APP: ID Token and Access Token
 
-&#x20;   APP->>API: API request with Access Token
+    APP->>API: API request with Access Token
 
-&#x20;   API-->>APP: Authorized user information
+    API-->>APP: Authorized user information
 
-&#x20;   APP-->>U: Display application interface
+    APP-->>U: Display application interface
 
 ```
 
 
 
-\### PKCE Mechanism
+### PKCE Mechanism
 
 
 
@@ -488,7 +430,7 @@ This mechanism protects against unauthorized redemption of intercepted authoriza
 
 
 
-\## 11. Authorization Request Analysis
+## 11. Authorization Request Analysis
 
 
 
@@ -501,24 +443,15 @@ The following parameters were observed:
 
 
 | Parameter | Purpose |
-
 |---|---|
-
-| client\_id | Identifies the application |
-
-| redirect\_uri | Defines the registered callback |
-
-| response\_type=code | Requests an authorization code |
-
+| client_id | Identifies the application |
+| redirect_uri | Defines the registered callback |
+| response_type=code | Requests an authorization code |
 | scope | Defines requested permissions |
-
 | state | Correlates the request and response |
-
 | nonce | Associates the ID Token with the authentication request |
-
-| code\_challenge | PKCE challenge |
-
-| code\_challenge\_method=S256 | SHA-256 challenge transformation |
+| code_challenge | PKCE challenge |
+| code_challenge_method=S256 | SHA-256 challenge transformation |
 
 
 
@@ -527,18 +460,12 @@ The token request was also inspected.
 
 
 | Parameter | Purpose |
-
 |---|---|
-
-| grant\_type=authorization\_code | Specifies the OAuth grant |
-
+| grant_type=authorization_code | Specifies the OAuth grant |
 | code | Authorization code |
-
-| code\_verifier | Original PKCE verifier |
-
-| client\_id | Identifies the application |
-
-| redirect\_uri | Registered redirect URI |
+| code_verifier | Original PKCE verifier |
+| client_id | Identifies the application |
+| redirect_uri | Registered redirect URI |
 
 
 
@@ -546,7 +473,7 @@ The actual authorization code, verifier and tokens are intentionally excluded.
 
 
 
-\## 12. ID Token Claims Analysis
+## 12. ID Token Claims Analysis
 
 
 
@@ -559,33 +486,19 @@ The following claims were observed:
 
 
 | Claim | Description |
-
 |---|---|
-
 | aud | Intended audience |
-
 | iss | Token issuer |
-
 | sub | Subject identifier |
-
 | oid | Microsoft Entra object identifier |
-
 | tid | Tenant identifier |
-
 | name | User display name |
-
 | email | Email information when available |
-
 | iat | Token issuance time |
-
 | exp | Token expiration time |
-
 | nonce | Authentication request correlation |
-
 | sid | Session identifier |
-
 | ver | Token version |
-
 | roles | Assigned application roles |
 
 
@@ -602,11 +515,11 @@ The application role claims were subsequently used to demonstrate role-based int
 
 
 
-See \[Role-Based Access Control](../05-RBAC/).
+See [Role-Based Access Control](../05-RBAC/).
 
 
 
-\## 13. Microsoft Graph API Integration
+## 13. Microsoft Graph API Integration
 
 
 
@@ -634,15 +547,15 @@ The API returned information associated with the authenticated user, including:
 
 
 
-\- Display name.
+- Display name.
 
-\- User identifier.
+- User identifier.
 
-\- Job title.
+- Job title.
 
-\- User principal name.
+- User principal name.
 
-\- Usage location.
+- Usage location.
 
 
 
@@ -658,7 +571,7 @@ Microsoft Graph is used here as a protected API resource, not as an identity pro
 
 
 
-\## 14. Application Access Control
+## 14. Application Access Control
 
 
 
@@ -671,15 +584,10 @@ Application access was managed through security groups and application roles.
 
 
 | Group | Application Role |
-
 |---|---|
-
 | HR | Manager |
-
 | IT | Admin |
-
 | MGT | Reader |
-
 | FIN | No assignment |
 
 
@@ -708,11 +616,11 @@ Application roles and group-based authorization are documented in the RBAC modul
 
 
 
-\## 15. Authentication Troubleshooting
+## 15. Authentication Troubleshooting
 
 
 
-\### Popup Authentication
+### Popup Authentication
 
 
 
@@ -736,11 +644,11 @@ The implementation was changed to redirect-based authentication using:
 
 
 
-\- loginRedirect()
+- loginRedirect()
 
-\- handleRedirectPromise()
+- handleRedirectPromise()
 
-\- logoutRedirect()
+- logoutRedirect()
 
 
 
@@ -748,7 +656,7 @@ Authentication subsequently worked successfully.
 
 
 
-\### API Consent
+### API Consent
 
 
 
@@ -764,7 +672,7 @@ The application was subsequently able to retrieve user information.
 
 
 
-\### Application Assignment
+### Application Assignment
 
 
 
@@ -776,165 +684,144 @@ The issue was resolved for authorized users by configuring the appropriate Enter
 
 
 
-\## 16. SAML vs OpenID Connect
+## 16. SAML vs OpenID Connect
 
 
 
 | Characteristic | SAML 2.0 | OpenID Connect |
-
 |---|---|---|
-
 | Primary purpose | Authentication and federation | Authentication |
-
 | Data format | XML | JSON-based claims |
-
 | Identity artifact | SAML Assertion | ID Token |
-
 | Typical integration | Enterprise web applications | Modern web and mobile applications |
-
 | Authorization framework | Separate mechanisms | OAuth 2.0 |
-
 | Laboratory status | Partially validated | Functionally validated |
 
 
 
-\## 17. Validation Summary
+## 17. Validation Summary
 
 
 
 | Test ID | Test Scenario | Result |
-
 |---|---|---|
-
 | SSO-01 | SAML Enterprise Application configuration | Completed |
-
 | SSO-02 | SAML user authentication | Passed |
-
 | SSO-03 | SAML Response generation | Passed |
-
 | SSO-04 | SAML assertion inspection | Completed |
-
 | SSO-05 | SAML Service Provider session | Not validated |
-
 | SSO-06 | OIDC application registration | Passed |
-
 | SSO-07 | Redirect-based authentication | Passed |
-
 | SSO-08 | Authorization Code Flow with PKCE | Passed |
-
 | SSO-09 | ID Token claims inspection | Passed |
-
 | SSO-10 | Microsoft Graph delegated API access | Passed |
-
 | SSO-11 | Unauthorized application access | Denied as expected |
-
 | SSO-12 | Application role claims | Passed |
-
 | SSO-13 | Token refresh behavior | Not independently validated |
 
 
 
-\## 18. Security Considerations
+## 18. Security Considerations
 
 
 
-\- Use centralized identity providers.
+- Use centralized identity providers.
 
-\- Use Authorization Code Flow with PKCE for SPAs.
+- Use Authorization Code Flow with PKCE for SPAs.
 
-\- Never embed client secrets in frontend applications.
+- Never embed client secrets in frontend applications.
 
-\- Restrict redirect URIs.
+- Restrict redirect URIs.
 
-\- Apply least privilege to API permissions.
+- Apply least privilege to API permissions.
 
-\- Validate token signatures, issuers, audiences and expiration at the appropriate trust boundary.
+- Validate token signatures, issuers, audiences and expiration at the appropriate trust boundary.
 
-\- Protect authentication tokens against disclosure.
+- Protect authentication tokens against disclosure.
 
-\- Enforce application assignment where required.
+- Enforce application assignment where required.
 
-\- Monitor authentication and authorization events.
+- Monitor authentication and authorization events.
 
-\- Use server-side authorization for protected business operations.
+- Use server-side authorization for protected business operations.
 
-\- Monitor SAML signing certificate expiration.
-
-
-
-\## 19. Laboratory Limitations
+- Monitor SAML signing certificate expiration.
 
 
 
-\- The final SAML Service Provider session was not validated.
-
-\- The root cause of the SAML processing error remains undetermined.
-
-\- The OIDC application runs locally over HTTP for development purposes.
-
-\- Application role enforcement is demonstrated in the frontend.
-
-\- No custom protected backend API was implemented.
-
-\- Token refresh behavior was not independently validated.
-
-\- Seamless SSO and cross-application session behavior were not independently tested.
-
-\- Production deployment and certificate lifecycle management were outside the laboratory scope.
+## 19. Laboratory Limitations
 
 
 
-\## 20. Related Modules
+- The final SAML Service Provider session was not validated.
+
+- The root cause of the SAML processing error remains undetermined.
+
+- The OIDC application runs locally over HTTP for development purposes.
+
+- Application role enforcement is demonstrated in the frontend.
+
+- No custom protected backend API was implemented.
+
+- Token refresh behavior was not independently validated.
+
+- Seamless SSO and cross-application session behavior were not independently tested.
+
+- Production deployment and certificate lifecycle management were outside the laboratory scope.
 
 
 
-\- \[Authentication and Access Security](../03-Authentication/)
-
-\- \[Role-Based Access Control](../05-RBAC/)
-
-\- \[Privileged Access Management](../06-Privileged-Access/)
-
-\- \[Hybrid Identity](../08-Hybrid-Identity/)
-
-\- \[Audit and Monitoring](../10-Audit-Monitoring/)
-
-\- \[OIDC Application Source Code](../12-OIDC-Application/)
+## 20. Related Modules
 
 
 
-\## 21. Skills Demonstrated
+- [Authentication and Access Security](../03-Authentication/)
+
+- [Role-Based Access Control](../05-RBAC/)
+
+- [Privileged Access Management](../06-Privileged-Access/)
+
+- [Hybrid Identity](../08-Hybrid-Identity/)
+
+- [Audit and Monitoring](../10-Audit-Monitoring/)
+
+- [OIDC Application Source Code](../11-OIDC-Application/)
 
 
 
-\- Identity Federation
+## 21. Skills Demonstrated
 
-\- Single Sign-On integration
 
-\- SAML 2.0
 
-\- SAML assertion analysis
+- Identity Federation
 
-\- OpenID Connect
+- Single Sign-On integration
 
-\- OAuth 2.0
+- SAML 2.0
 
-\- Authorization Code Flow
+- SAML assertion analysis
 
-\- PKCE
+- OpenID Connect
 
-\- JWT claims analysis
+- OAuth 2.0
 
-\- Microsoft Entra App Registrations
+- Authorization Code Flow
 
-\- Enterprise Applications
+- PKCE
 
-\- MSAL.js
+- JWT claims analysis
 
-\- Delegated API authorization
+- Microsoft Entra App Registrations
 
-\- Application access troubleshooting
+- Enterprise Applications
 
-\- Authentication protocol analysis
+- MSAL.js
+
+- Delegated API authorization
+
+- Application access troubleshooting
+
+- Authentication protocol analysis
 
 
 

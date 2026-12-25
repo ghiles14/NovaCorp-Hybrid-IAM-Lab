@@ -1,8 +1,8 @@
-\# Device Management and Endpoint Security
+# Device Management and Endpoint Security
 
 
 
-\## 1. Overview
+## 1. Overview
 
 
 
@@ -18,55 +18,55 @@ The implementation includes:
 
 
 
-\- Microsoft Entra Registered devices.
+- Microsoft Entra Registered devices.
 
-\- Microsoft Entra Joined devices.
+- Microsoft Entra Joined devices.
 
-\- Mobile Device Management (MDM).
+- Mobile Device Management (MDM).
 
-\- Microsoft Intune enrollment.
+- Microsoft Intune enrollment.
 
-\- Windows compliance policies.
+- Windows compliance policies.
 
-\- Device-based Conditional Access.
+- Device-based Conditional Access.
 
-\- Primary Refresh Token analysis.
+- Primary Refresh Token analysis.
 
-\- Endpoint security configuration.
+- Endpoint security configuration.
 
-\- BitLocker configuration and troubleshooting.
-
-
-
-\## 2. Objectives
+- BitLocker configuration and troubleshooting.
 
 
 
-\- Register Windows devices in Microsoft Entra ID.
-
-\- Join Windows devices to Microsoft Entra ID.
-
-\- Enroll devices in Microsoft Intune.
-
-\- Understand device identity and management states.
-
-\- Configure Windows compliance policies.
-
-\- Evaluate endpoint security requirements.
-
-\- Restrict application access to compliant devices.
-
-\- Validate managed and unmanaged device access.
-
-\- Analyze device information in sign-in logs.
-
-\- Explore configuration profiles and disk encryption.
-
-\- Troubleshoot device enrollment and access failures.
+## 2. Objectives
 
 
 
-\## 3. Device Security Architecture
+- Register Windows devices in Microsoft Entra ID.
+
+- Join Windows devices to Microsoft Entra ID.
+
+- Enroll devices in Microsoft Intune.
+
+- Understand device identity and management states.
+
+- Configure Windows compliance policies.
+
+- Evaluate endpoint security requirements.
+
+- Restrict application access to compliant devices.
+
+- Validate managed and unmanaged device access.
+
+- Analyze device information in sign-in logs.
+
+- Explore configuration profiles and disk encryption.
+
+- Troubleshoot device enrollment and access failures.
+
+
+
+## 3. Device Security Architecture
 
 
 
@@ -74,47 +74,47 @@ The implementation includes:
 
 flowchart TD
 
-&#x20;   USER\["NovaCorp User"]
+    USER["NovaCorp User"]
 
-&#x20;   DEVICE\["Windows 11 Device"]
+    DEVICE["Windows 11 Device"]
 
-&#x20;   ENTRA\["Microsoft Entra ID"]
+    ENTRA["Microsoft Entra ID"]
 
-&#x20;   INTUNE\["Microsoft Intune"]
+    INTUNE["Microsoft Intune"]
 
-&#x20;   POLICY\["Device Compliance Policy"]
+    POLICY["Device Compliance Policy"]
 
-&#x20;   STATUS\["Device Compliance Status"]
+    STATUS["Device Compliance Status"]
 
-&#x20;   CA\["Conditional Access"]
+    CA["Conditional Access"]
 
-&#x20;   CHECK{"Access Requirements Satisfied?"}
+    CHECK{"Access Requirements Satisfied?"}
 
-&#x20;   APP\["Microsoft 365 Applications"]
+    APP["Microsoft 365 Applications"]
 
-&#x20;   DENIED\["Access Denied"]
+    DENIED["Access Denied"]
 
 
 
-&#x20;   USER --> DEVICE
+    USER --> DEVICE
 
-&#x20;   DEVICE --> ENTRA
+    DEVICE --> ENTRA
 
-&#x20;   DEVICE --> INTUNE
+    DEVICE --> INTUNE
 
-&#x20;   INTUNE --> POLICY
+    INTUNE --> POLICY
 
-&#x20;   POLICY --> STATUS
+    POLICY --> STATUS
 
-&#x20;   STATUS --> ENTRA
+    STATUS --> ENTRA
 
-&#x20;   ENTRA --> CA
+    ENTRA --> CA
 
-&#x20;   CA --> CHECK
+    CA --> CHECK
 
-&#x20;   CHECK -->|Yes| APP
+    CHECK -->|Yes| APP
 
-&#x20;   CHECK -->|No| DENIED
+    CHECK -->|No| DENIED
 
 ```
 
@@ -128,36 +128,23 @@ Microsoft Entra Conditional Access uses the reported device compliance state tog
 
 
 
-\## 4. Laboratory Infrastructure
+## 4. Laboratory Infrastructure
 
 
 
 | Component | Configuration |
-
 |---|---|
-
 | Hypervisor | Oracle VirtualBox |
-
 | Virtual machine | PC01-NovaCorp |
-
 | Operating system | Windows 11 |
-
 | Memory | 4 GB |
-
 | Virtual processors | 2 |
-
 | Network mode | NAT |
-
 | Firmware | UEFI |
-
 | Virtual TPM | TPM 2.0 |
-
 | Secure Boot | Disabled |
-
 | Test user | Alice Martin |
-
 | Device management | Microsoft Intune |
-
 | Identity provider | Microsoft Entra ID |
 
 
@@ -170,7 +157,7 @@ Hybrid Microsoft Entra Join was not implemented.
 
 
 
-\## 5. Device Identity Models
+## 5. Device Identity Models
 
 
 
@@ -179,19 +166,12 @@ Microsoft Entra ID supports different device identity models.
 
 
 | Characteristic | Entra Registered | Entra Joined | Hybrid Entra Joined |
-
 |---|---|---|---|
-
 | Typical scenario | Personal or BYOD device | Cloud-managed corporate device | AD domain-joined corporate device |
-
 | Entra device identity | Yes | Yes | Yes |
-
 | AD domain membership | Not required | No | Yes |
-
 | Windows sign-in | Existing local or personal account | Organizational account | Active Directory account |
-
 | Intune enrollment | Supported | Supported | Supported |
-
 | Laboratory status | Validated | Validated | Not implemented |
 
 
@@ -204,11 +184,11 @@ A device can have an identity in Microsoft Entra ID without being managed by Mic
 
 
 
-\## 6. Microsoft Entra Registered
+## 6. Microsoft Entra Registered
 
 
 
-\### Business Scenario
+### Business Scenario
 
 
 
@@ -220,7 +200,7 @@ The existing Windows sign-in account is retained.
 
 
 
-\### Implementation
+### Implementation
 
 
 
@@ -240,7 +220,7 @@ The existing Windows sign-in account is retained.
 
 
 
-\### Device Registration Validation
+### Device Registration Validation
 
 
 
@@ -272,7 +252,7 @@ This confirmed workplace registration for the test user.
 
 
 
-\## 7. Microsoft Intune Enrollment
+## 7. Microsoft Intune Enrollment
 
 
 
@@ -280,7 +260,7 @@ Microsoft Intune was configured to manage the Windows laboratory device.
 
 
 
-\### Enrollment Scope
+### Enrollment Scope
 
 
 
@@ -293,21 +273,13 @@ TEST-INTUNE
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Group type | Security |
-
 | Membership type | Assigned |
-
 | Initial member | Alice Martin |
-
 | MDM user scope | Some |
-
 | Target group | TEST-INTUNE |
-
 | MAM/WIP scope | None |
-
 | MDM discovery configuration | Default |
 
 
@@ -316,7 +288,7 @@ The test user had the required Microsoft Intune licensing.
 
 
 
-\### Enrollment Architecture
+### Enrollment Architecture
 
 
 
@@ -324,31 +296,31 @@ The test user had the required Microsoft Intune licensing.
 
 sequenceDiagram
 
-&#x20;   actor U as User
+    actor U as User
 
-&#x20;   participant PC as Windows Device
+    participant PC as Windows Device
 
-&#x20;   participant ENTRA as Microsoft Entra ID
+    participant ENTRA as Microsoft Entra ID
 
-&#x20;   participant INTUNE as Microsoft Intune
+    participant INTUNE as Microsoft Intune
 
 
 
-&#x20;   U->>PC: Connect organizational account
+    U->>PC: Connect organizational account
 
-&#x20;   PC->>ENTRA: Authenticate user
+    PC->>ENTRA: Authenticate user
 
-&#x20;   ENTRA-->>PC: Device registration
+    ENTRA-->>PC: Device registration
 
-&#x20;   PC->>INTUNE: MDM enrollment request
+    PC->>INTUNE: MDM enrollment request
 
-&#x20;   INTUNE-->>PC: Enrollment configuration
+    INTUNE-->>PC: Enrollment configuration
 
-&#x20;   INTUNE->>PC: Deliver assigned policies
+    INTUNE->>PC: Deliver assigned policies
 
-&#x20;   PC-->>INTUNE: Report device status
+    PC-->>INTUNE: Report device status
 
-&#x20;   INTUNE->>ENTRA: Report compliance status
+    INTUNE->>ENTRA: Report compliance status
 
 ```
 
@@ -358,7 +330,7 @@ This diagram represents the expected registration and enrollment process.
 
 
 
-\## 8. Enrollment Validation
+## 8. Enrollment Validation
 
 
 
@@ -366,15 +338,15 @@ The Windows device was verified through:
 
 
 
-\- Windows Access work or school settings.
+- Windows Access work or school settings.
 
-\- Microsoft Entra device inventory.
+- Microsoft Entra device inventory.
 
-\- Microsoft Intune device inventory.
+- Microsoft Intune device inventory.
 
-\- Device registration diagnostics.
+- Device registration diagnostics.
 
-\- Microsoft Entra sign-in logs.
+- Microsoft Entra sign-in logs.
 
 
 
@@ -386,7 +358,7 @@ Device identifiers and tenant-specific information are excluded from this reposi
 
 
 
-\## 9. Windows Compliance Policy
+## 9. Windows Compliance Policy
 
 
 
@@ -394,28 +366,19 @@ A Windows compliance policy was created to evaluate endpoint security requiremen
 
 
 
-\### Configuration
+### Configuration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Policy name | COMP-WIN-NovaCorp |
-
 | Platform | Windows 10 and later |
-
 | Target group | TEST-INTUNE |
-
 | Firewall required | Yes |
-
 | Antivirus required | Yes |
-
 | Antispyware required | Yes |
-
 | Mark noncompliant | Immediately |
-
 | Compliance grace period | 0 days |
 
 
@@ -424,7 +387,7 @@ BitLocker and Secure Boot were not enforced through this compliance policy becau
 
 
 
-\### Compliance Evaluation
+### Compliance Evaluation
 
 
 
@@ -432,33 +395,33 @@ BitLocker and Secure Boot were not enforced through this compliance policy becau
 
 flowchart TD
 
-&#x20;   DEVICE\["Managed Windows Device"]
+    DEVICE["Managed Windows Device"]
 
-&#x20;   FIREWALL{"Firewall Enabled?"}
+    FIREWALL{"Firewall Enabled?"}
 
-&#x20;   AV{"Antivirus Enabled?"}
+    AV{"Antivirus Enabled?"}
 
-&#x20;   AS{"Antispyware Enabled?"}
+    AS{"Antispyware Enabled?"}
 
-&#x20;   COMPLIANT\["Compliant"]
+    COMPLIANT["Compliant"]
 
-&#x20;   NONCOMPLIANT\["Noncompliant"]
+    NONCOMPLIANT["Noncompliant"]
 
 
 
-&#x20;   DEVICE --> FIREWALL
+    DEVICE --> FIREWALL
 
-&#x20;   FIREWALL -->|Yes| AV
+    FIREWALL -->|Yes| AV
 
-&#x20;   AV -->|Yes| AS
+    AV -->|Yes| AS
 
-&#x20;   AS -->|Yes| COMPLIANT
+    AS -->|Yes| COMPLIANT
 
-&#x20;   FIREWALL -->|No| NONCOMPLIANT
+    FIREWALL -->|No| NONCOMPLIANT
 
-&#x20;   AV -->|No| NONCOMPLIANT
+    AV -->|No| NONCOMPLIANT
 
-&#x20;   AS -->|No| NONCOMPLIANT
+    AS -->|No| NONCOMPLIANT
 
 ```
 
@@ -476,22 +439,16 @@ Individual failure scenarios for each compliance setting were not independently 
 
 
 
-\## 10. Compliance Policies vs Configuration Profiles
+## 10. Compliance Policies vs Configuration Profiles
 
 
 
 | Feature | Compliance Policy | Configuration Profile |
-
 |---|---|---|
-
 | Primary purpose | Evaluate device security state | Configure device settings |
-
 | Determines compliance | Yes | Not directly |
-
 | Deploys configuration settings | Not its primary purpose | Yes |
-
 | Integration with Conditional Access | Through compliance status | Indirect |
-
 | Example | Require antivirus | Configure password history |
 
 
@@ -508,7 +465,7 @@ Both capabilities contribute to endpoint security.
 
 
 
-\## 11. Device-Based Conditional Access
+## 11. Device-Based Conditional Access
 
 
 
@@ -516,26 +473,18 @@ A Conditional Access policy was created to restrict Microsoft 365 access to comp
 
 
 
-\### Policy Configuration
+### Policy Configuration
 
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Policy name | CA006 - Require Compliant Device |
-
 | Target user | Alice Martin |
-
 | Target resources | Office 365 |
-
 | Effective platform scope | Windows |
-
 | Grant control | Require device to be marked as compliant |
-
 | Initial state | Report-only |
-
 | Test enforcement state | On |
 
 
@@ -544,7 +493,7 @@ The policy was initially evaluated in Report-only mode before enforcement.
 
 
 
-\### Access Decision Architecture
+### Access Decision Architecture
 
 
 
@@ -552,35 +501,35 @@ The policy was initially evaluated in Report-only mode before enforcement.
 
 flowchart TD
 
-&#x20;   REQUEST\["Microsoft 365 Access Request"]
+    REQUEST["Microsoft 365 Access Request"]
 
-&#x20;   AUTH\["User Authentication"]
+    AUTH["User Authentication"]
 
-&#x20;   CA\["Conditional Access Evaluation"]
+    CA["Conditional Access Evaluation"]
 
-&#x20;   DEVICE{"Recognized Device Identity?"}
+    DEVICE{"Recognized Device Identity?"}
 
-&#x20;   COMPLIANCE{"Device Compliant?"}
+    COMPLIANCE{"Device Compliant?"}
 
-&#x20;   ACCESS\["Access Granted"]
+    ACCESS["Access Granted"]
 
-&#x20;   DENIED\["Access Denied"]
+    DENIED["Access Denied"]
 
 
 
-&#x20;   REQUEST --> AUTH
+    REQUEST --> AUTH
 
-&#x20;   AUTH --> CA
+    AUTH --> CA
 
-&#x20;   CA --> DEVICE
+    CA --> DEVICE
 
-&#x20;   DEVICE -->|Yes| COMPLIANCE
+    DEVICE -->|Yes| COMPLIANCE
 
-&#x20;   DEVICE -->|No| DENIED
+    DEVICE -->|No| DENIED
 
-&#x20;   COMPLIANCE -->|Yes| ACCESS
+    COMPLIANCE -->|Yes| ACCESS
 
-&#x20;   COMPLIANCE -->|No| DENIED
+    COMPLIANCE -->|No| DENIED
 
 ```
 
@@ -594,7 +543,7 @@ Other applicable Conditional Access policies must also be satisfied.
 
 
 
-\## 12. Report-only Validation
+## 12. Report-only Validation
 
 
 
@@ -606,20 +555,15 @@ The corresponding sign-in logs were inspected.
 
 
 
-\### Observed Device Information
+### Observed Device Information
 
 
 
 | Parameter | Observed Value |
-
 |---|---|
-
 | Device managed | Yes |
-
 | Device compliant | Yes |
-
 | Device identity | Microsoft Entra Registered |
-
 | Conditional Access result | Report-only: Success |
 
 
@@ -628,7 +572,7 @@ The result demonstrated that the device satisfied the evaluated compliance requi
 
 
 
-\## 13. Conditional Access Enforcement
+## 13. Conditional Access Enforcement
 
 
 
@@ -636,7 +580,7 @@ After successful Report-only evaluation, the policy was enabled.
 
 
 
-\### Positive Test
+### Positive Test
 
 
 
@@ -648,7 +592,7 @@ Access was granted.
 
 
 
-\### Negative Test
+### Negative Test
 
 
 
@@ -660,16 +604,13 @@ Access was blocked by Conditional Access.
 
 
 
-\### Validation Results
+### Validation Results
 
 
 
 | Device Scenario | Expected Result | Observed Result |
-
 |---|---|---|
-
 | Managed compliant Windows VM | Access granted | Passed |
-
 | Unmanaged physical computer | Access denied | Passed |
 
 
@@ -678,7 +619,7 @@ The tests demonstrated that successful user authentication alone was insufficien
 
 
 
-\## 14. Device Enrollment Troubleshooting
+## 14. Device Enrollment Troubleshooting
 
 
 
@@ -702,7 +643,7 @@ The exact root cause was not independently established.
 
 
 
-\### Remediation
+### Remediation
 
 
 
@@ -736,7 +677,7 @@ The Conditional Access evaluation subsequently succeeded.
 
 
 
-\## 15. Microsoft Entra Joined
+## 15. Microsoft Entra Joined
 
 
 
@@ -744,7 +685,7 @@ The Windows virtual machine was subsequently transitioned from Microsoft Entra R
 
 
 
-\### Business Scenario
+### Business Scenario
 
 
 
@@ -756,7 +697,7 @@ The device is managed through Microsoft Intune without requiring traditional Act
 
 
 
-\### Implementation
+### Implementation
 
 
 
@@ -786,7 +727,7 @@ The device is managed through Microsoft Intune without requiring traditional Act
 
 
 
-\## 16. Microsoft Entra Join Validation
+## 16. Microsoft Entra Join Validation
 
 
 
@@ -802,7 +743,7 @@ dsregcmd /status
 
 
 
-\### Observed Results
+### Observed Results
 
 
 
@@ -824,13 +765,13 @@ These results confirmed that:
 
 
 
-\- The device was joined to Microsoft Entra ID.
+- The device was joined to Microsoft Entra ID.
 
-\- The device was not joined to an on-premises Active Directory domain.
+- The device was not joined to an on-premises Active Directory domain.
 
-\- The inspected user context did not have a separate workplace registration.
+- The inspected user context did not have a separate workplace registration.
 
-\- A Primary Refresh Token was available.
+- A Primary Refresh Token was available.
 
 
 
@@ -838,7 +779,7 @@ The device was also confirmed as managed by Microsoft Intune.
 
 
 
-\## 17. Primary Refresh Token (PRT)
+## 17. Primary Refresh Token (PRT)
 
 
 
@@ -850,7 +791,7 @@ It is associated with the authenticated user and device context.
 
 
 
-\### PRT Architecture
+### PRT Architecture
 
 
 
@@ -858,35 +799,35 @@ It is associated with the authenticated user and device context.
 
 flowchart TD
 
-&#x20;   USER\["Organizational User"]
+    USER["Organizational User"]
 
-&#x20;   WINDOWS\["Windows Sign-in"]
+    WINDOWS["Windows Sign-in"]
 
-&#x20;   ENTRA\["Microsoft Entra ID"]
+    ENTRA["Microsoft Entra ID"]
 
-&#x20;   PRT\["Primary Refresh Token"]
+    PRT["Primary Refresh Token"]
 
-&#x20;   BROKER\["Windows Authentication Broker"]
+    BROKER["Windows Authentication Broker"]
 
-&#x20;   TOKENS\["Application Tokens"]
+    TOKENS["Application Tokens"]
 
-&#x20;   APP\["Cloud Applications"]
+    APP["Cloud Applications"]
 
 
 
-&#x20;   USER --> WINDOWS
+    USER --> WINDOWS
 
-&#x20;   WINDOWS --> ENTRA
+    WINDOWS --> ENTRA
 
-&#x20;   ENTRA --> PRT
+    ENTRA --> PRT
 
-&#x20;   PRT --> BROKER
+    PRT --> BROKER
 
-&#x20;   BROKER -->|Token request| ENTRA
+    BROKER -->|Token request| ENTRA
 
-&#x20;   ENTRA --> TOKENS
+    ENTRA --> TOKENS
 
-&#x20;   TOKENS --> APP
+    TOKENS --> APP
 
 ```
 
@@ -900,20 +841,15 @@ It does not bypass Conditional Access requirements.
 
 
 
-\### Authentication Components
+### Authentication Components
 
 
 
 | Component | Purpose |
-
 |---|---|
-
 | PRT | Supports device-associated Single Sign-On |
-
 | WAM | Windows Web Account Manager authentication broker |
-
 | ID Token | Communicates authenticated identity to an application |
-
 | Access Token | Authorizes access to a protected resource |
 
 
@@ -926,7 +862,7 @@ The final WAM diagnostic state was not independently recorded.
 
 
 
-\## 18. Conditional Access with Entra Joined Device
+## 18. Conditional Access with Entra Joined Device
 
 
 
@@ -938,24 +874,17 @@ The corresponding sign-in event was inspected.
 
 
 
-\### Observed Results
+### Observed Results
 
 
 
 | Parameter | Observed Value |
-
 |---|---|
-
 | Device compliant | Yes |
-
 | Device managed | Yes |
-
 | Join type | Microsoft Entra Joined |
-
 | Conditional Access policy | CA006 - Require Compliant Device |
-
 | Grant requirement | RequireCompliantDevice |
-
 | Policy result | Success |
 
 
@@ -964,17 +893,17 @@ This confirmed successful integration between:
 
 
 
-\- Microsoft Entra device identity.
+- Microsoft Entra device identity.
 
-\- Microsoft Intune device management.
+- Microsoft Intune device management.
 
-\- Windows compliance evaluation.
+- Windows compliance evaluation.
 
-\- Conditional Access enforcement.
+- Conditional Access enforcement.
 
 
 
-\## 19. Configuration Profiles
+## 19. Configuration Profiles
 
 
 
@@ -986,13 +915,13 @@ The Settings Catalog was inspected for settings related to:
 
 
 
-\- Screen inactivity and device locking.
+- Screen inactivity and device locking.
 
-\- Account lockout.
+- Account lockout.
 
-\- Password history.
+- Password history.
 
-\- Local security policies.
+- Local security policies.
 
 
 
@@ -1008,7 +937,7 @@ This capability is documented as explored rather than fully validated.
 
 
 
-\## 20. BitLocker Disk Encryption
+## 20. BitLocker Disk Encryption
 
 
 
@@ -1024,25 +953,25 @@ Microsoft Intune endpoint security policies were explored to centrally manage Bi
 
 
 
-\### Security Objectives
+### Security Objectives
 
 
 
-\- Protect operating system volumes.
+- Protect operating system volumes.
 
-\- Use TPM-backed key protection.
+- Use TPM-backed key protection.
 
-\- Configure approved encryption algorithms.
+- Configure approved encryption algorithms.
 
-\- Define recovery password requirements.
+- Define recovery password requirements.
 
-\- Support centralized recovery key management.
+- Support centralized recovery key management.
 
-\- Reduce unauthorized offline access to corporate data.
+- Reduce unauthorized offline access to corporate data.
 
 
 
-\## 21. TPM and Encryption Prerequisites
+## 21. TPM and Encryption Prerequisites
 
 
 
@@ -1050,7 +979,7 @@ The virtual machine included a virtual TPM.
 
 
 
-\### TPM Validation
+### TPM Validation
 
 
 
@@ -1084,7 +1013,7 @@ LockedOut    : False
 
 
 
-\### Secure Boot Validation
+### Secure Boot Validation
 
 
 
@@ -1112,7 +1041,7 @@ Secure Boot remained disabled because of virtual machine firmware configuration 
 
 
 
-\### Initial Encryption State
+### Initial Encryption State
 
 
 
@@ -1142,7 +1071,7 @@ No active BitLocker key protector was initially present.
 
 
 
-\## 22. BitLocker Policy Configuration
+## 22. BitLocker Policy Configuration
 
 
 
@@ -1163,31 +1092,18 @@ An endpoint security disk encryption policy was configured.
 
 
 | Parameter | Configuration |
-
 |---|---|
-
 | Policy name | CONF-WIN-NovaCorp-BitLocker |
-
 | Target group | TEST-INTUNE-DEVICES |
-
 | Device encryption | Required |
-
 | OS drive encryption algorithm | XTS-AES 256 |
-
 | Fixed drive encryption algorithm | XTS-AES 256 |
-
 | Removable drive encryption algorithm | AES-CBC 256 |
-
 | TPM protection | Required |
-
 | TPM startup PIN | Not allowed |
-
 | TPM startup key | Not allowed |
-
 | Recovery password | Required |
-
 | Recovery password rotation | Configured for Entra Joined devices |
-
 | OS drive encryption mode | Used space only |
 
 
@@ -1200,11 +1116,11 @@ The configuration did not result in a successfully validated encrypted device.
 
 
 
-\## 23. BitLocker Troubleshooting
+## 23. BitLocker Troubleshooting
 
 
 
-\### Secure Boot Issue
+### Secure Boot Issue
 
 
 
@@ -1220,7 +1136,7 @@ Secure Boot was subsequently left disabled.
 
 
 
-\### Recovery Configuration Conflict
+### Recovery Configuration Conflict
 
 
 
@@ -1240,7 +1156,7 @@ A potential policy adjustment was identified, but the final remediation was not 
 
 
 
-\### Diagnostic Commands
+### Diagnostic Commands
 
 
 
@@ -1280,32 +1196,21 @@ Not every diagnostic command was independently executed during the final trouble
 
 
 
-\## 24. BitLocker Validation Status
+## 24. BitLocker Validation Status
 
 
 
 | Test Scenario | Result |
-
 |---|---|
-
 | Virtual TPM availability | Passed |
-
 | TPM readiness | Passed |
-
 | Secure Boot enabled | Not achieved |
-
 | Device security group creation | Completed |
-
 | BitLocker policy creation | Completed |
-
 | Policy synchronization attempt | Observed |
-
 | Recovery policy troubleshooting | Partially completed |
-
 | Successful disk encryption | Not validated |
-
 | Recovery key escrow | Not validated |
-
 | Recovery password rotation | Not validated |
 
 
@@ -1318,7 +1223,7 @@ The final policy assignment removal and final disk encryption state were not ind
 
 
 
-\## 25. Device Security Monitoring
+## 25. Device Security Monitoring
 
 
 
@@ -1330,21 +1235,21 @@ The following information was reviewed:
 
 
 
-\- Device identity.
+- Device identity.
 
-\- Device join type.
+- Device join type.
 
-\- Device management status.
+- Device management status.
 
-\- Device compliance status.
+- Device compliance status.
 
-\- Authentication result.
+- Authentication result.
 
-\- Conditional Access policy result.
+- Conditional Access policy result.
 
-\- Applied grant controls.
+- Applied grant controls.
 
-\- Application access status.
+- Application access status.
 
 
 
@@ -1352,7 +1257,7 @@ These signals help distinguish authentication failures from device-related acces
 
 
 
-\## 26. Zero Trust Architecture
+## 26. Zero Trust Architecture
 
 
 
@@ -1364,33 +1269,33 @@ The laboratory combines identity verification and device security requirements.
 
 flowchart LR
 
-&#x20;   USER\["User Identity"]
+    USER["User Identity"]
 
-&#x20;   MFA\["Strong Authentication"]
+    MFA["Strong Authentication"]
 
-&#x20;   DEVICE\["Device Identity"]
+    DEVICE["Device Identity"]
 
-&#x20;   MDM\["Intune Management"]
+    MDM["Intune Management"]
 
-&#x20;   COMPLIANCE\["Compliance Status"]
+    COMPLIANCE["Compliance Status"]
 
-&#x20;   CA\["Conditional Access"]
+    CA["Conditional Access"]
 
-&#x20;   RESOURCE\["Protected Cloud Resource"]
+    RESOURCE["Protected Cloud Resource"]
 
 
 
-&#x20;   USER --> MFA
+    USER --> MFA
 
-&#x20;   DEVICE --> MDM
+    DEVICE --> MDM
 
-&#x20;   MDM --> COMPLIANCE
+    MDM --> COMPLIANCE
 
-&#x20;   MFA --> CA
+    MFA --> CA
 
-&#x20;   COMPLIANCE --> CA
+    COMPLIANCE --> CA
 
-&#x20;   CA --> RESOURCE
+    CA --> RESOURCE
 
 ```
 
@@ -1408,91 +1313,69 @@ The laboratory did not implement every Zero Trust security control.
 
 
 
-\## 27. Validation Summary
+## 27. Validation Summary
 
 
 
 | Test ID | Test Scenario | Result |
-
 |---|---|---|
-
 | DEV-01 | Windows 11 deployment | Passed |
-
 | DEV-02 | Microsoft Entra registration | Passed |
-
 | DEV-03 | MDM enrollment configuration | Passed |
-
 | DEV-04 | Microsoft Intune device enrollment | Passed |
-
 | DEV-05 | Windows compliance policy creation | Passed |
-
 | DEV-06 | Device compliance evaluation | Passed |
-
 | DEV-07 | Report-only Conditional Access evaluation | Passed |
-
 | DEV-08 | Managed compliant device access | Granted as expected |
-
 | DEV-09 | Unmanaged device access | Denied as expected |
-
 | DEV-10 | Device re-enrollment troubleshooting | Passed |
-
 | DEV-11 | Microsoft Entra Join | Passed |
-
 | DEV-12 | Organizational Windows sign-in | Passed |
-
 | DEV-13 | Primary Refresh Token availability | Confirmed |
-
 | DEV-14 | Intune management after Entra Join | Passed |
-
 | DEV-15 | Conditional Access after Entra Join | Passed |
-
 | DEV-16 | Configuration profile enforcement | Not validated |
-
 | DEV-17 | Virtual TPM readiness | Passed |
-
 | DEV-18 | BitLocker policy configuration | Partially validated |
-
 | DEV-19 | Successful disk encryption | Not validated |
-
 | DEV-20 | Recovery key escrow | Not validated |
-
 | DEV-21 | Hybrid Microsoft Entra Join | Not implemented |
 
 
 
-\## 28. Production Security Recommendations
+## 28. Production Security Recommendations
 
 
 
-\- Manage corporate devices through Microsoft Intune.
+- Manage corporate devices through Microsoft Intune.
 
-\- Define appropriate device compliance requirements.
+- Define appropriate device compliance requirements.
 
-\- Require supported endpoint protection.
+- Require supported endpoint protection.
 
-\- Enable Secure Boot and TPM-backed protection.
+- Enable Secure Boot and TPM-backed protection.
 
-\- Encrypt corporate storage volumes.
+- Encrypt corporate storage volumes.
 
-\- Store recovery information securely.
+- Store recovery information securely.
 
-\- Validate recovery procedures.
+- Validate recovery procedures.
 
-\- Restrict corporate application access to trusted devices.
+- Restrict corporate application access to trusted devices.
 
-\- Evaluate Conditional Access policies before enforcement.
+- Evaluate Conditional Access policies before enforcement.
 
-\- Monitor noncompliant devices.
+- Monitor noncompliant devices.
 
-\- Investigate device identity inconsistencies.
+- Investigate device identity inconsistencies.
 
-\- Remove obsolete device records.
+- Remove obsolete device records.
 
-\- Protect privileged device management accounts.
+- Protect privileged device management accounts.
 
-\- Implement appropriate endpoint detection and response capabilities.
+- Implement appropriate endpoint detection and response capabilities.
 
-\- Review endpoint security policies periodically.
+- Review endpoint security policies periodically.
 
 
 
@@ -1500,93 +1383,93 @@ These recommendations describe production practices rather than additional compl
 
 
 
-\## 29. Laboratory Limitations
+## 29. Laboratory Limitations
 
 
 
-\- Only one Windows virtual machine was used for managed endpoint testing.
+- Only one Windows virtual machine was used for managed endpoint testing.
 
-\- Hybrid Microsoft Entra Join was not implemented.
+- Hybrid Microsoft Entra Join was not implemented.
 
-\- Active Directory domain join was not implemented on the Windows client.
+- Active Directory domain join was not implemented on the Windows client.
 
-\- Windows Autopilot was not implemented.
+- Windows Autopilot was not implemented.
 
-\- Secure Boot remained disabled.
+- Secure Boot remained disabled.
 
-\- Configuration profile enforcement was not independently validated.
+- Configuration profile enforcement was not independently validated.
 
-\- Individual noncompliance scenarios were not tested.
+- Individual noncompliance scenarios were not tested.
 
-\- BitLocker encryption was not successfully validated.
+- BitLocker encryption was not successfully validated.
 
-\- Recovery key escrow and rotation were not validated.
+- Recovery key escrow and rotation were not validated.
 
-\- Final BitLocker policy cleanup was not independently verified.
+- Final BitLocker policy cleanup was not independently verified.
 
-\- Obsolete device record cleanup was not independently confirmed.
+- Obsolete device record cleanup was not independently confirmed.
 
-\- Microsoft Defender for Endpoint integration was not implemented.
+- Microsoft Defender for Endpoint integration was not implemented.
 
-\- Mobile device management scenarios were outside the tested scope.
+- Mobile device management scenarios were outside the tested scope.
 
-\- Production endpoint deployment and recovery procedures were not implemented.
-
-
-
-\## 30. Related Modules
+- Production endpoint deployment and recovery procedures were not implemented.
 
 
 
-\- \[Architecture](../01-Architecture/)
-
-\- \[Identity Management](../02-Identity-Management/)
-
-\- \[Authentication and Access Security](../03-Authentication/)
-
-\- \[Hybrid Identity](../08-Hybrid-Identity/)
-
-\- \[Audit and Monitoring](../10-Audit-Monitoring/)
+## 30. Related Modules
 
 
 
-\## 31. Skills Demonstrated
+- [Architecture](../01-Architecture/)
+
+- [Identity Management](../02-Identity-Management/)
+
+- [Authentication and Access Security](../03-Authentication/)
+
+- [Hybrid Identity](../08-Hybrid-Identity/)
+
+- [Audit and Monitoring](../10-Audit-Monitoring/)
 
 
 
-\- Microsoft Intune
+## 31. Skills Demonstrated
 
-\- Mobile Device Management
 
-\- Microsoft Entra Registered
 
-\- Microsoft Entra Joined
+- Microsoft Intune
 
-\- Windows Endpoint Management
+- Mobile Device Management
 
-\- Device Identity Management
+- Microsoft Entra Registered
 
-\- Device Enrollment
+- Microsoft Entra Joined
 
-\- Windows Compliance Policies
+- Windows Endpoint Management
 
-\- Device-Based Conditional Access
+- Device Identity Management
 
-\- Primary Refresh Token Analysis
+- Device Enrollment
 
-\- Windows Authentication Architecture
+- Windows Compliance Policies
 
-\- Zero Trust Access Control
+- Device-Based Conditional Access
 
-\- Endpoint Security Fundamentals
+- Primary Refresh Token Analysis
 
-\- TPM Diagnostics
+- Windows Authentication Architecture
 
-\- BitLocker Configuration Fundamentals
+- Zero Trust Access Control
 
-\- Device Enrollment Troubleshooting
+- Endpoint Security Fundamentals
 
-\- Authentication and Device Log Analysis
+- TPM Diagnostics
+
+- BitLocker Configuration Fundamentals
+
+- Device Enrollment Troubleshooting
+
+- Authentication and Device Log Analysis
 
 
 
