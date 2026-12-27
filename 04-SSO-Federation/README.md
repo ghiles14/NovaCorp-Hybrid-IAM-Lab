@@ -824,4 +824,67 @@ The issue was resolved for authorized users by configuring the appropriate Enter
 - Authentication protocol analysis
 
 
+## Implementation Evidence
+
+### 1. Enterprise Applications
+
+![Enterprise Applications](screenshots/01-enterprise-applications.png)
+
+Microsoft Entra enterprise applications configured for SAML-based federation and OpenID Connect authentication within the NovaCorp laboratory.
+
+### 2. SAML Configuration and Claims
+
+![SAML Configuration and Claims](screenshots/02-saml-configuration.png)
+
+SAML federation configuration including the Entity ID, Assertion Consumer Service URL, Sign-on URL and identity attribute mappings.
+
+The unique user identifier is based on the user principal name.
+
+### 3. SAML Signing Certificate
+
+![SAML Signing Certificate](screenshots/03-saml-signing-certificate.png)
+
+Active SAML signing certificate configured with SHA-256.
+
+At the time of capture, both the SAML response and assertion were configured to be signed.
+
+### 4. SAML Authentication Logs
+
+![SAML Sign-in Logs](screenshots/04-saml-sign-in-logs.png)
+
+Successful interactive authentication events recorded by Microsoft Entra ID for Alice Martin.
+
+These events confirm successful authentication at the Identity Provider level. Final Service Provider session establishment remains unvalidated.
+
+### 5. OpenID Connect Application Registration
+
+![OIDC App Registration](screenshots/05-oidc-app-registration.png)
+
+Single-tenant application registration configured for the NovaCorp organization, with a registered Single-page application platform.
+
+### 6. SPA Authentication Configuration
+
+![SPA Authentication Configuration](screenshots/06-spa-authentication.png)
+
+Single-page application authentication configuration using the following local development redirect URI:
+
+`http://localhost:3000`
+
+The application uses MSAL.js and the Authorization Code Flow with PKCE.
+
+### 7. Microsoft Graph API Permissions
+
+![Microsoft Graph API Permissions](screenshots/07-graph-api-permissions.png)
+
+Microsoft Graph delegated User.Read permission, allowing the application to sign in users and read their profiles within the granted permission scope.
+
+### 8. OpenID Connect Authentication Logs
+
+![OIDC Sign-in Logs](screenshots/08-oidc-sign-in-logs.png)
+
+Interactive sign-in logs showing successful and failed authentication events for NovaCorp test identities.
+
+These events provide evidence of authentication monitoring and access troubleshooting.
+
+Detailed application implementation, token analysis, PKCE flow and Microsoft Graph API calls are covered in the [OIDC Application module](../11-OIDC-Application/README.md).
 
