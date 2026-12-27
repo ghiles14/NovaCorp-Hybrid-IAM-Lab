@@ -337,8 +337,27 @@ The architecture is designed for educational purposes.
 - SIEM integration is outside the implemented scope.
 
 
-
 Production deployment would require additional security hardening, redundancy, monitoring and operational controls.
 
 
+---
 
+## Implementation Evidence
+
+### Virtual Laboratory Infrastructure
+
+![NovaCorp Virtual Laboratory](screenshots/01-virtual-lab-infrastructure.png)
+
+*VirtualBox laboratory hosting the Windows Server 2022 domain controller and the Windows 11 endpoint.*
+
+### Active Directory Organizational Structure
+
+![Active Directory Organizational Units](screenshots/02-active-directory-structure.png)
+
+*Hierarchical Active Directory organizational structure separating users and groups across the four NovaCorp departments.*
+
+### Hybrid Identity Synchronization
+
+![Microsoft Entra Connect Sync](screenshots/03-hybrid-identity-synchronization.png)
+
+*Microsoft Entra Connect Sync with active directory synchronization and Password Hash Synchronization (PHS) enabled.*
