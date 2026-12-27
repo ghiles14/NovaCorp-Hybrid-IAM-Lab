@@ -732,4 +732,81 @@ These are production security recommendations, not a claim that every control wa
 - Zero Trust principles
 
 
+## Implementation Evidence
+
+### 1. Microsoft Authenticator Policy
+
+![Microsoft Authenticator Policy](screenshots/01-authenticator-policy.png)
+
+Microsoft Authenticator enabled for all users, with optional registration and support for multiple authentication modes.
+
+### 2. Registered Authentication Methods
+
+![User Authentication Methods](screenshots/02-user-mfa-methods.png)
+
+Registered authentication methods for Alice Martin, including Microsoft Authenticator, phone-based authentication and Windows Hello for Business.
+
+### 3. Self-Service Password Reset Configuration
+
+![SSPR Configuration](screenshots/03-sspr-configuration.png)
+
+Targeted SSPR deployment using the TEST-SSPR pilot security group.
+
+### 4. Successful Password Reset
+
+![SSPR Audit Success](screenshots/04-sspr-audit-success.png)
+
+Audit evidence confirming a successful self-service password reset for Alice Martin. The logs also demonstrate the recording of failed password reset attempts.
+
+### 5. Conditional Access Policies
+
+![Conditional Access Policies](screenshots/05-conditional-access-policies.png)
+
+Overview of the three Conditional Access policies implemented in the laboratory.
+
+| Policy | State at Capture |
+|---|---|
+| CA001 - Require MFA - Pilot | Off |
+| CA003 - Block Outside France | Report-only |
+| CA006 - Require Compliant Device | On |
+
+These states represent the configuration at the time of capture, rather than the state of every previous validation test.
+
+### 6. MFA Conditional Access Policy
+
+![CA001 MFA Policy](screenshots/06-ca001-require-mfa.png)
+
+Pilot Conditional Access policy targeting Alice Martin and all resources.
+
+![CA001 Grant Control](screenshots/06b-ca001-grant-control.png)
+
+Grant control configured to require multifactor authentication.
+
+The policy was temporarily enabled during laboratory testing and was disabled at the time of these captures.
+
+### 7. Geographic Named Location
+
+![France Named Location](screenshots/07-named-location-france.png)
+
+Country-based named location using IPv4 and IPv6 address geolocation, with France selected.
+
+### 8. Conditional Access What If Simulation
+
+![What If Configuration](screenshots/08-conditional-access-what-if.png)
+
+Simulated sign-in scenario targeting Office 365 Exchange Online using Alice Martin's identity and a Windows device.
+
+![What If Evaluation Result](screenshots/08b-conditional-access-what-if-result.png)
+
+Evaluation of a simulated sign-in from Germany, confirming that CA003 is applicable with a Block access grant control.
+
+The policy remains in Report-only mode. This simulation validates the policy logic without demonstrating actual access blocking.
+
+### 9. Successful MFA Sign-in
+
+![MFA Sign-in Success](screenshots/09-mfa-sign-in-success.png)
+
+Successful sign-in with a multifactor authentication requcirement satisfied by an existing token claim.
+
+This event demonstrates the reuse of previously established MFA authentication rather than a new Microsoft Authenticator challenge.
 
