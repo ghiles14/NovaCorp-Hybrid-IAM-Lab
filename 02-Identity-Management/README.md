@@ -363,4 +363,41 @@ Lifecycle Workflows were subsequently implemented to automate selected static gr
 - Least privilege
 
 
+## Implementation Evidence
+
+### 1. Microsoft Entra ID User Inventory
+
+![Entra ID Users](screenshots/01-entra-id-users.png)
+
+Centralized identity management showing cloud-only users and users synchronized from on-premises Active Directory.
+
+### 2. User Identity Attributes
+
+![User Attributes](screenshots/02-user-attributes.png)
+
+Management of organizational attributes, including department, job title, company, employee type and account status.
+
+### 3. Static Security Groups
+
+![Static Security Groups](screenshots/03-static-security-groups.png)
+
+Department-based security groups using assigned membership to support organizational access management.
+
+### 4. Dynamic Membership Rule
+
+![Dynamic Membership Rule](screenshots/04-dynamic-membership-rule.png)
+
+Attribute-based group membership using the following rule:
+
+```text
+(user.department -eq "HR")
+```
+
+Microsoft Entra ID evaluates user attributes to determine dynamic group membership.
+
+### 5. Dynamic Group Membership
+
+![Dynamic Group Members](screenshots/05-dynamic-group-members.png)
+
+Inspection of the resulting membership of the dynamic security group.
 
