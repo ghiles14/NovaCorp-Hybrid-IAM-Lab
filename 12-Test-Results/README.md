@@ -211,7 +211,7 @@ Details: [Privileged Access Management](../06-Privileged-Access/)
 | IGA-08 | Access Review creation | Passed |
 | IGA-09 | Access approval decision | Passed |
 | IGA-10 | Access denial decision | Passed |
-| IGA-11 | Automatic Access Review remediation | Partial |
+| IGA-11 | Automatic Access Review remediation | Passed |
 | IGA-12 | Entitlement Management | Not implemented |
 | IGA-13 | External HR system integration | Not implemented |
 
@@ -307,7 +307,7 @@ Details: [Device Management](../09-Device-Management/)
 | AUD-08 | Privileged access timeline reconstruction | Passed |
 | AUD-09 | Lifecycle Workflow monitoring | Passed |
 | AUD-10 | Access Review decision monitoring | Passed |
-| AUD-11 | Access Review remediation investigation | Partial |
+| AUD-11 | Access Review remediation investigation | Passed |
 | AUD-12 | Hybrid synchronization troubleshooting | Passed |
 | AUD-13 | Application assignment investigation | Passed |
 | AUD-14 | Identity Protection | Explored |
@@ -472,7 +472,7 @@ A recorded denial decision does not independently prove that access has been rem
 
 
 
-Effective membership changes and corresponding audit evidence must be verified.
+The campaign subsequently reached the Results applied status. Membership verification confirmed that Alice Martin retained her approved membership and Emma Dubois was removed from the HR group. The corresponding removal audit event was not independently verified.
 
 
 
@@ -527,7 +527,7 @@ Policy creation alone does not demonstrate successful encryption or recovery key
 | Application RBAC | Validated as a client-side demonstration |
 | Privileged Identity Management | Validated within tested scenarios |
 | Lifecycle Workflows | Validated |
-| Access Reviews | Partially validated |
+| Access Reviews | Validated |
 | Hybrid Identity Synchronization | Validated |
 | Password Hash Synchronization | Validated |
 | Password Writeback | Validated |
@@ -602,7 +602,7 @@ Potential future improvements include:
 
 - Verify automatic PIM expiration.
 
-- Complete Access Review remediation validation.
+- Extend Access Reviews to recurring campaigns and additional resources.
 
 - Implement Entitlement Management.
 

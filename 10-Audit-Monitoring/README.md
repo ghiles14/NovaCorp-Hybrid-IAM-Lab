@@ -832,11 +832,11 @@ The campaign entered the Applying status after being stopped.
 
 
 
-However, the denied user remained a member of the HR group at the final observation.
+During the initial observation, the denied user remained a member of the HR group while the results were being applied. A subsequent verification confirmed that Emma Dubois was no longer a member and Alice Martin retained her membership.
 
 
 
-A successful membership removal event was not identified.
+A successful membership removal audit event was not identified during the initial investigation. The final remediation outcome was verified through the campaign status and HR group membership.
 
 
 
@@ -848,8 +848,8 @@ A successful membership removal event was not identified.
 |---|---|
 | Review decision recorded | Confirmed |
 | Automatic result application configured | Confirmed |
-| Denied membership removal | Not confirmed |
-| Successful removal audit event | Not identified |
+| Denied membership removal | Confirmed |
+| Successful removal audit event | Not independently verified |
 
 
 
@@ -857,7 +857,7 @@ This scenario demonstrates the difference between recording an access review dec
 
 
 
-The exact cause of the incomplete application status was not established.
+The campaign subsequently reached the Results applied status. The exact cause of the initial application delay was not established.
 
 
 
@@ -1248,7 +1248,7 @@ No malicious activity was established.
 | AUD-11 | Privileged access timeline reconstruction | Passed |
 | AUD-12 | Lifecycle Workflow history analysis | Passed |
 | AUD-13 | Access Review decision analysis | Passed |
-| AUD-14 | Access Review remediation verification | Incomplete |
+| AUD-14 | Access Review remediation verification | Passed |
 | AUD-15 | Hybrid synchronization investigation | Passed |
 | AUD-16 | Application assignment troubleshooting | Passed |
 | AUD-17 | Automated identity threat detection | Not implemented |
@@ -1321,7 +1321,7 @@ These recommendations describe production security practices rather than additio
 
 - Detailed PIM group audit validation was not completed.
 
-- Automatic Access Review remediation was not confirmed.
+- Recurring Access Review remediation was not tested.
 
 - Long-term log retention and archival were not implemented.
 

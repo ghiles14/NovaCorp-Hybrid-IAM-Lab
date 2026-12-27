@@ -902,9 +902,9 @@ The following behavior was observed:
 
 - Emma's decision was displayed as Denied.
 
-- Emma remained a member of the HR group at the final observation.
+- Emma initially remained a member of the HR group while the campaign results were being applied.
 
-- No corresponding successful group membership removal event was identified.
+- No corresponding successful group membership removal event was identified during the initial investigation.
 
 
 
@@ -920,20 +920,20 @@ The following behavior was observed:
 | Membership evaluation | Passed |
 | Approval decision | Passed |
 | Denial decision | Passed |
-| Automatic result application | Not validated |
-| Automatic denied membership removal | Not validated |
+| Automatic result application | Passed |
+| Automatic denied membership removal | Passed |
 
 
 
-The final remediation outcome was not confirmed.
+A subsequent verification on December 27, 2026 confirmed that the campaign had reached the Results applied status. Alice Martin remained a member of the HR group, while Emma Dubois was no longer a member.
 
 
 
-The cause of the incomplete application status was not established.
+The exact cause of the initial application delay was not established.
 
 
 
-The Access Review is therefore documented as partially validated.
+The Access Review scenario was fully validated after the campaign results were applied and HR group membership was verified.
 
 
 
@@ -964,7 +964,7 @@ Access Review results confirmed the approval and denial decisions.
 
 
 
-However, successful application of the denied membership decision was not observed.
+Subsequent verification confirmed that the denied membership was removed after the Access Review results were applied.
 
 
 
@@ -1016,7 +1016,7 @@ RBAC defines how permissions are associated with identities.
 | IGA-10 | Reviewer access | Passed |
 | IGA-11 | Access approval decision | Passed |
 | IGA-12 | Access denial decision | Passed |
-| IGA-13 | Automatic review remediation | Not validated |
+| IGA-13 | Automatic review remediation | Passed |
 | IGA-14 | Entitlement Management | Not implemented |
 | IGA-15 | External HR system integration | Not implemented |
 
@@ -1074,7 +1074,7 @@ These recommendations describe production practices rather than additional compl
 
 - The exact final Mover trigger configuration was not retained.
 
-- Automatic Access Review remediation was not confirmed.
+- Recurring Access Review remediation was not tested.
 
 - Recurring Access Review campaigns were not tested.
 

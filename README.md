@@ -320,7 +320,7 @@ All laboratory users and business scenarios are fictional.
 | Compliant device access | Passed |
 | Unmanaged device access | Blocked as expected |
 | SAML end-to-end authentication | Partially validated |
-| Access Reviews automatic revocation | Not yet confirmed |
+| Access Reviews automatic revocation | Validated |
 | BitLocker encryption | Partially implemented |
 
 
@@ -361,7 +361,7 @@ This project is an educational laboratory, not a production-ready deployment.
 
 - PIM manual deactivation was tested, but automatic expiration was not independently verified.
 
-- Access review decisions were recorded, but automatic access removal remains unconfirmed.
+- Access Review decisions were applied successfully, retaining approved membership and removing denied membership.
 
 - BitLocker encryption was not completed due to conflicting recovery settings.
 
@@ -404,4 +404,3 @@ The NovaCorp environment is fictional and does not represent a production infras
 
 
 The laboratory has been implemented through multiple hands-on scenarios. Detailed technical documentation, source code and test evidence are being progressively added to this repository.
-

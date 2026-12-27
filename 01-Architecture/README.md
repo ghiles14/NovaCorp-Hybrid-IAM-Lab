@@ -330,7 +330,7 @@ The architecture is designed for educational purposes.
 
 - SAML service provider session establishment remains unvalidated.
 
-- Automatic Access Reviews revocation remains unconfirmed.
+- Automatic access removal was validated through the HR Access Review campaign.
 
 - BitLocker encryption was not completed.
 
