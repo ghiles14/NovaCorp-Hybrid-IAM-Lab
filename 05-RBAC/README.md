@@ -933,3 +933,35 @@ A custom protected backend was not implemented in the laboratory.
 
 
 
+## Implementation Evidence
+
+### Application Role Definitions
+
+![Application Roles](screenshots/01-application-roles.png)
+
+Application roles defined in Microsoft Entra ID: Reader, Manager and Admin.
+
+### Group-Based Role Assignments
+
+![Group Role Assignments](screenshots/02-group-role-assignments.png)
+
+Application role assignments through cloud security groups, synchronized Active Directory groups and a PIM-managed group.
+
+### Application Assignment Enforcement
+
+![Assignment Required](screenshots/03-assignment-required.png)
+
+Application assignment enforcement enabled to restrict access to authorized identities.
+
+### Unauthorized Access Validation
+
+![Unauthorized Access Denied](screenshots/04-unauthorized-access-denied.png)
+
+Access denied to Thomas Bernard with error AADSTS50105 due to the absence of an effective application assignment.
+
+### Authorized Access Validation
+
+![Authorized Access Success](screenshots/05-authorized-access-success.png)
+
+Successful sign-in to the NovaCorp OIDC application by Alice Martin.
+
