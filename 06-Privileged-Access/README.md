@@ -263,7 +263,7 @@ Manual activation and deactivation were validated.
 
 
 
-Automatic expiration is part of the configured lifecycle but was not independently tested.
+Automatic directory role activation expiration and time-bound eligibility expiration were validated through PIM audit logs. Automatic group membership activation expiration was not tested.
 
 
 
@@ -498,7 +498,7 @@ Role activation completed approximately 7 seconds after approval.
 
 
 
-The scheduled expiration was recorded, but actual automatic expiration was not independently verified.
+Automatic role activation expiration was confirmed by the PIM audit event "Remove member from role (PIM activation expired)" recorded on December 20, 2026, at 17:59:51.
 
 
 
@@ -832,7 +832,7 @@ Complete refresh token revocation and immediate session termination were not ind
 | Justification | Required | Required |
 | Approval | Validated | Validated |
 | Manual deactivation | Validated | Validated |
-| Automatic expiration | Not tested | Not tested |
+| Automatic activation expiration | Passed | Not tested |
 
 
 
@@ -864,7 +864,7 @@ Both scenarios demonstrate temporary access management using eligible assignment
 | PAM-16 | Manual group membership deactivation | Passed |
 | PAM-17 | New authentication after revocation | Denied as expected |
 | PAM-18 | Existing session behavior after revocation | Observed |
-| PAM-19 | Automatic activation expiration | Not tested |
+| PAM-19 | Automatic directory role activation expiration | Passed |
 | PAM-20 | PIM for Azure Resources | Not implemented |
 
 
@@ -911,7 +911,7 @@ These recommendations describe production security practices rather than additio
 
 - MFA activation requirements were disabled during later laboratory tests.
 
-- Automatic expiration was configured but not independently validated.
+- Automatic directory role activation expiration and eligibility expiration were validated through audit logs. Automatic group membership activation expiration remains untested.
 
 - PIM for Azure Resources was not implemented.
 
@@ -982,4 +982,60 @@ These recommendations describe production security practices rather than additio
 - IAM Security Troubleshooting
 
 
+
+## Implementation Evidence
+
+### 1. Temporary Directory Role Eligibility
+
+![PIM Eligible Role Assignment](screenshots/01-pim-eligible-role-assignment.png)
+
+Time-limited eligibility for the Groups Administrator role assigned to Sarah Laurent, showing its expired state.
+
+### 2. Directory Role Activation Settings
+
+![PIM Role Activation Settings](screenshots/02-pim-role-activation-settings.png)
+
+Just-in-time privilege activation limited to one hour, with mandatory justification and approval by a designated approver.
+
+### 3. Directory Role Activation Audit
+
+![PIM Role Activation Audit](screenshots/03-pim-role-activation-audit.png)
+
+Audit trail documenting privilege activation requests, approval, successful activation, role removal and eligibility expiration.
+
+### 4. PIM-managed Security Group
+
+![PIM Managed Group](screenshots/04-pim-managed-group.png)
+
+Security group PIM-OIDC-READER managed through Microsoft Entra Privileged Identity Management.
+
+### 5. Temporary Group Membership Eligibility
+
+![PIM Eligible Group Membership](screenshots/05-pim-eligible-group-membership.png)
+
+Time-limited group membership eligibility assigned to Thomas Bernard, showing its expired state.
+
+### 6. Group Activation Settings
+
+![PIM Group Activation Settings](screenshots/06-pim-group-activation-settings.png)
+
+Temporary group membership activation limited to one hour, with mandatory justification and approval.
+
+### 7. Group Membership Activation History
+
+![PIM Group Activation History](screenshots/07-pim-group-activation-history.png)
+
+### 8. Automatic Role Activation Expiration
+
+![Automatic Role Expiration](screenshots/03b-pim-automatic-role-expiration.png)
+
+The PIM audit event confirms that the Groups Administrator role was automatically removed after the configured one-hour activation period.
+
+### 9. Automatic Eligibility Expiration
+
+![Automatic Eligibility Expiration](screenshots/03c-pim-automatic-eligibility-expiration.png)
+
+The PIM audit event confirms automatic removal of the time-bound role eligibility after the seven-day assignment period.
+
+Successful group membership activation, manual deactivation and subsequent automatic eligibility removal, documented through PIM resource audit logs.
 

@@ -359,7 +359,7 @@ This project is an educational laboratory, not a production-ready deployment.
 
 - Application role enforcement is demonstrated on the frontend and requires server-side authorization in production.
 
-- PIM manual deactivation was tested, but automatic expiration was not independently verified.
+- PIM manual deactivation, automatic directory role activation expiration and time-bound eligibility expiration were validated. Automatic group membership activation expiration was not tested.
 
 - Access Review decisions were applied successfully, retaining approved membership and removing denied membership.
 

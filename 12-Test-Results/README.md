@@ -186,7 +186,7 @@ Details: [Role-Based Access Control](../05-RBAC/)
 | PAM-13 | Manual group membership deactivation | Passed |
 | PAM-14 | New application access after deactivation | Denied as expected |
 | PAM-15 | Immediate existing session termination | Not validated |
-| PAM-16 | Automatic activation expiration | Not tested |
+| PAM-16 | Automatic directory role activation expiration | Passed |
 | PAM-17 | PIM for Azure resources | Not implemented |
 
 
@@ -600,7 +600,7 @@ Potential future improvements include:
 
 - Validate phishing-resistant authentication.
 
-- Verify automatic PIM expiration.
+- Verify automatic expiration of active PIM group membership.
 
 - Extend Access Reviews to recurring campaigns and additional resources.
 

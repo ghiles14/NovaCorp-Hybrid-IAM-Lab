@@ -727,7 +727,7 @@ The timeline was reconstructed from PIM resource audit information.
 
 
 
-The actual automatic expiration event was not independently verified.
+Automatic role activation expiration was confirmed on December 20, 2026, at 17:59:51 by the Azure AD PIM audit event "Remove member from role (PIM activation expired)".
 
 
 
