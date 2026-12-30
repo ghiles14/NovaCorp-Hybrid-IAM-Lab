@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>NovaCorp - IAM Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        pre {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+    <h1>NovaCorp - IAM Portal</h1>
+    <p>Laboratoire Microsoft Entra ID - OIDC</p>
+
+    <h2 id="status">Non connecté</h2>
+
+    <button id="login">Se connecter</button>
+    <button id="logout">Se déconnecter</button>
+    <button id="claims">ID Token Claims</button>
+    <button id="graph">Microsoft Graph</button>
+
+    <pre id="result">En attente de connexion...</pre>
+	<h3>Mon rôle : <span id="role">Aucun</span></h3>
+
+	<button id="read" hidden>Consulter les données</button>
+	<button id="edit" hidden>Modifier les données</button>
+	<button id="admin" hidden>Administration</button>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
