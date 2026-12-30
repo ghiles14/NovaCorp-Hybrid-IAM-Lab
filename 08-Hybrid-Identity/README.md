@@ -1610,4 +1610,231 @@ These recommendations describe production practices rather than additional compl
 - Hybrid IAM Security Architecture
 
 
+## Implementation Evidence
 
+The following screenshots document the implementation and validation of the hybrid identity infrastructure connecting on-premises Active Directory Domain Services to Microsoft Entra ID.
+
+Personal information and sensitive technical identifiers have been redacted where necessary.
+
+### 1. Active Directory Infrastructure
+
+Windows Server infrastructure with the Active Directory Domain Services and DNS Server roles installed.
+
+![AD DS Infrastructure](screenshots/01-ad-ds-infrastructure.png)
+
+### 2. Organizational Unit Structure
+
+The NovaCorp organizational unit contains four departmental OUs: HR, Finance, IT and Management.
+
+Each department contains dedicated Users and Groups organizational units.
+
+![Organizational Units](screenshots/02-organizational-units.png)
+
+### 3. Active Directory Users
+
+PowerShell inventory of the four laboratory users, including their account names, departments, job titles and account status.
+
+![Active Directory Users](screenshots/03-ad-users.png)
+
+All four accounts were enabled at the time of this capture. Nicolas Roux had been re-enabled following an earlier account disablement test.
+
+### 4. Active Directory Security Groups
+
+Four departmental security groups were created using the Global group scope.
+
+![Active Directory Security Groups](screenshots/04-ad-security-groups.png)
+
+These groups provide the foundation for hybrid group-based application access management.
+
+### 5. Alternative UPN Suffix
+
+An alternative UPN suffix was configured in Active Directory to support cloud-compatible user sign-in identities.
+
+![UPN Suffix Configuration](screenshots/05-upn-suffix.png)
+
+### 6. Microsoft Entra Connect Sync Configuration
+
+The synchronization configuration identifies the on-premises novacorp.local directory and the attributes used for identity synchronization.
+
+![Entra Connect Sync](screenshots/06-entra-connect-sync.png)
+
+Key configuration parameters:
+
+| Parameter | Value |
+|---|---|
+| Active Directory forest | novacorp.local |
+| Source anchor | mS-DS-ConsistencyGuid |
+| Sign-in attribute | userPrincipalName |
+| Synchronization criteria | AlwaysProvision |
+| Group-based filtering | Disabled |
+| Device Writeback | Disabled |
+| Group Writeback | Disabled |
+
+### 7. Organizational Unit Filtering
+
+Synchronization was restricted to the NovaCorp organizational unit.
+
+![OU Filtering](screenshots/07-ou-filtering.png)
+
+This configuration limits the synchronization scope and excludes unrelated system containers and administrative objects outside the selected OU.
+
+### 8. Synchronization Operations
+
+Synchronization Service Manager records successful operations between Active Directory and Microsoft Entra ID.
+
+![Synchronization History](screenshots/08-synchronization-history.png)
+
+The December 30, 2026 synchronization cycle confirms successful execution of:
+
+- Delta Import.
+- Delta Synchronization.
+- Export.
+
+Successful operations were recorded for both directory connectors.
+
+### 9. Synchronized Users
+
+The Microsoft Entra ID user inventory confirms that the four on-premises laboratory users are synchronized.
+
+![Synchronized Users](screenshots/09-synchronized-users.png)
+
+| User | On-premises sync | Account enabled |
+|---|---|---|
+| Lucas Moreau | Yes | Yes |
+| Julie Petit | Yes | Yes |
+| Nicolas Roux | Yes | Yes |
+| Sophie Garcia | Yes | Yes |
+
+The cloud account states are consistent with the Active Directory inventory captured after Nicolas Roux was re-enabled.
+
+### 10. Synchronized Security Groups
+
+The four departmental security groups are available in Microsoft Entra ID with Windows Server AD identified as their source.
+
+![Synchronized Groups](screenshots/10-synchronized-groups.png)
+
+### 11. Password Hash Synchronization
+
+The Microsoft Entra Connect configuration confirms that Password Hash Synchronization is enabled.
+
+![Password Hash Synchronization](screenshots/11-password-hash-sync.png)
+
+Password Hash Synchronization supports cloud authentication for synchronized identities without transferring plaintext passwords.
+
+The configuration also confirms that Password Writeback and automatic upgrades are enabled.
+
+### 12. Synchronized User Attributes
+
+The job information associated with Lucas Moreau demonstrates consistency between the on-premises and cloud identity attributes.
+
+![Synchronized User Attributes](screenshots/12-synchronized-user-attributes.png)
+
+| Attribute | Active Directory | Microsoft Entra ID |
+|---|---|---|
+| Job title | Senior HR Analyst | Senior HR Analyst |
+| Department | HR | HR |
+
+The updated job title is reflected in the synchronized cloud identity.
+
+### 13. Hybrid RBAC Assignments
+
+Synchronized Active Directory security groups were assigned application roles through the NovaCorp OIDC enterprise application.
+
+![Hybrid RBAC Assignments](screenshots/13-hybrid-rbac-assignments.png)
+
+| Active Directory group | Application role |
+|---|---|
+| AD-HR | Manager |
+| AD-IT | Admin |
+| AD-Management | Reader |
+| AD-Finance | Not assigned |
+
+This configuration demonstrates how on-premises group memberships can be used to manage cloud application access.
+
+### 14. Password Writeback Configuration
+
+Password Writeback was enabled in Microsoft Entra Connect to support cloud-initiated password resets for synchronized Active Directory users.
+
+The configuration is visible in the Password Hash Synchronization evidence presented in Section 11.
+
+### 15. Hybrid Self-Service Password Reset Auditing
+
+A new self-service password reset test was performed for Lucas Moreau on December 30, 2026.
+
+![Hybrid SSPR Audit](screenshots/15-hybrid-sspr-audit.png)
+
+| Time displayed in audit logs | Result |
+|---|---|
+| 18:38:38 | Failure - OnPremisesPolicyViolation |
+| 18:39:28 | Success - Successfully completed reset |
+
+The initial password reset attempt was rejected by an on-premises password policy.
+
+A subsequent attempt completed successfully.
+
+This behavior demonstrates that cloud-initiated password resets remain subject to applicable Active Directory password policies.
+
+The specific password policy requirement responsible for the initial rejection was not independently identified.
+
+### 16. Password Writeback Validation
+
+Following the successful cloud password reset, the new credentials were validated directly against the on-premises Active Directory domain.
+
+![Password Writeback Validation](screenshots/16-password-writeback-validation.png)
+
+The validation was performed using the .NET DirectoryServices AccountManagement library through PowerShell.
+
+```powershell
+Add-Type -AssemblyName System.DirectoryServices.AccountManagement
+
+$context = New-Object System.DirectoryServices.AccountManagement.PrincipalContext(
+    "Domain", "novacorp.local"
+)
+
+$cred = Get-Credential -UserName "lucas.moreau" -Message "Validate AD credentials"
+
+$context.ValidateCredentials(
+    $cred.UserName,
+    $cred.GetNetworkCredential().Password
+)
+```
+
+Observed result:
+
+```text
+True
+```
+
+The successful cloud password reset and subsequent on-premises credential validation demonstrate the end-to-end Password Writeback scenario.
+
+No plaintext password is included in the repository.
+
+### Evidence Summary
+
+| Hybrid identity capability | Evidence status |
+|---|---|
+| AD DS and DNS role installation | Confirmed |
+| Organizational unit structure | Validated |
+| Active Directory user configuration | Validated |
+| Active Directory security groups | Validated |
+| Alternative UPN suffix | Configured |
+| Microsoft Entra Connect configuration | Confirmed |
+| Organizational unit filtering | Validated |
+| Directory synchronization operations | Validated |
+| User synchronization | Validated |
+| Group synchronization | Validated |
+| Password Hash Synchronization | Enabled |
+| User attribute synchronization | Validated |
+| Hybrid RBAC assignments | Validated |
+| Password Writeback configuration | Enabled |
+| On-premises password policy enforcement | Observed |
+| Hybrid SSPR | Validated |
+| On-premises credential validation after SSPR | Passed |
+
+### Final Assessment
+
+The laboratory demonstrates a functional hybrid identity architecture integrating Windows Server Active Directory with Microsoft Entra ID.
+
+The implementation covers directory synchronization, organizational unit filtering, synchronized user attributes, group-based application role assignments, Password Hash Synchronization and Password Writeback.
+
+The infrastructure uses a single domain controller and a laboratory synchronization deployment. High availability, disaster recovery and production-scale deployment were outside the scope of this implementation.
