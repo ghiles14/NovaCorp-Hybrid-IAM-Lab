@@ -1,774 +1,242 @@
 # Identity Governance and Administration (IGA)
 
-
-
 ## 1. Overview
 
+This module implements identity lifecycle management and access certification using Microsoft Entra ID Governance in the fictional NovaCorp academic laboratory.
 
+The implementation combines Lifecycle Workflows and Access Reviews to manage employee onboarding, internal mobility, offboarding and the evaluation of existing access rights.
 
-This module implements Identity Governance and Administration using Microsoft Entra ID Governance.
-
-
-
-The objective is to automate identity lifecycle management, maintain appropriate access rights and reduce the risks associated with excessive or obsolete permissions.
-
-
-
-Two main capabilities were implemented:
-
-
-
-- Lifecycle Workflows.
-
-- Access Reviews.
-
-
-
-The implementation uses native Microsoft Entra ID Governance capabilities.
-
-
+The latest Joiner-Mover-Leaver (JML) validation was performed on December 30, 2026 using the same test identity, Emma Dubois. The Access Review campaign was conducted separately on December 25–26, 2026.
 
 ## 2. Objectives
 
+- Automate account activation and initial group assignment.
+- Adjust departmental access following internal mobility.
+- Disable departing employee accounts and remove applicable memberships.
+- Evaluate existing access through approval and denial decisions.
+- Monitor workflow execution and investigate remediation outcomes.
+- Identify limitations affecting least privilege and access revocation.
 
-
-- Automate employee onboarding.
-
-- Automate access changes during internal mobility.
-
-- Manage employee offboarding.
-
-- Implement the Joiner-Mover-Leaver lifecycle.
-
-- Reduce manual identity administration.
-
-- Prevent privilege accumulation.
-
-- Implement periodic access certification.
-
-- Review existing group memberships.
-
-- Analyze workflow execution results.
-
-- Improve identity governance and traceability.
-
-
-
-## 3. Identity Governance Architecture
-
-
+## 3. Governance Architecture
 
 ```mermaid
-
 flowchart TD
-
-    HR["Employee Lifecycle Events"]
-
-    ATTR["Identity Attributes"]
-
-    IGA["Microsoft Entra ID Governance"]
-
-    JML["Lifecycle Workflows"]
-
-    AR["Access Reviews"]
-
-    JOINER["Joiner"]
-
-    MOVER["Mover"]
-
-    LEAVER["Leaver"]
-
-    GROUPS["Security Groups"]
-
-    APPS["Application Access"]
-
-    AUDIT["Audit and Workflow History"]
-
-
-
-    HR --> ATTR
-
-    ATTR --> IGA
-
-    IGA --> JML
-
-    IGA --> AR
-
-    JML --> JOINER
-
-    JML --> MOVER
-
-    JML --> LEAVER
-
-    JOINER --> GROUPS
-
-    MOVER --> GROUPS
-
-    LEAVER --> GROUPS
-
-    AR --> GROUPS
-
-    GROUPS --> APPS
-
-    JML --> AUDIT
-
-    AR --> AUDIT
-
+    HR["Simulated HR events"] --> ATTR["Identity attributes"]
+    ATTR --> JML["Lifecycle Workflows"]
+    JML --> J["Joiner: enable account and assign group"]
+    JML --> M["Mover: remove HR and add FIN"]
+    JML --> L["Leaver: disable account and remove memberships"]
+    J --> G["Assigned security groups"]
+    M --> G
+    L --> G
+    ATTR --> D["Dynamic membership rules"]
+    G --> APP["Group-based application access"]
+    AR["Access Reviews"] --> G
+    JML --> AUD["Workflow history and audit logs"]
+    AR --> AUD
 ```
 
+Employee events are simulated through manually managed identity attributes. No external HR information system is integrated. Dynamic memberships are evaluated independently of assigned-group workflow tasks.
 
-
-Employee attributes and lifecycle events drive identity governance operations.
-
-
-
-The HR event source is simulated through manually managed identity attributes in the laboratory.
-
-
-
-No external HR information system was integrated.
-
-
-
-## 4. Licensing and Environment
-
-
-
-Microsoft Entra ID Governance Trial was activated to enable Lifecycle Workflows.
-
-
+## 4. Laboratory Configuration
 
 | Component | Configuration |
 |---|---|
+| Organization | NovaCorp |
 | Identity platform | Microsoft Entra ID |
-| Governance platform | Microsoft Entra ID Governance |
-| Governance license | Trial |
+| Governance license | Microsoft Entra ID Governance Trial |
 | Lifecycle automation | Native Lifecycle Workflows |
 | Access certification | Access Reviews |
-| Organization | NovaCorp |
-| Environment | Academic laboratory |
-
-
-
-## 5. Joiner-Mover-Leaver Lifecycle
-
-
-
-The Joiner-Mover-Leaver model manages identity and access throughout an employee's relationship with an organization.
-
-
-
-| Lifecycle Stage | Business Event | Identity Management Objective |
-|---|---|---|
-| Joiner | Employee joins the organization | Enable identity and provide initial access |
-| Mover | Employee changes department or responsibilities | Adjust existing access rights |
-| Leaver | Employee leaves the organization | Disable access and remove unnecessary permissions |
-
-
-
-### Lifecycle Model
-
-
-
-```mermaid
-
-stateDiagram-v2
-
-    [*] --> Joiner
-
-    Joiner --> ActiveEmployee
-
-    ActiveEmployee --> Mover
-
-    Mover --> ActiveEmployee
-
-    ActiveEmployee --> Leaver
-
-    Leaver --> Offboarded
-
-    Offboarded --> [*]
-
-```
-
-
-
-An employee can experience multiple Mover events during their employment.
-
-
-
-Each lifecycle transition should maintain access rights aligned with current business requirements.
-
-
-
-## 6. Lifecycle Workflows
-
-
-
-Lifecycle Workflows automate identity management tasks based on configured triggers and execution conditions.
-
-
-
-A workflow contains several components.
-
-
-
-| Component | Purpose |
-|---|---|
-| Category | Joiner, Mover or Leaver |
-| Trigger | Determines when execution should occur |
-| Scope | Determines which identities are affected |
-| Tasks | Defines the operations to execute |
-| Schedule | Controls automatic workflow evaluation |
-| Workflow history | Records execution results |
-
-
-
-The laboratory workflow evaluation interval was configured to one hour.
-
-
-
-This interval determines scheduled evaluation frequency rather than guaranteeing immediate execution after an attribute change.
-
-
-
-## 7. Test Identity
-
-
-
-Emma Dubois was used as the primary lifecycle management test identity.
-
-
-
-| Attribute | Laboratory Value |
-|---|---|
-| Display name | Emma Dubois |
-| Initial department | HR |
-| Employee ID | EMP005 |
-| Employee type | Employee |
-| Initial job title | HR Assistant |
+| Test identity | Emma Dubois |
 | Identity type | Cloud identity |
+| Initial department | HR |
+| Destination department | Finance |
+| Assigned groups | HR, FIN |
+| Dynamic groups | TEST-DYNAMIC-HR, TEST-DYNAMIC-FIN |
 
+The identities and business scenario are fictional. Credentials and tenant-specific identifiers are excluded from the documentation.
 
+## 5. Lifecycle Workflows
 
-The employee identity and business scenario are fictional.
+![Lifecycle Workflows Overview](screenshots/01-lifecycle-workflows-overview.png)
 
-
-
-Tenant-specific identifiers and account credentials are excluded from this repository.
-
-
-
-## 8. Joiner Workflow
-
-
-
-### Business Scenario
-
-
-
-A new employee joins the Human Resources department.
-
-
-
-The account is prepared before the employee's arrival.
-
-
-
-The onboarding workflow enables the account and assigns the required departmental access.
-
-
-
-### Configuration
-
-
-
-| Parameter | Configuration |
+| Workflow | Purpose |
 |---|---|
-| Workflow | Onboard new hire employee |
-| Category | Joiner |
-| Test identity | Emma Dubois |
-| Trigger attribute | employeeHireDate |
-| Trigger timing | On employee hire date |
-| Offset | 0 days |
-| Execution | Scheduled |
-| Target group | HR |
+| NovaCorp-Joiner | Employee onboarding |
+| NovaCorp-Mover | Internal mobility |
+| NovaCorp-Leaver | Employee offboarding |
 
+Each workflow defines a trigger, execution scope, tasks and execution history.
 
+### Scheduling
 
-### Workflow Tasks
+![Workflow Scheduling](screenshots/08-workflow-scheduling.png)
 
+The tenant-wide evaluation interval is configured to one hour. This setting controls scheduled evaluation frequency; it does not guarantee immediate execution or establish that every recorded run was scheduled.
 
+## 6. Joiner — Employee Onboarding
 
-- Enable the user account.
+### Scenario and configuration
 
-- Add the user to the HR security group.
+Emma begins in HR. A prepared account is enabled and assigned initial departmental access.
 
+![Joiner Workflow Tasks](screenshots/02-joiner-workflow-tasks.png)
 
+| Task | Purpose |
+|---|---|
+| Enable User Account | Activate the prepared identity |
+| Add user to groups | Assign initial departmental membership |
 
-The welcome email task was not required for this laboratory scenario.
+The intended destination is HR. The task-list screenshot confirms the group-assignment task but does not expose its selected group. The exact trigger and scope of the latest Joiner configuration are not shown in the retained screenshots.
 
+### Execution results
 
+![Joiner Execution Results](screenshots/03-joiner-execution-results.png)
 
-### Joiner Architecture
+On December 30, 2026, the scheduled Joiner run completed for Emma Dubois: one successful user, two successful tasks and no recorded failures.
 
+HR membership is associated with the Manager application role through the existing RBAC configuration. The workflow manages membership rather than directly assigning an application role. A separate post-Joiner application authentication test was not retained.
 
+## 7. Mover — Internal Mobility
+
+Emma moves from HR to Finance. Her department attribute is updated to initiate the transition.
+
+### Tasks
+
+![Mover Workflow Tasks](screenshots/04-mover-workflow-tasks.png)
+
+The workflow removes membership from selected groups and adds membership to the new group. The intended transition is HR to FIN.
+
+### Scope and trigger
+
+![Mover Execution Conditions](screenshots/04b-mover-execution-conditions.png)
+
+The rule-based scope selects users whose department is Finance. It is not restricted to Emma alone.
+
+![Mover Trigger Details](screenshots/04c-mover-trigger-details.png)
+
+The trigger is an attribute change on the department attribute.
 
 ```mermaid
-
-flowchart TD
-
-    NEW["New Employee"]
-
-    ACCOUNT["Prepared User Account"]
-
-    DATE["Employee Hire Date"]
-
-    CHECK{"Workflow Conditions Met?"}
-
-    ENABLE["Enable User Account"]
-
-    GROUP["Add to HR Security Group"]
-
-    ROLE["Manager Application Role"]
-
-    ACCESS["Application Access Available"]
-
-    HISTORY["Workflow History"]
-
-
-
-    NEW --> ACCOUNT
-
-    ACCOUNT --> DATE
-
-    DATE --> CHECK
-
-    CHECK -->|Yes| ENABLE
-
-    ENABLE --> GROUP
-
-    GROUP --> ROLE
-
-    ROLE --> ACCESS
-
-    GROUP --> HISTORY
-
-```
-
-
-
-The application role is inherited through the existing HR group assignment.
-
-
-
-The workflow manages group membership rather than assigning application roles directly.
-
-
-
-### Validation
-
-
-
-The scheduled Joiner workflow execution was confirmed during laboratory testing.
-
-
-
-The complete individual task execution record was not retained in the available documentation.
-
-
-
-## 9. Mover Workflow
-
-
-
-### Business Scenario
-
-
-
-Emma Dubois moves from Human Resources to Finance.
-
-
-
-Her previous HR access must be removed and replaced with permissions appropriate to her new department.
-
-
-
-Without access adjustment, an employee could accumulate unnecessary privileges after internal mobility.
-
-
-
-### Configuration
-
-
-
-| Parameter | Configuration |
-|---|---|
-| Workflow name | NovaCorp - Mover HR to Finance |
-| Category | Mover |
-| Test identity | Emma Dubois |
-| Previous department | HR |
-| New department | Finance |
-| Source security group | HR |
-| Destination security group | FIN |
-| Execution | Scheduled |
-
-
-
-The workflow was designed around the employee's department change.
-
-
-
-The exact final trigger and scope configuration were not independently retained.
-
-
-
-### Workflow Tasks
-
-
-
-1\. Remove the user from the HR security group.
-
-2\. Add the user to the FIN security group.
-
-
-
-The removal task was placed before the new group assignment to reduce unnecessary overlap between old and new permissions.
-
-
-
-### Mover Architecture
-
-
-
-```mermaid
-
 flowchart LR
-
-    USER["Emma Dubois"]
-
-    HR["Department HR"]
-
-    CHANGE["Department Change"]
-
-    FIN["Department Finance"]
-
-    WORKFLOW["Mover Workflow"]
-
-    REMOVE["Remove HR Membership"]
-
-    ADD["Add FIN Membership"]
-
-    RESULT["Updated Access Rights"]
-
-
-
-    USER --> HR
-
-    HR --> CHANGE
-
-    CHANGE --> FIN
-
-    FIN --> WORKFLOW
-
-    WORKFLOW --> REMOVE
-
-    REMOVE --> ADD
-
-    ADD --> RESULT
-
+    A["HR employee"] --> B["Department changed to Finance"]
+    B --> C["Mover workflow"]
+    C --> D["Remove HR membership"]
+    D --> E["Add FIN membership"]
+    B --> F["Dynamic group reevaluation"]
 ```
 
+### Execution and membership verification
 
+![Mover Execution Results](screenshots/05-mover-execution-results.png)
 
-### Application Access Impact
+The December 30 run completed for Emma: one successful user, two successful tasks and no recorded failures.
 
+![Mover Group Membership](screenshots/05b-mover-group-membership.png)
 
-
-| Access Component | Before Move | Expected After Move |
-|---|---|---|
-| Department | HR | Finance |
-| HR group membership | Present | Removed |
-| FIN group membership | Absent | Added |
-| OIDC application role | Manager | No permanent assignment |
-| New OIDC authentication | Authorized | Denied |
-
-
-
-The existing Enterprise Application configuration does not provide permanent access to Finance users.
-
-
-
-The application access impact follows from the configured group-based RBAC model.
-
-
-
-A separate post-Mover application authentication test was not independently recorded.
-
-
-
-## 10. Mover Workflow Execution Results
-
-
-
-The workflow execution history confirmed successful processing.
-
-
-
-| Metric | Observed Result |
+| Group | Observed state after transition |
 |---|---|
-| Workflow | NovaCorp - Mover HR to Finance |
-| Execution date | December 21, 2026 |
-| Execution start | 19:11 |
+| HR | Absent |
+| FIN | Present |
+| TEST-DYNAMIC-HR | Absent |
+| TEST-DYNAMIC-FIN | Present |
+
+The assigned-group transition is consistent with the workflow tasks. Dynamic membership changes are handled separately by Entra ID rules.
+
+### Application access impact
+
+HR is assigned the Manager application role, whereas FIN has no permanent assignment in the OIDC laboratory configuration. Loss of HR membership is therefore expected to remove that source of Manager access. Effective access may also depend on other assignments and existing sessions. A separate post-Mover authentication test was not recorded.
+
+## 8. Leaver — Employee Offboarding
+
+### Task configuration
+
+![Leaver Workflow Tasks](screenshots/06-leaver-workflow-tasks.png)
+
+| Order | Enabled task |
+|---|---|
+| 1 | Disable User Account |
+| 2 | Remove user from all groups |
+| 3 | Remove user from all Teams |
+
+### Laboratory trigger
+
+![Leaver Execution Conditions](screenshots/06b-leaver-execution-conditions.png)
+
+| Parameter | Value |
+|---|---|
+| Trigger type | Time based attribute |
+| Operator | Within |
+| Days from event | 7 |
+| Event timing | After |
+| Event attribute | employeeHireDate |
+
+The hire-date attribute was reused to simulate an offboarding event. This is a laboratory shortcut, not a valid production departure-date policy. The exact Leaver execution scope is not established by this trigger screenshot.
+
+Production offboarding should use an authoritative departure date, such as employeeLeaveDateTime, and a carefully restricted execution scope.
+
+### Execution results
+
+![Leaver Execution Results](screenshots/07-leaver-execution-results.png)
+
+The workflow completed for Emma on December 30, 2026 at 18:11 (displayed time).
+
+| Metric | Result |
+|---|---|
 | Processed users | 1 |
 | Successful users | 1 |
 | Failed users | 0 |
-| Executed tasks | 2 |
+| Total tasks | 3 |
 | Failed tasks | 0 |
-| Processed identity | Emma Dubois |
+| Status | Completed |
 
+### Account and membership verification
 
+![Leaver Account Disabled](screenshots/07b-leaver-account-disabled.png)
 
-Both configured workflow tasks completed successfully.
+The account status is Disabled.
 
+![Leaver Group Membership](screenshots/07c-leaver-group-membership.jpg)
 
+The assigned FIN group is no longer present. TEST-DYNAMIC-FIN remains visible as a dynamic membership.
 
-This execution demonstrates native automated identity lifecycle management.
+The Teams removal task completed successfully, but actual removal from a previously existing team was not independently verified. Immediate termination of existing application sessions was not tested.
 
+## 9. Static and Dynamic Memberships
 
-
-## 11. Leaver Workflow
-
-
-
-### Business Scenario
-
-
-
-An employee leaves the organization and should no longer retain access to corporate resources.
-
-
-
-The offboarding process should remove unnecessary permissions and prevent continued authentication.
-
-
-
-### Offboarding Objectives
-
-
-
-- Disable the employee account.
-
-- Remove unnecessary group memberships.
-
-- Prevent future application authentication.
-
-- Revoke access to organizational resources.
-
-- Maintain appropriate audit records.
-
-- Preserve required business information according to retention policies.
-
-
-
-### Conceptual Leaver Flow
-
-
-
-```mermaid
-
-flowchart TD
-
-    EVENT["Employee Departure"]
-
-    TRIGGER["Leaver Workflow Trigger"]
-
-    DISABLE["Disable User Account"]
-
-    REMOVE["Remove Access Assignments"]
-
-    REVOKE["Revoke Sessions Where Required"]
-
-    AUDIT["Record Offboarding Operations"]
-
-    END["Offboarded Identity"]
-
-
-
-    EVENT --> TRIGGER
-
-    TRIGGER --> DISABLE
-
-    DISABLE --> REMOVE
-
-    REMOVE --> REVOKE
-
-    REVOKE --> AUDIT
-
-    AUDIT --> END
-
-```
-
-
-
-This diagram represents the intended offboarding lifecycle.
-
-
-
-### Validation
-
-
-
-Successful Leaver workflow execution was confirmed during laboratory testing.
-
-
-
-The exact final task configuration and individual task execution results were not independently retained.
-
-
-
-The conceptual flow above should not be interpreted as evidence that every illustrated offboarding operation was tested.
-
-
-
-## 12. Static Groups vs Dynamic Groups
-
-
-
-Both static and dynamic security groups were used in the NovaCorp laboratory.
-
-
-
-| Characteristic | Static Groups | Dynamic Groups |
+| Characteristic | Assigned groups | Dynamic groups |
 |---|---|---|
-| Membership mechanism | Explicit assignment | Attribute-based rules |
-| Lifecycle Workflow membership tasks | Supported for appropriate assigned groups | Not used for direct membership changes |
-| Department change | Requires membership update | Automatically reevaluated |
-| Laboratory examples | HR, FIN, IT, MGT | TEST-DYNAMIC-HR, TEST-DYNAMIC-FIN |
+| Membership mechanism | Explicit assignment | Attribute-based evaluation |
+| Workflow removal | Applicable assigned memberships | Not directly removed by assigned-membership tasks |
+| Department change | Requires membership update | Rule reevaluation |
+| Examples | HR, FIN | TEST-DYNAMIC-HR, TEST-DYNAMIC-FIN |
 
+The residual dynamic membership after offboarding illustrates that disabling an account does not necessarily remove it from an attribute-based group.
 
+An example department-only rule is:
 
-Lifecycle Workflows were used to manage assigned security group memberships.
-
-
-
-Dynamic groups independently evaluate their membership rules based on user attributes.
-
-
-
-These mechanisms are complementary but should be designed carefully to avoid conflicting access management processes.
-
-
-
-## 13. Scheduled Execution
-
-
-
-The laboratory used scheduled workflow execution rather than relying exclusively on on-demand execution.
-
-
-
-| Parameter | Configuration |
-|---|---|
-| Workflow evaluation interval | 1 hour |
-| Execution model | Scheduled |
-| Target identities | Selected through workflow scope |
-| Monitoring | Workflow execution history |
-
-
-
-### Execution Process
-
-
-
-```mermaid
-
-flowchart TD
-
-    SCHEDULE["Scheduled Evaluation"]
-
-    SCOPE["Evaluate User Scope"]
-
-    TRIGGER{"Trigger Conditions Met?"}
-
-    TASKS["Execute Workflow Tasks"]
-
-    RESULT{"Execution Successful?"}
-
-    SUCCESS["Record Successful Execution"]
-
-    FAILURE["Record Failed Execution"]
-
-    WAIT["Wait for Next Evaluation"]
-
-
-
-    SCHEDULE --> SCOPE
-
-    SCOPE --> TRIGGER
-
-    TRIGGER -->|Yes| TASKS
-
-    TRIGGER -->|No| WAIT
-
-    TASKS --> RESULT
-
-    RESULT -->|Yes| SUCCESS
-
-    RESULT -->|No| FAILURE
-
-    SUCCESS --> WAIT
-
-    FAILURE --> WAIT
-
-    WAIT --> SCHEDULE
-
+```text
+(user.department -eq "Finance")
 ```
 
+A proposed improvement is:
 
+```text
+(user.department -eq "Finance") -and (user.accountEnabled -eq true)
+```
 
-Scheduled execution reduces the need for administrators to manually initiate routine lifecycle operations.
+This proposed rule excludes disabled users when membership is reevaluated. It was not implemented or tested. Dynamic membership removal is not a substitute for account disablement or session revocation.
 
+## 10. Access Reviews
 
+### Configuration
 
-Workflow failures and execution delays still require monitoring.
+The separate AR-NovaCorp-HR-Access campaign evaluates existing HR group memberships.
 
-
-
-## 14. Access Reviews
-
-
-
-Access Reviews provide a mechanism for evaluating whether existing access assignments remain appropriate.
-
-
-
-They support access certification and help identify unnecessary or outdated permissions.
-
-
-
-### Business Scenario
-
-
-
-Members of the HR security group must periodically be reviewed to determine whether their access remains justified.
-
-
-
-The reviewer evaluates each membership and decides whether access should be retained or removed.
-
-
-
-## 15. Access Review Configuration
-
-
-
-An Access Review was created for the HR security group.
-
-
+![Access Review Configuration](screenshots/09-access-review-configuration.png)
 
 | Parameter | Configuration |
 |---|---|
-| Review name | AR-NovaCorp-HR-Access |
 | Resource type | Teams and Groups |
 | Target group | HR |
 | Review scope | All group members |
@@ -779,370 +247,136 @@ An Access Review was created for the HR security group.
 | Automatically apply results | Enabled |
 | If reviewers do not respond | No change |
 | Recommendations | Enabled |
-| Justification for approval | Required |
-| Notifications and reminders | Enabled |
 | Inactivity recommendation | No sign-in within 30 days |
 
+This was a one-time access certification test, not a recurring campaign.
 
+### Decisions
 
-The campaign was configured as a one-time laboratory review rather than a recurring production certification process.
+![Access Review Decisions](screenshots/10-access-review-decisions.png)
 
+| Identity | Decision |
+|---|---|
+| Alice Martin | Approved |
+| Emma Dubois | Denied |
 
+### Campaign completion and remediation
 
-## 16. Access Review Process
+![Access Review Results Applied](screenshots/11-access-review-results-applied.png)
 
+| Metric | Result |
+|---|---|
+| Reviewed users | 2/2 |
+| Approved | 1 |
+| Denied | 1 |
+| Not reviewed | 0 |
+| Campaign status | Result applied |
 
+The campaign was stopped early and subsequently reached Result applied status. Emma had already been manually removed from HR before the results were applied. Her individual apply result was Not Found.
+
+Automatic application was configured and campaign-level processing was observed, but automatic removal of the denied membership was not independently validated. The later JML offboarding test is separate and does not establish Access Review remediation.
 
 ```mermaid
-
 flowchart TD
-
-    GROUP["HR Security Group"]
-
-    REVIEW["Access Review Campaign"]
-
-    MEMBERS["Review Group Memberships"]
-
-    RECOMMEND["System Recommendations"]
-
-    DECISION{"Reviewer Decision"}
-
-    APPROVE["Approve Access"]
-
-    DENY["Deny Access"]
-
-    KEEP["Retain Membership"]
-
-    REMOVE["Apply Membership Removal"]
-
-    AUDIT["Review Results and Audit Logs"]
-
-
-
-    GROUP --> REVIEW
-
-    REVIEW --> MEMBERS
-
-    MEMBERS --> RECOMMEND
-
-    RECOMMEND --> DECISION
-
-    DECISION -->|Approve| APPROVE
-
-    DECISION -->|Deny| DENY
-
-    APPROVE --> KEEP
-
-    DENY --> REMOVE
-
-    KEEP --> AUDIT
-
-    REMOVE --> AUDIT
-
+    A["HR Access Review"] --> B{"Reviewer decision"}
+    B -->|Approve| C["Alice: retain access"]
+    B -->|Deny| D["Emma: removal intended"]
+    D --> E["Membership already manually removed"]
+    E --> F["Apply result: Not Found"]
+    C --> G["Campaign: Result applied"]
+    F --> G
 ```
 
+## 11. Audit and Monitoring
 
-
-The diagram illustrates the expected review and remediation process.
-
-
-
-Automatic application of denied decisions was not fully validated in the laboratory.
-
-
-
-## 17. Access Review Decisions
-
-
-
-The administrator reviewed the existing HR group memberships.
-
-
-
-| Reviewed Identity | Reviewer Decision |
+| Evidence source | Purpose |
 |---|---|
-| Alice Martin | Approve |
-| Emma Dubois | Deny |
+| Workflow history | Identify completed runs and processed identities |
+| Task results | Inspect successful and failed tasks |
+| User overview | Verify account state |
+| Group inventory | Verify resulting memberships |
+| Access Review results | Inspect decisions and individual apply results |
+| Entra audit logs | Correlate governance operations |
 
+The December 30 JML tests recorded seven successful tasks across three workflows without recorded task failures.
 
+Additional audit evidence is documented in [Audit and Monitoring](../10-Audit-Monitoring/). Workflow success, campaign completion and effective access removal are distinct validation outcomes.
 
-The review interface displayed the corresponding approval and denial decisions.
+## 12. Validation Summary
 
+Existing test identifiers are retained for continuity within this module.
 
-
-System recommendations were also available to support the reviewer.
-
-
-
-Recommendations assist decision-making but do not replace the reviewer's responsibility to determine whether access remains justified.
-
-
-
-## 18. Access Review Remediation Status
-
-
-
-The review campaign was stopped before its originally scheduled completion.
-
-
-
-Automatic application of results had been enabled.
-
-
-
-The following behavior was observed:
-
-
-
-- The review decisions were recorded.
-
-- The campaign entered the Applying status.
-
-- Alice's decision was displayed as Approved.
-
-- Emma's decision was displayed as Denied.
-
-- Emma initially remained a member of the HR group while the campaign results were being applied.
-
-- No corresponding successful group membership removal event was identified during the initial investigation.
-
-
-
-### Validation Results
-
-
-
-| Test Scenario | Result |
-|---|---|
-| Access Review creation | Passed |
-| Review campaign initialization | Passed |
-| Reviewer access | Passed |
-| Membership evaluation | Passed |
-| Approval decision | Passed |
-| Denial decision | Passed |
-| Automatic result application | Passed |
-| Automatic denied membership removal | Not independently validated |
-
-
-
-A subsequent verification on December 27, 2026 confirmed that the campaign had reached the Results applied status. Alice Martin remained a member of the HR group, while Emma Dubois was no longer a member.
-
-
-
-The exact cause of the initial application delay was not established.
-
-
-
-The Access Review campaign and automatic result application were validated. However, Emma Dubois had already been manually removed from the HR group before remediation.
-
-
-
-## 19. Governance Audit and Monitoring
-
-
-
-Lifecycle Workflows and Access Reviews provide different monitoring capabilities.
-
-
-
-| Monitoring Source | Purpose |
-|---|---|
-| Workflow history | Review automated workflow executions |
-| User processing results | Identify successfully processed identities |
-| Task execution results | Identify successful and failed tasks |
-| Access Review results | Inspect reviewer decisions |
-| Microsoft Entra audit logs | Investigate governance operations |
-| Group management audit logs | Verify membership changes |
-
-
-
-Workflow execution history confirmed successful Mover processing.
-
-
-
-Access Review results confirmed the approval and denial decisions.
-
-
-
-Subsequent verification confirmed that the denied user was no longer a group member. Automatic membership removal could not be independently validated because the removal had been performed manually.
-
-
-
-## 20. IGA vs PAM vs RBAC
-
-
-
-| Security Domain | Primary Objective | Laboratory Implementation |
-|---|---|---|
-| IGA | Govern identity lifecycle and access rights | Lifecycle Workflows and Access Reviews |
-| PAM | Control temporary and privileged access | Microsoft Entra PIM |
-| RBAC | Associate permissions with business roles | Security Groups and Application Roles |
-| Authentication | Verify identity | Microsoft Entra ID and MFA |
-| Conditional Access | Enforce contextual access requirements | Conditional Access policies |
-
-
-
-These capabilities address complementary identity security requirements.
-
-
-
-IGA determines whether access remains appropriate throughout the employee lifecycle.
-
-
-
-PAM controls temporary access to sensitive permissions.
-
-
-
-RBAC defines how permissions are associated with identities.
-
-
-
-## 21. Validation Summary
-
-
-
-| Test ID | Test Scenario | Result |
+| Test ID | Test scenario | Result |
 |---|---|---|
 | IGA-01 | Entra ID Governance activation | Passed |
 | IGA-02 | Lifecycle Workflow configuration | Passed |
-| IGA-03 | Scheduled workflow execution | Passed |
-| IGA-04 | Joiner workflow execution | Confirmed |
+| IGA-03 | Scheduled workflow execution | Passed (Joiner evidence) |
+| IGA-04 | Joiner workflow execution | Passed — 2/2 tasks |
 | IGA-05 | Mover workflow execution | Passed |
-| IGA-06 | Mover task execution | 2 successful tasks |
-| IGA-07 | Leaver workflow execution | Confirmed |
+| IGA-06 | Mover task execution | Passed — 2/2 tasks |
+| IGA-07 | Leaver workflow execution | Passed — 3/3 tasks |
 | IGA-08 | Workflow history analysis | Passed |
 | IGA-09 | Access Review creation | Passed |
 | IGA-10 | Reviewer access | Passed |
 | IGA-11 | Access approval decision | Passed |
 | IGA-12 | Access denial decision | Passed |
-| IGA-13 | Automatic review remediation | Partially validated |
+| IGA-13 | Automatic review remediation | Partial — campaign applied; removal unverified |
 | IGA-14 | Entitlement Management | Not implemented |
 | IGA-15 | External HR system integration | Not implemented |
+| IGA-16 | Post-Leaver account disablement | Validated |
+| IGA-17 | Post-Leaver assigned FIN membership removal | Validated |
+| IGA-18 | Post-Leaver dynamic membership removal | Not achieved |
+| IGA-19 | Actual Teams membership removal | Not independently validated |
+| IGA-20 | Production departure-date trigger | Not tested |
 
+## 13. Laboratory Limitations
 
+- Employee lifecycle events were simulated without an authoritative HR system.
+- The latest Joiner trigger and Leaver scope are not fully documented by the available captures.
+- The Mover scope targets Finance users, not only the test identity.
+- The Leaver uses employeeHireDate as a laboratory shortcut.
+- Dynamic membership remained after account disablement.
+- Actual Teams membership removal and immediate session termination were not independently verified.
+- Post-Mover application authentication was not separately tested.
+- Automatic denied membership removal through Access Reviews was not independently validated.
+- Recurring Access Reviews, Entitlement Management, Access Packages, external identity governance and enterprise-wide separation of duties were outside the implemented scope.
 
-## 22. Production Security Recommendations
+## 14. Production Security Recommendations
 
-
-
-- Integrate identity lifecycle management with an authoritative HR system.
-
-- Define standardized onboarding and offboarding processes.
-
-- Use reliable employee identifiers.
-
-- Maintain accurate identity attributes.
-
-- Apply least privilege during onboarding.
-
-- Remove obsolete permissions during internal mobility.
-
-- Disable access promptly when employees leave.
-
-- Define recurring access certification campaigns.
-
-- Assign appropriate business owners as reviewers.
-
-- Monitor workflow failures and remediation results.
-
-- Verify that denied access is effectively removed.
-
-- Maintain appropriate audit evidence.
-
+- Integrate an authoritative HR source and reliable employee identifiers.
+- Use actual hire and departure dates with restricted, tested workflow scopes.
+- Disable laboratory schedules when testing is complete.
+- Apply least privilege and remove obsolete permissions during internal mobility.
+- Include account-state conditions in appropriate dynamic membership rules.
 - Define session revocation and data retention procedures.
+- Establish recurring access certification with appropriate business reviewers.
+- Monitor workflow failures and verify individual remediation results against actual resource memberships.
+- Retain audit evidence and periodically review governance policies.
 
-- Review governance policies periodically.
+These are recommendations, not additional completed laboratory implementations.
 
+## 15. Related Modules
 
+| Module | Relationship to governance |
+|---|---|
+| [Identity Management](../02-Identity-Management/) | Identity attributes and group rules |
+| [Authentication](../03-Authentication/) | Authentication and access controls |
+| [RBAC](../05-RBAC/) | Group-based application permissions |
+| [Privileged Access](../06-Privileged-Access/) | Temporary and privileged access through PIM |
+| [Hybrid Identity](../08-Hybrid-Identity/) | On-premises and cloud identity integration |
+| [Audit and Monitoring](../10-Audit-Monitoring/) | Governance audit investigation |
+| [Test Results](../12-Test-Results/) | Cross-module validation summary |
 
-These recommendations describe production practices rather than additional completed laboratory implementations.
+IGA governs the lifecycle and appropriateness of access; RBAC defines permissions associated with roles; PAM controls privileged and temporary access.
 
+## 16. Skills Demonstrated
 
+- Microsoft Entra ID Governance and identity lifecycle management.
+- Joiner-Mover-Leaver workflow configuration and validation.
+- Attribute-based triggers and group membership automation.
+- Account offboarding and residual access analysis.
+- Access Reviews and access certification.
+- Least privilege and governance audit investigation.
+- Evidence-based validation and workflow troubleshooting.
 
-## 23. Laboratory Limitations
-
-
-
-- Employee lifecycle events were simulated.
-
-- No external HR information system was integrated.
-
-- Workflow scope was limited to laboratory identities.
-
-- Complete Joiner and Leaver task execution records were not retained.
-
-- The exact final Mover trigger configuration was not retained.
-
-- Recurring Access Review remediation was not tested.
-
-- Recurring Access Review campaigns were not tested.
-
-- Entitlement Management and Access Packages were not implemented.
-
-- External identity governance was outside the tested scope.
-
-- Immediate application session termination was not independently validated.
-
-- A complete enterprise-wide Separation of Duties policy was not implemented.
-
-
-
-## 24. Related Modules
-
-
-
-- [Identity Management](../02-Identity-Management/)
-
-- [Authentication and Access Security](../03-Authentication/)
-
-- [Role-Based Access Control](../05-RBAC/)
-
-- [Privileged Access Management](../06-Privileged-Access/)
-
-- [Hybrid Identity](../08-Hybrid-Identity/)
-
-- [Audit and Monitoring](../10-Audit-Monitoring/)
-
-
-
-## 25. Skills Demonstrated
-
-
-
-- Identity Governance and Administration
-
-- Microsoft Entra ID Governance
-
-- Identity Lifecycle Management
-
-- Joiner-Mover-Leaver
-
-- Lifecycle Workflows
-
-- Automated Onboarding
-
-- Internal Mobility Management
-
-- Employee Offboarding
-
-- Attribute-Based Identity Management
-
-- Group Membership Automation
-
-- Access Reviews
-
-- Access Certification
-
-- Access Recertification
-
-- Least Privilege
-
-- Access Revocation
-
-- Governance Audit Analysis
-
-- Workflow Troubleshooting
-
-
-
+The laboratory demonstrates a functional JML scenario and access certification campaign while identifying concrete limitations in dynamic membership handling, production trigger design and automatic review remediation.
