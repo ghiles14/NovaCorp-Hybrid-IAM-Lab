@@ -224,21 +224,21 @@ Update the placeholders in authConfig.js:
 
 export const msalConfig = {
 
-&#x20;   auth: {
+    auth: {
 
-&#x20;       clientId: "YOUR\_CLIENT\_ID",
+        clientId: "YOUR_CLIENT_ID",
 
-&#x20;       authority: "https://login.microsoftonline.com/YOUR\_TENANT\_ID",
+        authority: "https://login.microsoftonline.com/YOUR_TENANT_ID",
 
-&#x20;       redirectUri: "http://localhost:3000"
+        redirectUri: "http://localhost:3000"
 
-&#x20;   },
+    },
 
-&#x20;   cache: {
+    cache: {
 
-&#x20;       cacheLocation: "sessionStorage"
+        cacheLocation: "sessionStorage"
 
-&#x20;   }
+    }
 
 };
 

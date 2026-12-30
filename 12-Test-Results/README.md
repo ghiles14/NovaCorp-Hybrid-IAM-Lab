@@ -211,7 +211,7 @@ Details: [Privileged Access Management](../06-Privileged-Access/)
 | IGA-08 | Access Review creation | Passed |
 | IGA-09 | Access approval decision | Passed |
 | IGA-10 | Access denial decision | Passed |
-| IGA-11 | Automatic Access Review remediation | Passed |
+| IGA-11 | Automatic Access Review remediation | Not independently validated |
 | IGA-12 | Entitlement Management | Not implemented |
 | IGA-13 | External HR system integration | Not implemented |
 
@@ -472,7 +472,7 @@ A recorded denial decision does not independently prove that access has been rem
 
 
 
-The campaign subsequently reached the Results applied status. Membership verification confirmed that Alice Martin retained her approved membership and Emma Dubois was removed from the HR group. The corresponding removal audit event was not independently verified.
+The campaign subsequently reached the Results applied status. Alice Martin retained her approved membership. Emma Dubois had already been manually removed from the HR group before automatic remediation. Therefore, automatic membership revocation could not be independently validated.
 
 
 
@@ -527,7 +527,7 @@ Policy creation alone does not demonstrate successful encryption or recovery key
 | Application RBAC | Validated as a client-side demonstration |
 | Privileged Identity Management | Validated within tested scenarios |
 | Lifecycle Workflows | Validated |
-| Access Reviews | Validated |
+| Access Reviews | Partially validated |
 | Hybrid Identity Synchronization | Validated |
 | Password Hash Synchronization | Validated |
 | Password Writeback | Validated |

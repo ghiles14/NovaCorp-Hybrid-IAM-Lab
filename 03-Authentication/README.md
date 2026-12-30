@@ -806,7 +806,27 @@ The policy remains in Report-only mode. This simulation validates the policy log
 
 ![MFA Sign-in Success](screenshots/09-mfa-sign-in-success.png)
 
-Successful sign-in with a multifactor authentication requcirement satisfied by an existing token claim.
+Successful sign-in with a multifactor authentication requirement satisfied by an existing token claim.
 
 This event demonstrates the reuse of previously established MFA authentication rather than a new Microsoft Authenticator challenge.
 
+### 10. Effective MFA Authentication
+
+Additional validation performed on December 30, 2026, confirmed successful multifactor authentication for Alice Martin.
+
+The authentication details demonstrate two successful authentication steps:
+
+- Cloud password authentication.
+- Mobile application notification.
+
+![Effective MFA Authentication](screenshots/10-mfa-authentication-details.png)
+
+### 11. Conditional Access MFA Enforcement
+
+The sign-in evaluation confirms that the CA001 - Require MFA - Pilot policy was successfully enforced.
+
+The authentication event also records the SignInFrequency session control.
+
+![CA001 Enforcement Success](screenshots/11-ca001-enforcement-success.png)
+
+Unlike the earlier sign-in event where the MFA requirement was satisfied by an existing token claim, this test confirms an actual multifactor authentication sequence.

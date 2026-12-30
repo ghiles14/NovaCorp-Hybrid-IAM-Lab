@@ -320,7 +320,7 @@ All laboratory users and business scenarios are fictional.
 | Compliant device access | Passed |
 | Unmanaged device access | Blocked as expected |
 | SAML end-to-end authentication | Partially validated |
-| Access Reviews automatic revocation | Validated |
+| Access Reviews automatic revocation | Not independently validated |
 | BitLocker encryption | Partially implemented |
 
 
@@ -361,7 +361,7 @@ This project is an educational laboratory, not a production-ready deployment.
 
 - PIM manual deactivation, automatic directory role activation expiration and time-bound eligibility expiration were validated. Automatic group membership activation expiration was not tested.
 
-- Access Review decisions were applied successfully, retaining approved membership and removing denied membership.
+- Access Review decisions were recorded and automatically applied. Automatic removal of denied membership was not independently validated because the user had already been manually removed.
 
 - BitLocker encryption was not completed due to conflicting recovery settings.
 

@@ -836,7 +836,7 @@ During the initial observation, the denied user remained a member of the HR grou
 
 
 
-A successful membership removal audit event was not identified during the initial investigation. The final remediation outcome was verified through the campaign status and HR group membership.
+The campaign reached the Results applied status. However, Emma Dubois had already been manually removed from the HR group. Her individual application result was Not Found, indicating that the membership had already been removed.
 
 
 
@@ -848,7 +848,7 @@ A successful membership removal audit event was not identified during the initia
 |---|---|
 | Review decision recorded | Confirmed |
 | Automatic result application configured | Confirmed |
-| Denied membership removal | Confirmed |
+| Automatic denied membership removal | Not independently validated |
 | Successful removal audit event | Not independently verified |
 
 
@@ -1248,7 +1248,7 @@ No malicious activity was established.
 | AUD-11 | Privileged access timeline reconstruction | Passed |
 | AUD-12 | Lifecycle Workflow history analysis | Passed |
 | AUD-13 | Access Review decision analysis | Passed |
-| AUD-14 | Access Review remediation verification | Passed |
+| AUD-14 | Access Review remediation verification | Partially validated |
 | AUD-15 | Hybrid synchronization investigation | Passed |
 | AUD-16 | Application assignment troubleshooting | Passed |
 | AUD-17 | Automated identity threat detection | Not implemented |
@@ -1394,4 +1394,100 @@ These recommendations describe production security practices rather than additio
 - Identity Threat Detection Fundamentals
 
 
+## Implementation Evidence
 
+The following screenshots document the monitoring and auditing capabilities validated in the NovaCorp IAM laboratory. Personal information and technical identifiers have been redacted where necessary.
+
+### 1. Sign-in Logs
+
+Successful and failed authentication events recorded for the NovaCorp OIDC application.
+
+![Sign-in Logs](screenshots/01-sign-in-logs.png)
+
+### 2. Successful Sign-in
+
+Successful authentication requiring MFA, recorded on December 30, 2026.
+
+![Successful Sign-in](screenshots/02-successful-sign-in.png)
+
+Identity and application details associated with the successful authentication event.
+
+![Sign-in Identity Details](screenshots/02b-sign-in-identity-details.png)
+
+### 3. Unauthorized Application Access
+
+Microsoft Entra ID rejected Thomas Bernard's application access with error code AADSTS50105 because the required application assignment was missing.
+
+![Failed Sign-in](screenshots/03-failed-sign-in.png)
+
+The associated identity, application and resource information supports investigation of the access denial.
+
+![Failed Sign-in Identity Details](screenshots/03b-failed-sign-in-identity-details.png)
+
+### 4. Multifactor Authentication Details
+
+The authentication logs confirm successful cloud password authentication followed by mobile application notification.
+
+![Authentication Details](screenshots/04-authentication-details.png)
+
+### 5. Conditional Access Evaluation
+
+The CA001 MFA pilot policy was successfully enforced during the authentication event. The CA006 compliant device policy was not applied to this particular sign-in.
+
+![Conditional Access Evaluation](screenshots/05-conditional-access-evaluation.png)
+
+### 6. Directory Audit Logs
+
+Directory audit events covering user updates, group membership changes and scheduled lifecycle workflow executions.
+
+![Directory Audit Logs](screenshots/06-directory-audit-logs.png)
+
+### 7. Self-Service Password Reset Auditing
+
+The audit logs contain successful password reset operations and failed attempts caused by on-premises password policy violations.
+
+![SSPR Audit Events](screenshots/07-sspr-audit-event.png)
+
+A successful self-service password reset initiated by Lucas Moreau was recorded on December 23, 2026.
+
+![SSPR Success Details](screenshots/07b-sspr-success-details.png)
+
+This cloud audit event complements the hybrid password writeback validation but does not independently demonstrate the password update in Active Directory.
+
+### 8. Privileged Identity Management Auditing
+
+The PIM audit history records the activation request, approval, activation, automatic role expiration and subsequent eligibility expiration for the Groups Administrator role assigned to Sarah Laurent.
+
+![PIM Audit History](screenshots/08-pim-audit-event.png)
+
+### 9. Lifecycle Workflow Auditing
+
+Audit events demonstrate workflow scheduling, execution initiation and successful completion.
+
+![Lifecycle Workflow Audit](screenshots/09-lifecycle-workflow-audit.png)
+
+### 10. Access Review Auditing
+
+The audit history records access review creation, approval and denial decisions, campaign completion and automatic application of review results.
+
+![Access Review Audit](screenshots/10-access-review-audit.png)
+
+Emma Dubois had already been manually removed from the HR group before the review results were applied. Therefore, automatic membership revocation through Access Reviews could not be independently validated.
+
+### Evidence Summary
+
+| Security capability | Validation status |
+|---|---|
+| Successful sign-in monitoring | Validated |
+| Unauthorized application access investigation | Validated |
+| Effective multifactor authentication | Validated |
+| Conditional Access enforcement | Validated |
+| Directory change auditing | Validated |
+| SSPR success and failure auditing | Validated |
+| PIM activation and approval auditing | Validated |
+| Automatic directory role expiration | Validated |
+| Scheduled lifecycle workflow auditing | Validated |
+| Access review decision auditing | Validated |
+| Automatic application of review results | Validated |
+| Automatic membership revocation through Access Reviews | Not independently validated |
+| SIEM integration and automated alerting | Not implemented |

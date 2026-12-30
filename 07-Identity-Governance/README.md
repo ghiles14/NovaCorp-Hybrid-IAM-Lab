@@ -921,7 +921,7 @@ The following behavior was observed:
 | Approval decision | Passed |
 | Denial decision | Passed |
 | Automatic result application | Passed |
-| Automatic denied membership removal | Passed |
+| Automatic denied membership removal | Not independently validated |
 
 
 
@@ -933,7 +933,7 @@ The exact cause of the initial application delay was not established.
 
 
 
-The Access Review scenario was fully validated after the campaign results were applied and HR group membership was verified.
+The Access Review campaign and automatic result application were validated. However, Emma Dubois had already been manually removed from the HR group before remediation.
 
 
 
@@ -964,7 +964,7 @@ Access Review results confirmed the approval and denial decisions.
 
 
 
-Subsequent verification confirmed that the denied membership was removed after the Access Review results were applied.
+Subsequent verification confirmed that the denied user was no longer a group member. Automatic membership removal could not be independently validated because the removal had been performed manually.
 
 
 
@@ -1016,7 +1016,7 @@ RBAC defines how permissions are associated with identities.
 | IGA-10 | Reviewer access | Passed |
 | IGA-11 | Access approval decision | Passed |
 | IGA-12 | Access denial decision | Passed |
-| IGA-13 | Automatic review remediation | Passed |
+| IGA-13 | Automatic review remediation | Partially validated |
 | IGA-14 | Entitlement Management | Not implemented |
 | IGA-15 | External HR system integration | Not implemented |
 
