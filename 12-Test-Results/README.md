@@ -280,9 +280,9 @@ Details: [Hybrid Identity](../08-Hybrid-Identity/)
 | DEV-14 | Configuration profiles | Explored |
 | DEV-15 | Virtual TPM readiness | Passed |
 | DEV-16 | Secure Boot activation | Not achieved |
-| DEV-17 | BitLocker policy configuration | Partial |
-| DEV-18 | Successful disk encryption | Not validated |
-| DEV-19 | Recovery key escrow | Not validated |
+| DEV-17 | BitLocker policy configuration | Outside final scope |
+| DEV-18 | Successful disk encryption | Outside final scope |
+| DEV-19 | Recovery key escrow | Outside final scope |
 | DEV-20 | Hybrid Microsoft Entra Join | Not implemented |
 
 
@@ -533,7 +533,7 @@ Policy creation alone does not demonstrate successful encryption or recovery key
 | Password Writeback | Validated |
 | Microsoft Intune | Validated |
 | Device-Based Conditional Access | Validated |
-| BitLocker | Partially implemented |
+| BitLocker | Outside final implementation scope |
 | Audit and Monitoring | Validated within tested scenarios |
 | Identity Protection | Conceptual exploration |
 | SIEM Integration | Not implemented |

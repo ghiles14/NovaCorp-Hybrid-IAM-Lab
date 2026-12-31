@@ -250,7 +250,7 @@ All laboratory users and business scenarios are fictional.
 
 - Configuration profile experimentation.
 
-- BitLocker policy configuration.
+
 
 
 
@@ -321,7 +321,7 @@ All laboratory users and business scenarios are fictional.
 | Unmanaged device access | Blocked as expected |
 | SAML end-to-end authentication | Partially validated |
 | Access Reviews automatic revocation | Not independently validated |
-| BitLocker encryption | Partially implemented |
+| BitLocker encryption | Outside final implementation scope |
 
 
 
@@ -363,7 +363,7 @@ This project is an educational laboratory, not a production-ready deployment.
 
 - Access Review decisions were recorded and automatically applied. Automatic removal of denied membership was not independently validated because the user had already been manually removed.
 
-- BitLocker encryption was not completed due to conflicting recovery settings.
+- Disk encryption was explored but removed from the final implementation scope.
 
 - Entra Connect was installed on the domain controller due to laboratory resource constraints.
 
