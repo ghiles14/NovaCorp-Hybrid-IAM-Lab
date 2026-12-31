@@ -26,9 +26,9 @@ The following editorial categories summarize the original status labels without 
 
 | Category | Entries | Interpretation |
 |---|---:|---|
-| Validated | 113 | Passed, validated, confirmed or expected denial/block; includes explicitly qualified Passed labels. |
+| Validated | 114 | Passed, validated, confirmed or expected denial/block; includes explicitly qualified Passed labels. |
 | Completed activity | 4 | Configuration, inspection or investigation completed; not necessarily end-to-end validation. |
-| Qualified / observed | 12 | Partial, historical, observed or otherwise qualified result. |
+| Qualified / observed | 11 | Partial, historical, observed or otherwise qualified result. |
 | Not validated / achieved | 10 | Not tested, not validated or expected outcome not achieved. |
 | Not implemented | 9 | Capability not implemented. |
 | Outside scope | 3 | Removed from final implementation scope. |
