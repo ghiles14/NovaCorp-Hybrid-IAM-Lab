@@ -24,8 +24,7 @@ NovaCorp is a simulated enterprise environment designed to implement and evaluat
 
 
 
-This project was developed as an academic cybersecurity project based on a topic proposed by **Devoteam** contributors and extended through hands-on laboratory scenarios.
-
+This project was developed as an academic cybersecurity project based on a topic proposed by **[Devoteam](https://www.devoteam.com/)** contributors and extended through hands-on laboratory scenarios.
 
 
 The project focuses on identity security, access governance, privileged access management, authentication, hybrid identity and Zero Trust principles.
