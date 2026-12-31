@@ -1,9 +1,7 @@
-# NovaCorp-Hybrid-IAM-Lab
-
-Enterprise Hybrid IAM Lab using Microsoft Entra ID, Active Directory, Intune, PIM, Identity Governance, SAML, OAuth 2.0 and OpenID Connect.
-
 # NovaCorp — Hybrid Identity \& Access Management Lab
 
+
+Enterprise Hybrid IAM Lab using Microsoft Entra ID, Active Directory, Intune, PIM, Identity Governance, SAML, OAuth 2.0 and OpenID Connect.
 
 
 ![Microsoft Entra ID](https://img.shields.io/badge/Microsoft-Entra_ID-0078D4)
@@ -138,7 +136,7 @@ All laboratory users and business scenarios are fictional.
 
 - Conditional Access policies.
 
-- Named Locations and geographic restrictions.
+- Named Locations and geographic access restriction testing in Report-only mode.
 
 - Report-only mode and What If analysis.
 
@@ -288,7 +286,7 @@ All laboratory users and business scenarios are fictional.
 | [08-Hybrid-Identity](08-Hybrid-Identity/) | Active Directory and Entra Connect |
 | [09-Device-Management](09-Device-Management/) | Intune and device compliance |
 | [10-Audit-Monitoring](10-Audit-Monitoring/) | Security logs and troubleshooting |
-| [11-OIDC-Application](11-OIDC-Application/) | Custom OIDC application source code (pending publication) |
+| [11-OIDC-Application](11-OIDC-Application/) | Custom OIDC application source code |
 | [12-Test-Results](12-Test-Results/) | Security validation and test scenarios |
 
 
@@ -322,6 +320,11 @@ All laboratory users and business scenarios are fictional.
 | SAML end-to-end authentication | Partially validated |
 | Access Reviews automatic revocation | Not independently validated |
 | BitLocker encryption | Outside final implementation scope |
+| Geographic Conditional Access | Validated in Report-only mode and What If analysis |
+| Automatic PIM directory role activation expiration | Passed |
+| Time-bound PIM eligibility expiration | Passed |
+| Automatic PIM group activation expiration | Not tested |
+| OAuth 2.0 Authorization Code Flow with PKCE | Passed |
 
 
 
@@ -339,7 +342,8 @@ All laboratory users and business scenarios are fictional.
 | Endpoint Management | Microsoft Intune |
 | Authentication | MFA, SSPR, SSO |
 | Federation Protocols | SAML 2.0, OpenID Connect |
-| Authorization | OAuth 2.0, PKCE, RBAC |
+| Authorization | OAuth 2.0, RBAC |
+| OAuth 2.0 Security | Authorization Code Flow with PKCE |
 | Administration | PowerShell |
 | Application Development | JavaScript, MSAL.js, Node.js, Vite |
 | Operating Systems | Windows Server 2022, Windows 11 |
@@ -373,17 +377,13 @@ This project is an educational laboratory, not a production-ready deployment.
 
 ## 10. Security and Privacy
 
-
-
 This repository is intended for educational and portfolio purposes.
 
+Documentation and screenshots have been reviewed and sanitized to protect personal information and sensitive tenant identifiers.
 
+Application configuration uses placeholder values for tenant and client identifiers.
 
-Credentials, authentication tokens, recovery keys, personal information and sensitive tenant configuration must not be published.
-
-
-
-All documentation and screenshots must be sanitized before public release.
+Credentials, authentication tokens, recovery keys and other confidential information must not be published.
 
 
 
@@ -391,8 +391,7 @@ All documentation and screenshots must be sanitized before public release.
 
 
 
-Academic cybersecurity project based on a topic proposed by Devoteam contributors.
-
+This project was developed as an academic cybersecurity project based on a topic proposed by **[Devoteam](https://www.devoteam.com/)** contributors and extended through hands-on laboratory scenarios.
 
 
 The NovaCorp environment is fictional and does not represent a production infrastructure or a professional engagement with Devoteam.
@@ -401,6 +400,17 @@ The NovaCorp environment is fictional and does not represent a production infras
 
 ## 12. Documentation Status
 
+The laboratory implementation and technical documentation are complete within the defined project scope.
 
+The repository includes:
 
-The laboratory has been implemented through multiple hands-on scenarios. Detailed technical documentation, source code and test evidence are being progressively added to this repository.
+- 12 documented technical modules.
+- 151 security and functional test scenarios.
+- 121 anonymized screenshots.
+- 39 Mermaid technical diagrams.
+- Custom OpenID Connect application source code.
+- A consolidated security validation report.
+
+Validated features, partial results, unimplemented scenarios and laboratory limitations are explicitly documented.
+
+For detailed validation results, refer to [12-Test-Results](12-Test-Results/).
